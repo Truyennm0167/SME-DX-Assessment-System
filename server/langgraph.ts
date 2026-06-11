@@ -48,7 +48,7 @@ Hãy rà soát xem tin nhắn mới này có chứa thông tin trả lời cho c
 - 2.2: Tự động hóa quy trình kinh doanh (mốc: 'Không có', 'Thấp', 'Trung bình', 'Cao', 'Hoàn toàn tự động hóa')
 - 2.3: Phân tích dữ liệu để hỗ trợ ra quyết định (mốc: 'Không', 'Có, thủ công (Excel, bảng thống kê)', 'Có, hệ thống báo cáo, dashboard', 'Có, sử dụng phân tích nâng cao (AI, ML)')
 - 2.4: Biện pháp an toàn thông tin/cybersecurity ('Không có', 'Chỉ dùng phần mềm diệt virus cơ bản', 'Có backup dữ liệu định kỳ', 'Có chính sách bảo mật và phân quyền', 'Có giải pháp bảo mật toàn diện (MFA, encryption, giám sát hệ thống)')
-- 2.5: Kênh giao tiếp với khách hàng ('Email', 'Mạng xã hội', 'Ứng dụng di động riêng', 'Tích hợp chatbot hoặc chăm sóc tự động', 'Website hỗ trợ đặt hàng/CSKH')
+- 2.5: Kênh giao tiếp với khách hàng ('Email', 'Mạng xã hội (Facebook, Instagram...)', 'Ứng dụng di động riêng', 'Tích hợp chatbot hoặc chăm sóc tự động', 'Website hỗ trợ đặt hàng/CSKH')
 - 2.6: Mức độ thâm nhập của công nghệ số ('Không có', 'Thấp', 'Trung bình', 'Cao', 'Hoàn toàn số hóa')
 - 3.1: Hiểu biết về lợi ích chuyển đổi số ('Không biết', 'Biết sơ sơ', 'Hiểu khái niệm cơ bản', 'Hiểu khá rõ', 'Hiểu rõ và chủ động áp dụng')
 - 3.2: Kế hoạch chuyển đổi số ('Chưa có', 'Đang cân nhắc', 'Đã lên kế hoạch sơ bộ', 'Đang triển khai', 'Có chiến lược rõ ràng')
@@ -71,7 +71,7 @@ Trả về kết quả chuẩn định dạng JSON chứa chính xác:
 
   try {
     const response = await ai.models.generateContent({
-      model: "gemini-3.5-flash",
+      model: "gemma-4-31b-it",
       contents: prompt,
       config: {
         responseMimeType: "application/json",
