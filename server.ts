@@ -1,0 +1,217 @@
+import express from "express";
+import path from "path";
+import { createServer as createViteServer } from "vite";
+import dotenv from "dotenv";
+
+import { INDUSTRIES, getSolutionsForIndustry } from "./server/constants.js";
+import { getSession, saveSession } from "./server/db.js";
+import { ai } from "./server/gemini.js";
+import { computeScoreAssessments, calculateAnchoredTopsis } from "./server/scoring.js";
+import { agentGraph } from "./server/langgraph.js";
+import { SurveySession, AgentState } from "./server/types.js";
+
+dotenv.config();
+
+const app = express();
+app.use(express.json());
+
+const PORT = 3000;
+
+// ==========================================
+// API ROUTES FOR FRONTEND / BACKEND CORE
+// ==========================================
+
+// 1. Tạo session mới
+app.post("/api/session/start", async (req, res) => {
+  const { tax_code, company_name } = req.body;
+  if (!tax_code || !company_name) {
+    return res.status(400).json({ error: "Vui lòng nhập mã số thuế và tên doanh nghiệp chính xác." });
+  }
+
+  const sessionId = "session-" + Math.random().toString(36).substr(2, 9);
+  
+  const newSession: SurveySession = {
+    id: sessionId,
+    industry_id: 1, // Bán lẻ mặc định
+    tax_code: tax_code,
+    company_name: company_name,
+    survey_status: "IN_PROGRESS",
+    current_group: 1,
+    answers: {},
+    chatHistory: [
+      { sender: "agent", text: `Xin chào đại diện doanh nghiệp ${company_name}! Tôi là Trợ lý ảo tư vấn chuyển đổi số bám sát Quyết định 1567/QĐ-BKHCN. Hãy cùng trò chuyện tự nhiên cùng tôi hoặc tích chọn trực tiếp bảng câu hỏi động bên phải để tìm ra cấp độ chuyển đổi số chuẩn mực của doanh nghiệp bạn nhé.` }
+    ]
+  };
+
+  await saveSession(newSession);
+
+  res.json({ session_id: sessionId, session: newSession });
+});
+
+// 2. Lấy danh sách 25 ngành nghề hẹp
+app.get("/api/industries", (req, res) => {
+  res.json({ status: "ok", industries: INDUSTRIES });
+});
+
+// 3. Lấy thông tin phiên hiện tại
+app.get("/api/session/:id", async (req, res) => {
+  const session = await getSession(req.params.id);
+  if (!session) {
+    return res.status(404).json({ error: "Không tìm thấy phiên khảo sát tương thích." });
+  }
+  res.json({ session });
+});
+
+// 4. Lấy giải pháp của ngành hẹp đang chọn
+app.get("/api/solutions/:industryId", (req, res) => {
+  const industryId = parseInt(req.params.industryId, 10);
+  res.json({ solutions: getSolutionsForIndustry(industryId) });
+});
+
+// 5. Cập nhật câu trả lời thủ công từ live form và tính điểm tức thời
+app.post("/api/session/:id/response", async (req, res) => {
+  const session = await getSession(req.params.id);
+  if (!session) {
+    return res.status(404).json({ error: "Không tìm thấy phiên khảo sát tương thích." });
+  }
+
+  const { question_id, value, industry_id } = req.body;
+
+  if (industry_id !== undefined) {
+    session.industry_id = industry_id;
+  }
+
+  if (question_id) {
+    session.answers[question_id] = value;
+  }
+
+  // Tự động phân cấp nhóm câu hỏi dựa trên question_id
+  if (question_id) {
+    const mainNum = parseFloat(question_id);
+    if (mainNum >= 1 && mainNum < 8) {
+      session.current_group = Math.floor(mainNum);
+    }
+  }
+
+  const assessments = computeScoreAssessments(session);
+  const topsisResult = calculateAnchoredTopsis(assessments.g3, assessments.g2, assessments.g7);
+
+  await saveSession(session);
+
+  res.json({
+    status: "success",
+    session,
+    g3: assessments.g3,
+    g2: assessments.g2,
+    g7: assessments.g7,
+    topsis: topsisResult
+  });
+});
+
+// 6. Điểm cuối AI Agentic phỏng vấn, slot-filling và kiểm tra chéo (Semantic Chat Endpoint)
+app.post("/api/session/:id/chat", async (req, res) => {
+  const session = await getSession(req.params.id);
+  if (!session) {
+    return res.status(404).json({ error: "Không tìm thấy phiên khảo sát tương thích." });
+  }
+
+  const { message } = req.body;
+  if (!message) {
+    return res.status(400).json({ error: "Tin nhắn gửi đi không được rỗng." });
+  }
+
+  // 1. Lưu tin nhắn của user vào hội thoại tạm thời
+  session.chatHistory.push({ sender: "user", text: message });
+
+  // 2. Kiểm tra xem Gemini API có cấu hình không
+  if (!ai) {
+    const fallbackReply = `[HỆ THỐNG TRONG CHẾ ĐỘ DEMO] Cảm ơn thông tin phản hồi từ bên mình: "${message}". Tôi đã ghi nhận nội dung trao đổi này để lưu trữ và phân tích.\n\n*Mách nhỏ cho lập trình viên:* Bạn đang chạy ứng dụng cục bộ ở chế độ Demo (không có API Key). Để kết nối và trò chuyện tương tác trực tuyến với Trợ lý AI thực tế, vui lòng tạo tệp tin \`.env\` tại thư mục gốc của dự án và điền mã khóa \`GEMINI_API_KEY="MÃ_API_KEY_CỦA_BẠN"\`.`;
+    session.chatHistory.push({ sender: "agent", text: fallbackReply });
+    await saveSession(session);
+    return res.json({ session, reply: fallbackReply });
+  }
+
+  try {
+    // 3. Khởi dựng trạng thái đầu vào cho LangGraph
+    const initialState: any = {
+      session: session,
+      message: message,
+      reply: "",
+      extracted_slots: [],
+      detected_industry_id: null,
+      solutions_detected: [],
+      cross_validation_question: null
+    };
+
+    // 4. Kích hoạt đồ thị điều phối LangGraph
+    const finalState: any = await agentGraph.invoke(initialState);
+
+    // 5. Đồng bộ các slots đã được trích xuất vào câu trả lời của Session
+    if (finalState.extracted_slots && Array.isArray(finalState.extracted_slots)) {
+      for (const slot of finalState.extracted_slots) {
+        if (slot.question_id && slot.value) {
+          session.answers[slot.question_id] = slot.value;
+        }
+      }
+    }
+
+    if (finalState.detected_industry_id) {
+      session.industry_id = finalState.detected_industry_id;
+    }
+
+    if (finalState.solutions_detected && finalState.solutions_detected.length > 0) {
+      const prevSols = session.answers["7.1"] || [];
+      const mergedSols = Array.from(new Set([...prevSols, ...finalState.solutions_detected]));
+      session.answers["7.1"] = mergedSols;
+    }
+
+    const reply = finalState.reply || "Tôi đã nhận được thông tin, hãy tiếp tục trao đổi nhé.";
+
+    // 6. Lưu Agent reply vào lịch sử chat
+    session.chatHistory.push({ sender: "agent", text: reply });
+
+    // 7. Lưu giữ trạng thái bền vững vào Supabase
+    await saveSession(session);
+
+    res.json({
+      session,
+      reply,
+      extracted: finalState.extracted_slots,
+      detected_industry: finalState.detected_industry_id,
+      detected_solutions: finalState.solutions_detected
+    });
+
+  } catch (error: any) {
+    console.error("[LANGGRAPH ORCHESTRATION CHAT ERROR]", error);
+    const errReply = `Có một lỗi nhỏ khi kết nối phân tích câu chat của bạn thông qua LangGraph. Tuy nhiên, bạn hoàn toàn có thể tiếp tục tích tay vào các mốc câu hỏi bên phải nhé! Chi tiết: ${error.message}`;
+    session.chatHistory.push({ sender: "agent", text: errReply });
+    await saveSession(session);
+    res.json({ session, reply: errReply });
+  }
+});
+
+// ==========================================
+// VITE MIDDLEWARE CONFIGURATION & DEV ENGINE
+// ==========================================
+
+async function startServer() {
+  if (process.env.NODE_ENV !== "production") {
+    const vite = await createViteServer({
+      server: { middlewareMode: true },
+      appType: "spa",
+    });
+    app.use(vite.middlewares);
+  } else {
+    const distPath = path.join(process.cwd(), 'dist');
+    app.use(express.static(distPath));
+    app.get('*', (req, res) => {
+      res.sendFile(path.join(distPath, 'index.html'));
+    });
+  }
+
+  app.listen(PORT, "0.0.0.0", () => {
+    console.log(`[READY] SME-DX System Server is running on http://localhost:${PORT}`);
+  });
+}
+
+startServer();
