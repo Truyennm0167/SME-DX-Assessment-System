@@ -39,7 +39,8 @@ app.post("/api/session/start", async (req, res) => {
     current_group: 1,
     answers: {},
     chatHistory: [
-      { sender: "agent", text: `Xin chào đại diện doanh nghiệp ${company_name}! Tôi là Trợ lý ảo tư vấn chuyển đổi số bám sát Quyết định 1567/QĐ-BKHCN. Hãy cùng trò chuyện tự nhiên cùng tôi hoặc tích chọn trực tiếp bảng câu hỏi động bên phải để tìm ra cấp độ chuyển đổi số chuẩn mực của doanh nghiệp bạn nhé.` }
+      { sender: "agent", text: `Xin chào đại diện doanh nghiệp ${company_name}! Em là Trợ lý ảo tư vấn chuyển đổi số bám sát Quyết định 1567/QĐ-BKHCN. Hãy cùng trò chuyện tự nhiên cùng em hoặc tích chọn trực tiếp bảng câu hỏi động bên phải để tìm ra cấp độ chuyển đổi số chuẩn mực của doanh nghiệp anh/chị nhé.` },
+      { sender: "agent", text: `Để hiểu đúng quy mô của doanh nghiệp mình, anh/chị vui lòng chia sẻ số lượng nhân sự hiện tại và doanh thu năm gần nhất của công ty mình là bao nhiêu được không ạ?` }
     ]
   };
 
