@@ -23,18 +23,43 @@ const PORT = 3000;
 
 // 1. Tạo session mới
 app.post("/api/session/start", async (req, res) => {
-  const { tax_code, company_name } = req.body;
+  const { tax_code, company_name, address, main_field, industry_id } = req.body;
   if (!tax_code || !company_name) {
     return res.status(400).json({ error: "Vui lòng nhập mã số thuế và tên doanh nghiệp chính xác." });
   }
 
   const sessionId = "session-" + Math.random().toString(36).substr(2, 9);
   
+  // Ánh xạ Lĩnh vực hoạt động chính (main_field) sang một ngành hẹp mặc định hợp lý khởi động
+  let defaultIndustryId = 1; // Bán lẻ làm mặc định gốc
+  
+  if (industry_id && INDUSTRIES.some(ind => ind.id === Number(industry_id))) {
+    defaultIndustryId = Number(industry_id);
+  } else if (main_field) {
+    // Find matching industry by name
+    const matched = INDUSTRIES.find(ind => ind.name.toLowerCase() === main_field.toLowerCase() || ind.name === main_field);
+    if (matched) {
+      defaultIndustryId = matched.id;
+    } else {
+      if (main_field.includes("Sản xuất") || main_field.includes("Công nghiệp")) {
+        defaultIndustryId = 2; // Sắt thép (sản xuất tiêu biểu)
+      } else if (main_field.includes("Nông") || main_field.includes("Thủy")) {
+        defaultIndustryId = 16; // Nông nghiệp
+      } else if (main_field.includes("Dịch vụ")) {
+        defaultIndustryId = 3; // Du lịch, lữ hành
+      } else if (main_field.includes("Xây dựng") || main_field.includes("Môi trường")) {
+        defaultIndustryId = 6; // Môi trường
+      }
+    }
+  }
+  
   const newSession: SurveySession = {
     id: sessionId,
-    industry_id: 1, // Bán lẻ mặc định
+    industry_id: defaultIndustryId,
     tax_code: tax_code,
     company_name: company_name,
+    address: address || "",
+    main_field: main_field || "Bán lẻ",
     survey_status: "IN_PROGRESS",
     current_group: 1,
     answers: {},
@@ -47,6 +72,26 @@ app.post("/api/session/start", async (req, res) => {
   await saveSession(newSession);
 
   res.json({ session_id: sessionId, session: newSession });
+});
+
+// 1b. Tra cứu mã số thuế doanh nghiệp (API Proxy tới VietQR)
+app.get("/api/tax-lookup/:taxCode", async (req, res) => {
+  const { taxCode } = req.params;
+  if (!taxCode || taxCode.trim().length < 10) {
+    return res.status(400).json({ error: "Mã số thuế không hợp lệ. Vui lòng kiểm tra lại." });
+  }
+
+  try {
+    const response = await fetch(`https://api.vietqr.io/v2/business/${taxCode.trim()}`);
+    if (!response.ok) {
+      return res.status(response.status).json({ error: "Không tìm thấy dữ liệu hoặc lỗi kết nối cổng VietQR." });
+    }
+    const result = await response.json();
+    return res.json(result);
+  } catch (error: any) {
+    console.error("Lỗi khi tra cứu mã số thuế qua VietQR:", error);
+    return res.status(500).json({ error: error.message || "Lỗi máy chủ trong quá trình tra cứu thông tin doanh nghiệp." });
+  }
 });
 
 // 2. Lấy danh sách 25 ngành nghề hẹp
@@ -76,10 +121,14 @@ app.post("/api/session/:id/response", async (req, res) => {
     return res.status(404).json({ error: "Không tìm thấy phiên khảo sát tương thích." });
   }
 
-  const { question_id, value, industry_id } = req.body;
+  const { question_id, value, industry_id, main_field } = req.body;
 
   if (industry_id !== undefined) {
     session.industry_id = industry_id;
+  }
+
+  if (main_field !== undefined) {
+    session.main_field = main_field;
   }
 
   if (question_id) {

@@ -2,6 +2,7 @@ export interface Industry {
   id: number;
   name: string;
   description: string;
+  sector?: string;
 }
 
 export interface Solution {
@@ -22,6 +23,8 @@ export interface SurveySession {
   industry_id: number;
   tax_code: string;
   company_name: string;
+  address?: string;
+  main_field?: string;
   survey_status: "IN_PROGRESS" | "COMPLETED";
   current_group: number;
   answers: Record<string, any>;

@@ -17,7 +17,8 @@ import {
   ChevronRight,
   BookOpen,
   Sun,
-  Moon
+  Moon,
+  Search
 } from "lucide-react";
 import { QUESTION_GROUPS, Question, SurveySession, Industry, Solution } from "./types";
 import { motion, AnimatePresence } from "motion/react";
@@ -139,8 +140,14 @@ export default function App() {
   // Session states
   const [taxCode, setTaxCode] = useState("");
   const [companyName, setCompanyName] = useState("");
+  const [address, setAddress] = useState("");
+  const [mainField, setMainField] = useState("Bán lẻ");
   const [session, setSession] = useState<SurveySession | null>(null);
   const [isLoadingSession, setIsLoadingSession] = useState(false);
+  const [isLookupLoading, setIsLookupLoading] = useState(false);
+  const [lookupError, setLookupError] = useState("");
+  const [lookupSuccess, setLookupSuccess] = useState(false);
+  const [lastLookedUpCode, setLastLookedUpCode] = useState("");
 
   // Industries & Solutions configuration
   const [industries, setIndustries] = useState<Industry[]>([]);
@@ -177,6 +184,91 @@ export default function App() {
       })
       .catch((err) => console.error("Lỗi lấy danh mục ngành:", err));
   }, []);
+
+  // 1b. Tự động tra cứu mã số thuế (VietQR API Proxy) với Debounce nhẹ
+  useEffect(() => {
+    const cleanTax = taxCode.trim().replace(/[-\s]/g, "");
+    if (!cleanTax) {
+      setLookupError("");
+      setLookupSuccess(false);
+      return;
+    }
+    // Nếu người dùng đang chỉnh sửa dở dang thì tạm ẩn trạng thái cũ
+    if (cleanTax.length !== 10 && cleanTax.length !== 13) {
+      setLookupSuccess(false);
+    }
+
+    if ((cleanTax.length === 10 || cleanTax.length === 13) && cleanTax !== lastLookedUpCode) {
+      setLastLookedUpCode(cleanTax);
+      const delayDebounce = setTimeout(() => {
+        setIsLookupLoading(true);
+        setLookupError("");
+        setLookupSuccess(false);
+
+        fetch(`/api/tax-lookup/${cleanTax}`)
+          .then((res) => {
+            if (!res.ok) throw new Error("Mã số thuế chưa chính xác hoặc máy chủ bận.");
+            return res.json();
+          })
+          .then((res) => {
+            if (res.code === "00" && res.data) {
+              setCompanyName(res.data.name || "");
+              setAddress(res.data.address || "");
+              setLookupSuccess(true);
+            } else {
+              setLookupError(res.desc || "Kiểm tra thấy mã số thuế chưa khớp hoặc bận.");
+            }
+          })
+          .catch((err) => {
+            console.error("Lỗi tra cứu:", err);
+            setLookupError("Không tự động lấy được thông tin. Anh/chị hãy điền tay bên dưới nhé!");
+          })
+          .finally(() => {
+            setIsLookupLoading(false);
+          });
+      }, 650);
+      return () => clearTimeout(delayDebounce);
+    }
+  }, [taxCode, lastLookedUpCode]);
+
+  // 1c. Hàm tra cứu MST thủ công khi nhấn nút
+  const handleManualTaxLookup = (e?: React.MouseEvent) => {
+    if (e) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+    const cleanTax = taxCode.trim().replace(/[-\s]/g, "");
+    if (!cleanTax) {
+      setLookupError("Vui lòng nhập mã số thuế trước khi ấn tra cứu.");
+      return;
+    }
+    setIsLookupLoading(true);
+    setLookupError("");
+    setLookupSuccess(false);
+    setLastLookedUpCode(cleanTax);
+
+    fetch(`/api/tax-lookup/${cleanTax}`)
+      .then((res) => {
+        if (!res.ok) throw new Error("Mã số thuế chưa chính xác hoặc máy chủ bận.");
+        return res.json();
+      })
+      .then((res) => {
+        if (res.code === "00" && res.data) {
+          setCompanyName(res.data.name || "");
+          setAddress(res.data.address || "");
+          setLookupSuccess(true);
+        } else {
+          setLookupError(res.desc || "Không tìm thấy thông tin doanh nghiệp khớp với MST này.");
+        }
+      })
+      .catch((err) => {
+        console.error("Lỗi tra cứu thủ công:", err);
+        setLookupError("Không tự động lấy được thông tin. Anh/chị hãy điền tay nhé!");
+      })
+      .finally(() => {
+        setIsLookupLoading(false);
+      });
+  };
 
   // 2. Fetch solutions when industry changes or session updates
   useEffect(() => {
@@ -229,10 +321,17 @@ export default function App() {
 
     setIsLoadingSession(true);
     try {
+      const selectedInd = industries.find((ind) => ind.name === mainField);
       const response = await fetch("/api/session/start", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ tax_code: taxCode, company_name: companyName }),
+        body: JSON.stringify({ 
+          tax_code: taxCode, 
+          company_name: companyName,
+          address: address,
+          main_field: mainField,
+          industry_id: selectedInd ? selectedInd.id : undefined
+        }),
       });
       const data = await response.json();
       if (data.session_id) {
@@ -336,6 +435,34 @@ export default function App() {
       }
     } catch (err) {
       console.error("Lỗi cập nhật ngành hẹp:", err);
+    }
+  };
+
+  // Lưu đổi Lĩnh vực hoạt động chính động từ màn hình khảo sát
+  const handleSectorChange = async (sector: string) => {
+    if (!session) return;
+    
+    // Tìm ngành hẹp mặc định đầu tiên thuộc Sector mới để đồng bộ nhất quán
+    const defaultForSector = industries.find(ind => ind.sector === sector);
+    const nextIndustryId = defaultForSector ? defaultForSector.id : 1;
+    
+    setSelectedIndustryId(nextIndustryId);
+    try {
+      const response = await fetch(`/api/session/${session.id}/response`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ 
+          main_field: sector,
+          industry_id: nextIndustryId 
+        }),
+      });
+      const data = await response.json();
+      if (data.status === "success") {
+        setSession(data.session);
+        syncAssessments(data.session);
+      }
+    } catch (err) {
+      console.error("Lỗi cập nhật lĩnh vực hoạt động:", err);
     }
   };
 
@@ -721,7 +848,61 @@ export default function App() {
           </div>
 
           {/* Form đăng ký phiên */}
-          <form onSubmit={handleStartSession} className="space-y-6">
+          <form onSubmit={handleStartSession} className="space-y-5">
+            {/* 1. Mã số thuế */}
+            <div>
+              <div className="flex items-center justify-between mb-2">
+                <label htmlFor="tax-code" className="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest">
+                  Mã số thuế doanh nghiệp
+                </label>
+                {isLookupLoading && (
+                  <span className="flex items-center gap-1 text-[10px] text-blue-600 dark:text-blue-400 animate-pulse font-medium">
+                    <Loader2 className="w-3 h-3 animate-spin" /> Đang tra cứu...
+                  </span>
+                )}
+                {lookupSuccess && (
+                  <span className="text-[10px] text-emerald-600 dark:text-emerald-400 font-bold flex items-center gap-1">
+                    ✓ Hoàn tất tìm kiếm
+                  </span>
+                )}
+              </div>
+              
+              <div className="flex gap-2">
+                <input
+                  id="tax-code"
+                  type="text"
+                  required
+                  value={taxCode}
+                  onChange={(e) => setTaxCode(e.target.value)}
+                  placeholder="Nhập MST (10 hoặc 13 chữ số)"
+                  className={`block flex-1 min-w-0 px-4 py-3 text-sm text-slate-700 dark:text-slate-200 bg-slate-50 dark:bg-slate-800 rounded-xl border focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:bg-white dark:focus:bg-slate-800 transition ${
+                    lookupSuccess 
+                      ? "border-emerald-500 dark:border-emerald-500/85 bg-emerald-50/5" 
+                      : lookupError 
+                      ? "border-amber-400 dark:border-amber-500" 
+                      : "border-slate-200 dark:border-slate-700 focus:border-blue-600"
+                  }`}
+                />
+                
+                <button
+                  type="button"
+                  onClick={handleManualTaxLookup}
+                  disabled={isLookupLoading || !taxCode.slice().trim()}
+                  className="px-4 py-3 bg-blue-600 hover:bg-blue-700 disabled:bg-slate-200 dark:disabled:bg-slate-800 disabled:text-slate-400 text-white rounded-xl text-xs font-semibold shadow-sm transition flex items-center gap-1.5 shrink-0 cursor-pointer"
+                >
+                  {isLookupLoading ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Search className="w-3.5 h-3.5" />}
+                  Tra cứu
+                </button>
+              </div>
+
+              {lookupError && (
+                <p className="mt-1 text-[10.5px] text-amber-600 dark:text-amber-400 leading-relaxed">
+                  ⚠️ {lookupError}
+                </p>
+              )}
+            </div>
+
+            {/* 2. Tên doanh nghiệp */}
             <div>
               <label htmlFor="company-name" className="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest mb-2">
                 Tên đầy đủ Doanh nghiệp (SME)
@@ -732,24 +913,75 @@ export default function App() {
                 required
                 value={companyName}
                 onChange={(e) => setCompanyName(e.target.value)}
-                placeholder="Ví dụ: Công ty Cổ phần Sắt Thép Việt Á"
+                placeholder="Từ điền hoặc tự nhập: Ví dụ: Công ty TNHH Casso"
                 className="block w-full px-4 py-3 text-sm text-slate-700 dark:text-slate-200 bg-slate-50 dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600 focus:bg-white dark:focus:bg-slate-800 transition"
               />
             </div>
 
+            {/* 3. Địa chỉ */}
             <div>
-              <label htmlFor="tax-code" className="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest mb-2">
-                Mã số thuế doanh nghiệp
+              <label htmlFor="company-address" className="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest mb-2">
+                Địa chỉ đăng ký doanh nghiệp
               </label>
               <input
-                id="tax-code"
+                id="company-address"
                 type="text"
                 required
-                value={taxCode}
-                onChange={(e) => setTaxCode(e.target.value)}
-                placeholder="Ví dụ: 0101234567"
+                value={address}
+                onChange={(e) => setAddress(e.target.value)}
+                placeholder="Ví dụ: I.102D, Khu Công Nghệ Phần Mềm, ĐHQG TP.HCM"
                 className="block w-full px-4 py-3 text-sm text-slate-700 dark:text-slate-200 bg-slate-50 dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600 focus:bg-white dark:focus:bg-slate-800 transition"
               />
+            </div>
+
+            {/* 4. Ngành nghề (Lĩnh vực hoạt động chính) */}
+            <div>
+              <label htmlFor="main-field" className="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest mb-2">
+                Ngành nghề hoạt động chính
+              </label>
+              <select
+                id="main-field"
+                required
+                value={mainField}
+                onChange={(e) => setMainField(e.target.value)}
+                className="block w-full px-4 py-3 text-sm text-slate-700 dark:text-slate-200 bg-slate-50 dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600 focus:bg-white dark:focus:bg-slate-800 transition cursor-pointer"
+              >
+                {industries.length > 0 ? (
+                  industries.map((ind) => (
+                    <option key={ind.id} value={ind.name}>
+                      {ind.name} ({ind.sector})
+                    </option>
+                  ))
+                ) : (
+                  <>
+                    <option value="Bán lẻ">Bán lẻ (Thương mại & Bán lẻ)</option>
+                    <option value="Sắt thép">Sắt thép (Sản xuất & Công nghiệp)</option>
+                    <option value="Du lịch, lữ hành">Du lịch, lữ hành (Dịch vụ)</option>
+                    <option value="Ô tô – Xe máy">Ô tô – Xe máy (Thương mại & Bán lẻ)</option>
+                    <option value="Sức khỏe, sắc đẹp">Sức khỏe, sắc đẹp (Dịch vụ)</option>
+                    <option value="Môi trường">Môi trường (Xây dựng & Môi trường)</option>
+                    <option value="Vận tải hành khách">Vận tải hành khách (Dịch vụ)</option>
+                    <option value="Giáo dục đào tạo">Giáo dục đào tạo (Dịch vụ)</option>
+                    <option value="Bất động sản">Bất động sản (Dịch vụ)</option>
+                    <option value="Lưu trú, khách sạn">Lưu trú, khách sạn (Dịch vụ)</option>
+                    <option value="Dược phẩm">Dược phẩm (Dịch vụ)</option>
+                    <option value="Dịch vụ kế toán">Dịch vụ kế toán (Dịch vụ)</option>
+                    <option value="Ăn uống, nhà hàng (FnB)">Ăn uống, nhà hàng (FnB) (Dịch vụ)</option>
+                    <option value="Cao su">Cao su (Sản xuất & Công nghiệp)</option>
+                    <option value="Logistics">Logistics (Dịch vụ)</option>
+                    <option value="Nông nghiệp">Nông nghiệp (Nông - Lâm - Thủy sản)</option>
+                    <option value="Nhựa">Nhựa (Sản xuất & Công nghiệp)</option>
+                    <option value="May mặc">May mặc (Sản xuất & Công nghiệp)</option>
+                    <option value="Gas - Xăng dầu">Gas - Xăng dầu (Thương mại & Bán lẻ)</option>
+                    <option value="Thiết bị y tế">Thiết bị y tế (Dịch vụ)</option>
+                    <option value="Khoáng sản">Khoáng sản (Sản xuất & Công nghiệp)</option>
+                    <option value="Thủy sản">Thủy sản (Nông - Lâm - Thủy sản)</option>
+                    <option value="Bao bì">Bao bì (Sản xuất & Công nghiệp)</option>
+                    <option value="Giấy">Giấy (Sản xuất & Công nghiệp)</option>
+                    <option value="Xây dựng">Xây dựng (Xây dựng & Môi trường)</option>
+                  </>
+                )}
+              </select>
             </div>
 
             <button
@@ -829,7 +1061,9 @@ export default function App() {
 
     // Duyệt qua Mục 7
     const hasSolutions = selectedSolutions && selectedSolutions.length > 0;
-    const isTab7Completed = !!hasSolutions;
+    const isRetailOnly = selectedIndustryId === 1;
+    const hasProfession = isRetailOnly ? true : (session.answers && session.answers["7.1_profession"] !== undefined ? String(session.answers["7.1_profession"]).trim() !== "" : true);
+    const isTab7Completed = hasSolutions && hasProfession;
     
     if (isTab7Completed) {
       completedTabsCount++;
@@ -837,8 +1071,8 @@ export default function App() {
     
     tabStatuses[7] = { 
       isCompleted: isTab7Completed, 
-      answeredCount: hasSolutions ? 1 : 0, 
-      totalCount: 1 
+      answeredCount: (hasSolutions ? 1 : 0) + (isRetailOnly ? 0 : (hasProfession ? 1 : 0)), 
+      totalCount: isRetailOnly ? 1 : 2 
     };
 
     const totalTabs = 6;
@@ -1207,86 +1441,119 @@ export default function App() {
               )}
 
               {/* MỤC 7: ĐẶC THÙ NGÀNH (CHỨA SƠ ĐỒ CÂY CÔNG NGHỆ VÀ LỰA CHỌN KHẢO SÁT CHUYÊN SÂU PHỤ LỤC III) */}
-              {activeTab === 7 && (
-                <div className="space-y-6">
+              {activeTab === 7 && (() => {
+                const currSector = session?.main_field || mainField || "Thương mại & Bán lẻ";
+                const filteredInds = industries.filter(ind => !ind.sector || ind.sector === currSector);
+                const isRetailOnly = selectedIndustryId === 1;
 
-                  <div className="bg-slate-50 dark:bg-slate-800 p-4 rounded-xl border border-slate-200 dark:border-slate-800/80">
-                    <h4 className="text-xs font-bold text-slate-800 dark:text-slate-100">Mục 7: Ngành hẹp và Các ứng dụng đặc thù đang sử dụng</h4>
-                    <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1">
-                      Xác định cơ cấu giải pháp và đối soát liên kết phụ thuộc công nghệ chuyên ngành hẹp (bám sát Phụ lục III).
-                    </p>
-                  </div>
-                  
-                  
-                  {/* Lựa chọn ngành nghề hoạt động */}
-                  <div>
-                    <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-2">
-                      Câu 7.1. Đăng ký ngành học/lĩnh vực kinh doanh đặc thù chính:
-                    </label>
-                    <select
-                      value={selectedIndustryId}
-                      onChange={(e) => handleIndustryChange(parseInt(e.target.value, 10))}
-                      className="block w-full py-2.5 px-3 border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 rounded-xl text-xs text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-1 focus:ring-blue-600 focus:border-blue-600"
-                    >
-                      {industries.map((ind) => (
-                        <option className="dark:bg-slate-900 dark:text-slate-200" key={ind.id} value={ind.id}>
-                          {ind.id}. {ind.name} - ({ind.description})
-                        </option>
-                      ))}
-                    </select>
-                  </div>
+                return (
+                  <div className="space-y-6">
 
-                  {/* Tick danh sách giải pháp công nghệ của ngành hẹp */}
-                  <div className="space-y-3">
-                    <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 leading-relaxed">
-                      Câu 7.2. Doanh nghiệp hiện đang sử dụng những giải pháp công nghệ nào sau đây? (Có liên kết phụ thuộc chéo)
-                    </label>
-
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
-                      {solutions.map((sol) => {
-                        const isChecked = selectedSolutions.includes(sol.code);
-                        return (
-                          <div
-                            key={sol.code}
-                            onClick={() => handleSolutionToggle(sol.code)}
-                            className={`p-3 rounded-xl border transition cursor-pointer flex flex-col justify-between ${
-                              isChecked 
-                                ? "bg-emerald-50/40 dark:bg-emerald-950/40 border-emerald-500 dark:border-emerald-450 text-emerald-800 dark:text-emerald-300 font-semibold shadow-sm" 
-                                : "bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300"
-                            }`}
-                          >
-                            <div className="flex items-start gap-4">
-                              <input 
-                                type="checkbox" 
-                                checked={isChecked} 
-                                readOnly
-                                className="mt-1 accent-emerald-500 shrink-0" 
-                              />
-                              <div>
-                                <span className="text-[10px] uppercase font-bold text-slate-400 dark:text-slate-400 font-mono tracking-wider block">
-                                  {sol.group}
-                                </span>
-                                <span className="text-xs">{sol.name}</span>
-                              </div>
-                            </div>
-
-                            {sol.depends_on_code && (
-                              <span className="text-[10px] text-slate-400 dark:text-slate-500 font-medium block mt-2.5 pl-6">
-                                * Yêu cầu có giải pháp nền tảng: <strong className="text-indigo-600 dark:text-indigo-400">{solutions.find(s => s.code === sol.depends_on_code)?.name || sol.depends_on_code}</strong>
-                              </span>
-                            )}
-                          </div>
-                        );
-                      })}
+                    <div className="bg-slate-50 dark:bg-slate-800 p-4 rounded-xl border border-slate-200 dark:border-slate-800/80">
+                      <h4 className="text-xs font-bold text-slate-800 dark:text-slate-100">Mục 7: Lĩnh vực chuyên biệt & Giải pháp công nghệ đặc thù</h4>
+                      <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1">
+                        Xác định cơ cấu giải pháp và đối soát liên kết phụ thuộc công nghệ chuyên ngành hẹp (bám sát Phụ lục III).
+                      </p>
                     </div>
+
+                    {/* Thông tin ngành nghề khớp với hồ sơ đăng ký ban đầu */}
+                    <div className="p-4 bg-slate-50/50 dark:bg-slate-900/40 rounded-2xl border border-slate-200/60 dark:border-slate-800/60 grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+                      <div>
+                        <span className="text-[10px] uppercase font-bold text-slate-400 dark:text-slate-500 tracking-wider block mb-1">
+                          Doanh nghiệp đang thực hiện:
+                        </span>
+                        <span className="text-xs font-semibold text-slate-700 dark:text-slate-200 block">
+                          {session?.company_name} (MST: {session?.tax_code})
+                        </span>
+                      </div>
+                      <div>
+                        <span className="text-[10px] uppercase font-bold text-slate-400 dark:text-slate-500 tracking-wider block mb-1">
+                          Ngành nghề hoạt động chính đã chọn:
+                        </span>
+                        <span className="inline-block bg-blue-50 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-900 px-2.5 py-1 rounded text-xs font-bold text-blue-700 dark:text-blue-300">
+                          {industries.find(i => i.id === selectedIndustryId)?.name || session?.main_field}
+                        </span>
+                      </div>
+                    </div>
+                    
+                    {/* CÂU 7.1: Nghề hoạt động chính. Ẩn hoàn toàn nếu thuộc Bán lẻ (ID 1) */}
+                    {!isRetailOnly ? (
+                      <div className="space-y-2">
+                        <label htmlFor="q7.1-profession" className="block text-xs font-bold text-slate-700 dark:text-slate-300">
+                          Câu 7.1. Nghề hoạt động chính:
+                        </label>
+                        <p className="text-[10.5px] text-slate-450 dark:text-slate-400">
+                          Vui lòng nhập nghề hoạt động/lĩnh vực kinh doanh chi tiết của doanh nghiệp:
+                        </p>
+                        <input
+                          id="q7.1-profession"
+                          type="text"
+                          value={session?.answers["7.1_profession"] !== undefined ? session.answers["7.1_profession"] : (industries.find(i => i.id === selectedIndustryId)?.name || "")}
+                          onChange={(e) => saveAnswer("7.1_profession", e.target.value)}
+                          placeholder="Ví dụ: Sản xuất cơ khí, lắp ráp thiết bị, du lịch nội địa..."
+                          className="block w-full px-4 py-2.5 text-xs text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600 focus:bg-white dark:focus:bg-slate-900 transition"
+                        />
+                      </div>
+                    ) : (
+                      <div className="p-3.5 bg-emerald-500/5 rounded-2xl border border-emerald-500/20 text-emerald-800 dark:text-emerald-400 text-xs">
+                        💡 <strong>Đặc thù ngành Bán lẻ:</strong> Theo Phụ lục I/III, phân ngành Bán lẻ chỉ yêu cầu tổng hợp khảo sát công cụ sử dụng trực tiếp dưới đây (không có câu chọn hay mô tả chi tiết ngành hẹp).
+                      </div>
+                    )}
+
+                    {/* CÂU 7.2: Chọn giải pháp chuyển đổi đặc thù */}
+                    <div className="space-y-3">
+                      <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 leading-relaxed">
+                        {isRetailOnly 
+                          ? "Câu 7. Doanh nghiệp hiện đang sử dụng những giải pháp công nghệ nào sau đây?"
+                          : "Câu 7.2. Doanh nghiệp hiện đang sử dụng những giải pháp công nghệ nào sau đây? (Có liên kết phụ thuộc chéo)"
+                        }
+                      </label>
+
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+                        {solutions.map((sol) => {
+                          const isChecked = selectedSolutions.includes(sol.code);
+                          return (
+                            <div
+                              key={sol.code}
+                              onClick={() => handleSolutionToggle(sol.code)}
+                              className={`p-3 rounded-xl border transition cursor-pointer flex flex-col justify-between ${
+                                isChecked 
+                                  ? "bg-emerald-50/40 dark:bg-emerald-950/40 border-emerald-500 dark:border-emerald-450 text-emerald-800 dark:text-emerald-300 font-semibold shadow-sm" 
+                                  : "bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300"
+                              }`}
+                            >
+                              <div className="flex items-start gap-4">
+                                <input 
+                                  type="checkbox" 
+                                  checked={isChecked} 
+                                  readOnly
+                                  className="mt-1 accent-emerald-500 shrink-0" 
+                                />
+                                <div>
+                                  <span className="text-[10px] uppercase font-bold text-slate-400 dark:text-slate-400 font-mono tracking-wider block">
+                                    {sol.group}
+                                  </span>
+                                  <span className="text-xs">{sol.name}</span>
+                                </div>
+                              </div>
+
+                              {sol.depends_on_code && (
+                                <span className="text-[10px] text-slate-400 dark:text-slate-520 font-medium block mt-2.5 pl-6">
+                                  * Yêu cầu có giải pháp nền tảng: <strong className="text-indigo-600 dark:text-indigo-400">{solutions.find(s => s.code === sol.depends_on_code)?.name || sol.depends_on_code}</strong>
+                                </span>
+                              )}
+                            </div>
+                          );
+                        })}
+                      </div>
+                    </div>
+
+                    {/* SƠ ĐỒ CÂY LIÊN KẾT PHỤ THUỘC TRỰC QUAN */}
+                    {renderTechDependencyTree()}
+
                   </div>
-
-                  {/* SƠ ĐỒ CÂY LIÊN KẾT PHỤ THUỘC TRỰC QUAN */}
-                  {renderTechDependencyTree()}
-
-                </div>
-              )}
-
+                );
+              })()}
             </div>
 
           </div>

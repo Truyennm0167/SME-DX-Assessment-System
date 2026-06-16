@@ -33,14 +33,17 @@ export async function getSession(id: string): Promise<SurveySession | null> {
       if (error) {
         console.warn("[SUPABASE] Đọc dữ liệu từ Supabase gặp sự cố, sử dụng dữ liệu in-memory tạm thời:", error.message);
       } else if (data) {
+        const answersParsed = typeof data.answers === "string" ? JSON.parse(data.answers) : data.answers || {};
         const session: SurveySession = {
           id: data.id,
           industry_id: data.industry_id,
           tax_code: data.tax_code,
           company_name: data.company_name,
+          address: data.address || answersParsed._company_address || "",
+          main_field: data.main_field || answersParsed._company_main_field || "",
           survey_status: data.survey_status,
           current_group: data.current_group,
-          answers: typeof data.answers === "string" ? JSON.parse(data.answers) : data.answers || {},
+          answers: answersParsed,
           chatHistory: typeof data.chat_history === "string" ? JSON.parse(data.chat_history) : data.chat_history || []
         };
         SESSIONS[id] = session; // Đồng bộ vào bộ nhớ đệm
@@ -54,10 +57,18 @@ export async function getSession(id: string): Promise<SurveySession | null> {
 }
 
 export async function saveSession(session: SurveySession): Promise<void> {
+  // Sao lưu dự phòng vào JSON answers để tương thích mọi phiên bản Database Schema
+  if (session.address) {
+    session.answers._company_address = session.address;
+  }
+  if (session.main_field) {
+    session.answers._company_main_field = session.main_field;
+  }
+
   SESSIONS[session.id] = session; // Fallback in-memory luôn cập nhật
   if (db) {
     try {
-      const payload = {
+      const basicPayload = {
         id: session.id,
         industry_id: session.industry_id,
         tax_code: session.tax_code,
@@ -68,15 +79,28 @@ export async function saveSession(session: SurveySession): Promise<void> {
         chat_history: session.chatHistory
       };
       
+      const fullPayload = {
+        ...basicPayload,
+        address: session.address || "",
+        main_field: session.main_field || ""
+      };
+      
+      // Áp dụng kỹ thuật Self-Recovering: Thử lưu full, nếu lỗi thiếu cột thì hạ cấp xuống basicPayload
       const { error } = await db
         .from("survey_sessions")
-        .upsert(payload, { onConflict: "id" });
+        .upsert(fullPayload, { onConflict: "id" });
         
       if (error) {
-        console.error("[SUPABASE] Lỗi lưu/cập nhật session vào bảng 'survey_sessions':", error.message);
+        console.warn("[SUPABASE] Không thể lưu cột trực tiếp (có thể thiếu cột address/main_field), thử lại bằng basicPayload:", error.message);
+        const { error: retryError } = await db
+          .from("survey_sessions")
+          .upsert(basicPayload, { onConflict: "id" });
+        if (retryError) {
+          console.error("[SUPABASE] Ghi đè khôi phục lỗi:", retryError.message);
+        }
       }
-    } catch (err) {
-      console.error("[SUPABASE] Lỗi ghi session vào Supabase:", err);
+    } catch (err: any) {
+      console.error("[SUPABASE] Lỗi ghi session vào Supabase:", err.message);
     }
   }
 }
