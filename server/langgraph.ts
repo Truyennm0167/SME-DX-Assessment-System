@@ -102,6 +102,8 @@ Trả về kết quả chuẩn định dạng JSON chứa chính xác:
 
     const text = response.text ? response.text.trim() : "{}";
     const data = JSON.parse(text);
+  
+    console.log("[LANGGRAPH EXTRACTOR] Trích xuất thông tin thành công:", data);
 
     return {
       extracted_slots: data.extracted_slots || [],

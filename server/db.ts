@@ -1,5 +1,7 @@
 import { createClient, SupabaseClient } from "@supabase/supabase-js";
 import { SurveySession } from "./types.js";
+import dotenv from "dotenv";
+dotenv.config();
 
 export const SESSIONS: Record<string, SurveySession> = {};
 
