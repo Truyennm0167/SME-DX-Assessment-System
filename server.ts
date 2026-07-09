@@ -29,10 +29,10 @@ app.post("/api/session/start", async (req, res) => {
   }
 
   const sessionId = "session-" + Math.random().toString(36).substr(2, 9);
-  
+
   // Ánh xạ Lĩnh vực hoạt động chính (main_field) sang một ngành hẹp mặc định hợp lý khởi động
   let defaultIndustryId = 1; // Bán lẻ làm mặc định gốc
-  
+
   if (industry_id && INDUSTRIES.some(ind => ind.id === Number(industry_id))) {
     defaultIndustryId = Number(industry_id);
   } else if (main_field) {
@@ -52,7 +52,7 @@ app.post("/api/session/start", async (req, res) => {
       }
     }
   }
-  
+
   const newSession: SurveySession = {
     id: sessionId,
     industry_id: defaultIndustryId,
@@ -159,85 +159,119 @@ app.post("/api/session/:id/response", async (req, res) => {
 
 // 6. Điểm cuối AI Agentic phỏng vấn, slot-filling và kiểm tra chéo (Semantic Chat Endpoint)
 app.post("/api/session/:id/chat", async (req, res) => {
-  const session = await getSession(req.params.id);
-  if (!session) {
-    return res.status(404).json({ error: "Không tìm thấy phiên khảo sát tương thích." });
-  }
-
-  const { message } = req.body;
-  if (!message) {
-    return res.status(400).json({ error: "Tin nhắn gửi đi không được rỗng." });
-  }
-
-  // 1. Lưu tin nhắn của user vào hội thoại tạm thời
-  session.chatHistory.push({ sender: "user", text: message });
-
-  // 2. Kiểm tra xem Gemini API có cấu hình không
-  if (!ai) {
-    const fallbackReply = `[HỆ THỐNG TRONG CHẾ ĐỘ DEMO] Cảm ơn thông tin phản hồi từ bên mình: "${message}". Tôi đã ghi nhận nội dung trao đổi này để lưu trữ và phân tích.\n\n*Mách nhỏ cho lập trình viên:* Bạn đang chạy ứng dụng cục bộ ở chế độ Demo (không có API Key). Để kết nối và trò chuyện tương tác trực tuyến với Trợ lý AI thực tế, vui lòng tạo tệp tin \`.env\` tại thư mục gốc của dự án và điền mã khóa \`GEMINI_API_KEY="MÃ_API_KEY_CỦA_BẠN"\`.`;
-    session.chatHistory.push({ sender: "agent", text: fallbackReply });
-    await saveSession(session);
-    return res.json({ session, reply: fallbackReply });
-  }
-
   try {
-    // 3. Khởi dựng trạng thái đầu vào cho LangGraph
-    const initialState: any = {
-      session: session,
-      message: message,
-      reply: "",
-      extracted_slots: [],
-      detected_industry_id: null,
-      solutions_detected: [],
-      cross_validation_question: null
-    };
+    const session = await getSession(req.params.id);
+    if (!session) {
+      return res.status(404).json({ error: "Không tìm thấy phiên khảo sát tương thích." });
+    }
 
-    // 4. Kích hoạt đồ thị điều phối LangGraph
-    const finalState: any = await agentGraph.invoke(initialState);
+    const { message } = req.body;
+    if (!message) {
+      return res.status(400).json({ error: "Tin nhắn gửi đi không được rỗng." });
+    }
 
-    // 5. Đồng bộ các slots đã được trích xuất vào câu trả lời của Session
-    if (finalState.extracted_slots && Array.isArray(finalState.extracted_slots)) {
-      for (const slot of finalState.extracted_slots) {
-        if (slot.question_id && slot.value) {
-          session.answers[slot.question_id] = slot.value;
+    // 1. Lưu tin nhắn của user vào hội thoại tạm thời
+    session.chatHistory.push({ sender: "user", text: message });
+
+    // 2. Kiểm tra xem Gemini API có cấu hình không
+    if (!ai) {
+      const fallbackReply = `[HỆ THỐNG TRONG CHẾ ĐỘ DEMO] Cảm ơn thông tin phản hồi từ bên mình: "${message}". Tôi đã ghi nhận nội dung trao đổi này để lưu trữ và phân tích.\n\n*Mách nhỏ cho lập trình viên:* Bạn đang chạy ứng dụng cục bộ ở chế độ Demo (không có API Key). Để kết nối và trò chuyện tương tác trực tuyến với Trợ lý AI thực tế, vui lòng tạo tệp tin \`.env\` tại thư mục gốc của dự án và điền mã khóa \`GEMINI_API_KEY="MÃ_API_KEY_CỦA_BẠN"\`.`;
+      session.chatHistory.push({ sender: "agent", text: fallbackReply });
+      await saveSession(session);
+      return res.json({ session, reply: fallbackReply });
+    }
+
+    try {
+      // 3. Khởi dựng trạng thái đầu vào cho LangGraph
+      const initialState: any = {
+        session: session,
+        message: message,
+        reply: "",
+        extracted_slots: [],
+        detected_industry_id: null,
+        solutions_detected: [],
+        cross_validation_question: null
+      };
+
+      // 4. Kích hoạt đồ thị điều phối LangGraph
+      const finalState: any = await agentGraph.invoke(initialState);
+
+      // 5. Đồng bộ các slots đã được trích xuất vào câu trả lời của Session
+      if (finalState.extracted_slots && Array.isArray(finalState.extracted_slots)) {
+        for (const slot of finalState.extracted_slots) {
+          try {
+            // ----- slot‑value handling (array‑based merge) -----
+            if (slot.question_id && slot.value) {
+              const existing = session.answers[slot.question_id];
+
+              // Normalize any existing value to an array
+              const existingVals: string[] = Array.isArray(existing)
+                ? existing
+                : typeof existing === "string"
+                  ? existing.split(/\s*,\s*/).map(v => v.trim())
+                  : [];
+
+              // New values come as a comma‑separated string
+              const newVals = slot.value.split(/\s*,\s*/).map(v => v.trim());
+
+              // Merge, deduplicate, keep as an array
+              const merged = Array.from(new Set([...existingVals, ...newVals]));
+              session.answers[slot.question_id] = merged.length === 1 ? merged[0] : merged;
+            }
+
+            // ----- other updates from the LLM -----
+            if (finalState.detected_industry_id) {
+              session.industry_id = finalState.detected_industry_id;
+            }
+
+            if (finalState.solutions_detected && finalState.solutions_detected.length > 0) {
+              const prevSols = session.answers["7.1"] || [];
+              const mergedSols = Array.from(new Set([...prevSols, ...finalState.solutions_detected]));
+              session.answers["7.1"] = mergedSols;
+            }
+          } catch (slotError) {
+            console.error("[SLOT PROCESSING ERROR]", slotError);
+            // Continue with other slots even if one fails
+          }
         }
       }
+
+      // ----- final reply handling -----
+      const reply = finalState.reply || "Tôi đã nhận được thông tin, hãy tiếp tục trao đổi nhé.";
+
+      // 6. Save agent reply to chat history
+      session.chatHistory.push({ sender: "agent", text: reply });
+
+      // 7. Persist session to Supabase
+      await saveSession(session);
+
+      // Respond back to the frontend
+      res.json({
+        session,
+        reply,
+        extracted: finalState.extracted_slots || [],
+        detected_industry: finalState.detected_industry_id || null,
+        detected_solutions: finalState.solutions_detected || [],
+        suggested_options: finalState.suggested_options || [],
+      });
+
+    } catch (error: any) {
+      console.error("[LANGGRAPH ORCHESTRATION CHAT ERROR]", error);
+      const errReply = `Có một lỗi nhỏ khi kết nối phân tích câu chat của bạn thông qua LangGraph. Tuy nhiên, bạn hoàn toàn có thể tiếp tục tích tay vào các mốc câu hỏi bên phải nhé! Chi tiết: ${error.message}`;
+      session.chatHistory.push({ sender: "agent", text: errReply });
+      await saveSession(session);
+      return res.json({ session, reply: errReply });
     }
-
-    if (finalState.detected_industry_id) {
-      session.industry_id = finalState.detected_industry_id;
-    }
-
-    if (finalState.solutions_detected && finalState.solutions_detected.length > 0) {
-      const prevSols = session.answers["7.1"] || [];
-      const mergedSols = Array.from(new Set([...prevSols, ...finalState.solutions_detected]));
-      session.answers["7.1"] = mergedSols;
-    }
-
-    const reply = finalState.reply || "Tôi đã nhận được thông tin, hãy tiếp tục trao đổi nhé.";
-
-    // 6. Lưu Agent reply vào lịch sử chat
-    session.chatHistory.push({ sender: "agent", text: reply });
-
-    // 7. Lưu giữ trạng thái bền vững vào Supabase
-    await saveSession(session);
-
-    res.json({
-      session,
-      reply,
-      extracted: finalState.extracted_slots,
-      detected_industry: finalState.detected_industry_id,
-      detected_solutions: finalState.solutions_detected
-    });
 
   } catch (error: any) {
-    console.error("[LANGGRAPH ORCHESTRATION CHAT ERROR]", error);
-    const errReply = `Có một lỗi nhỏ khi kết nối phân tích câu chat của bạn thông qua LangGraph. Tuy nhiên, bạn hoàn toàn có thể tiếp tục tích tay vào các mốc câu hỏi bên phải nhé! Chi tiết: ${error.message}`;
-    session.chatHistory.push({ sender: "agent", text: errReply });
-    await saveSession(session);
-    res.json({ session, reply: errReply });
+    console.error("[ROUTE ERROR]", error);
+    return res.status(500).json({
+      error: "Đã xảy ra lỗi hệ thống",
+      details: error.message
+    });
   }
 });
+
 
 // ==========================================
 // VITE MIDDLEWARE CONFIGURATION & DEV ENGINE

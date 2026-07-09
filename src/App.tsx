@@ -1,14 +1,14 @@
 import React, { useState, useEffect, useRef } from "react";
-import { 
-  Building2, 
-  Send, 
-  Bot, 
-  User, 
-  Loader2, 
-  CheckCircle2, 
-  AlertCircle, 
-  FileText, 
-  Printer, 
+import {
+  Building2,
+  Send,
+  Bot,
+  User,
+  Loader2,
+  CheckCircle2,
+  AlertCircle,
+  FileText,
+  Printer,
   RefreshCw,
   HelpCircle,
   Network,
@@ -33,8 +33,8 @@ function parseInlineMarkdown(text: string): React.ReactNode[] {
     if (part.startsWith("**") && part.endsWith("**")) {
       const boldText = part.slice(2, -2);
       return (
-        <strong 
-          key={index} 
+        <strong
+          key={index}
           className="font-bold text-slate-900 dark:text-white"
         >
           {boldText}
@@ -172,7 +172,7 @@ export default function App() {
   const [chatMessage, setChatMessage] = useState("");
   const [isSendingChat, setIsSendingChat] = useState(false);
   const [quickReplies, setQuickReplies] = useState<string[]>([]);
-  
+
   const chatContainerRef = useRef<HTMLDivElement>(null);
 
   // 1. Fetch industries on mount
@@ -293,9 +293,14 @@ export default function App() {
     }
   }, [session?.chatHistory?.length, isSendingChat]);
 
-  // Sinh quick replies dựa theo Tab và Trạng thái câu hỏi để hỗ trợ người dùng bấm lười gõ
+  // Sinh quick replies dựa theo Tab - CHỈ khi AI chưa gợi ý (fallback)
+  const suggestedByAI = useRef(false);
+
   useEffect(() => {
     if (!session) return;
+    // Nếu AI vừa gợi ý suggested_options, không ghi đè
+    if (suggestedByAI.current) return;
+
     if (activeTab === 1) {
       setQuickReplies(["Dưới 10 người", "10–49 người", "50–199 người", "Doanh thu dưới 2 tỷ"]);
     } else if (activeTab === 2) {
@@ -325,8 +330,8 @@ export default function App() {
       const response = await fetch("/api/session/start", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ 
-          tax_code: taxCode, 
+        body: JSON.stringify({
+          tax_code: taxCode,
           company_name: companyName,
           address: address,
           main_field: mainField,
@@ -441,19 +446,19 @@ export default function App() {
   // Lưu đổi Lĩnh vực hoạt động chính động từ màn hình khảo sát
   const handleSectorChange = async (sector: string) => {
     if (!session) return;
-    
+
     // Tìm ngành hẹp mặc định đầu tiên thuộc Sector mới để đồng bộ nhất quán
     const defaultForSector = industries.find(ind => ind.sector === sector);
     const nextIndustryId = defaultForSector ? defaultForSector.id : 1;
-    
+
     setSelectedIndustryId(nextIndustryId);
     try {
       const response = await fetch(`/api/session/${session.id}/response`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ 
+        body: JSON.stringify({
           main_field: sector,
-          industry_id: nextIndustryId 
+          industry_id: nextIndustryId
         }),
       });
       const data = await response.json();
@@ -470,7 +475,7 @@ export default function App() {
   const handleSolutionToggle = (code: string) => {
     if (!session) return;
     const isChecked = selectedSolutions.includes(code);
-    const newSolutions = isChecked 
+    const newSolutions = isChecked
       ? selectedSolutions.filter(c => c !== code)
       : [...selectedSolutions, code];
 
@@ -498,6 +503,8 @@ export default function App() {
     });
 
     setIsSendingChat(true);
+    setQuickReplies([]); // Clear stale suggestions while waiting
+    suggestedByAI.current = false; // Reset flag so tab-based fallback can kick in if needed
 
     try {
       const response = await fetch(`/api/session/${session.id}/chat`, {
@@ -506,6 +513,14 @@ export default function App() {
         body: JSON.stringify({ message: text }),
       });
       const data = await response.json();
+
+      // Populate quick-reply suggestions from LangGraph BEFORE setSession
+      // (setSession triggers the useEffect that would overwrite them)
+      if (data.suggested_options && Array.isArray(data.suggested_options) && data.suggested_options.length > 0) {
+        suggestedByAI.current = true;
+        setQuickReplies(data.suggested_options);
+      }
+
       if (data.session) {
         setSession(data.session);
         // Đồng bộ hóa chỉ số điểm số do AI vừa update thông tin qua Slot-Filling
@@ -575,7 +590,7 @@ export default function App() {
       const r = rMax * normalizedRatio;
       const x = cx + r * Math.cos(p.angle);
       const y = cy + r * Math.sin(p.angle);
-      return { x, y, label: `${p.label} (${Math.round(normalizedRatio*100)}%)` };
+      return { x, y, label: `${p.label} (${Math.round(normalizedRatio * 100)}%)` };
     });
 
     const companyPolyString = companyPoints.map(p => `${p.x},${p.y}`).join(" ");
@@ -604,63 +619,63 @@ export default function App() {
         </text>
       );
     };
- 
+
     return (
       <svg width="100%" height={height} viewBox={`0 0 ${width} ${height}`} className="mx-auto overflow-visible select-none">
         {/* Vòng lưới đa giác */}
         {gridPolygons.map((poly, idx) => (
-          <polygon 
-            key={idx} 
-            points={poly} 
-            fill="none" 
-            stroke="currentColor" 
+          <polygon
+            key={idx}
+            points={poly}
+            fill="none"
+            stroke="currentColor"
             className="text-slate-200 dark:text-slate-800"
-            strokeWidth="1" 
+            strokeWidth="1"
           />
         ))}
- 
+
         {/* Các nhãn chỉ số phần trăm mốc ở mốc lưới */}
         {gridLevels.map((lvl, idx) => (
-          <text 
-            key={idx} 
-            x={cx + 6} 
-            y={cy - rMax * lvl + 10} 
-            fontSize="8" 
+          <text
+            key={idx}
+            x={cx + 6}
+            y={cy - rMax * lvl + 10}
+            fontSize="8"
             fill="currentColor"
             className="text-slate-400 dark:text-slate-500 font-mono"
           >
             {lvl * 100}%
           </text>
         ))}
- 
+
         {/* Trục nối tâm */}
         {pointsConfig.map((p, idx) => {
           const x = cx + rMax * Math.cos(p.angle);
           const y = cy + rMax * Math.sin(p.angle);
           return (
-            <line 
-              key={idx} 
-              x1={cx} 
-              y1={cy} 
-              x2={x} 
-              y2={y} 
+            <line
+              key={idx}
+              x1={cx}
+              y1={cy}
+              x2={x}
+              y2={y}
               stroke="currentColor"
-              className="text-slate-300 dark:text-slate-700" 
-              strokeWidth="1.2" 
+              className="text-slate-300 dark:text-slate-700"
+              strokeWidth="1.2"
               strokeDasharray="2,2"
             />
           );
         })}
- 
+
         {/* Ma trận điểm đỉnh và mạng nhện doanh nghiệp thực tế */}
-        <polygon 
-          points={companyPolyString} 
-          fill="rgba(37, 99, 235, 0.16)" 
-          stroke="#2563eb" 
-          strokeWidth="2.5" 
+        <polygon
+          points={companyPolyString}
+          fill="rgba(37, 99, 235, 0.16)"
+          stroke="#2563eb"
+          strokeWidth="2.5"
           strokeLinejoin="round"
         />
- 
+
         {/* Điểm nút tròn tại các đỉnh thực tế */}
         {companyPoints.map((p, idx) => (
           <g key={idx}>
@@ -731,7 +746,7 @@ export default function App() {
 
             return (
               <div id={`parent-block-${parent.code}`} key={parent.code} className="p-3 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
-                
+
                 {/* Parent Node */}
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
@@ -741,9 +756,8 @@ export default function App() {
                       <span className="text-xs font-semibold text-slate-800 dark:text-slate-100">{parent.name}</span>
                     </div>
                   </div>
-                  <span className={`px-2 py-0.5 text-[10px] font-medium rounded-full ${
-                    parentEquipped ? "bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400" : "bg-slate-50 dark:bg-slate-800 text-slate-400 dark:text-slate-400"
-                  }`}>
+                  <span className={`px-2 py-0.5 text-[10px] font-medium rounded-full ${parentEquipped ? "bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400" : "bg-slate-50 dark:bg-slate-800 text-slate-400 dark:text-slate-400"
+                    }`}>
                     {parentEquipped ? "Đã trang bị" : "Chưa trang bị"}
                   </span>
                 </div>
@@ -771,7 +785,7 @@ export default function App() {
                               )}
                               <span className="font-medium text-slate-700 dark:text-slate-200">{child.name}</span>
                             </div>
-                            
+
                             <span className="text-[10px] text-slate-400 dark:text-slate-500 font-mono">
                               (Phụ thuộc vào mốc nền tảng trên)
                             </span>
@@ -815,7 +829,7 @@ export default function App() {
     return (
       <div className="min-h-screen flex flex-col justify-between bg-slate-50 dark:bg-slate-950 py-12 px-4 sm:px-6 lg:px-8 transition-colors duration-200">
         <div className="max-w-xl mx-auto w-full bg-white dark:bg-slate-900 p-8 rounded-3xl border border-slate-100 dark:border-slate-800 shadow-xl dark:shadow-none shadow-slate-100/50 my-auto relative transition-colors duration-200">
-          
+
           {/* Nút chuyển đổi Giao diện Sáng/Tối */}
           <button
             onClick={() => setTheme(theme === "light" ? "dark" : "light")}
@@ -866,7 +880,7 @@ export default function App() {
                   </span>
                 )}
               </div>
-              
+
               <div className="flex gap-2">
                 <input
                   id="tax-code"
@@ -875,15 +889,14 @@ export default function App() {
                   value={taxCode}
                   onChange={(e) => setTaxCode(e.target.value)}
                   placeholder="Nhập MST (10 hoặc 13 chữ số)"
-                  className={`block flex-1 min-w-0 px-4 py-3 text-sm text-slate-700 dark:text-slate-200 bg-slate-50 dark:bg-slate-800 rounded-xl border focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:bg-white dark:focus:bg-slate-800 transition ${
-                    lookupSuccess 
-                      ? "border-emerald-500 dark:border-emerald-500/85 bg-emerald-50/5" 
-                      : lookupError 
-                      ? "border-amber-400 dark:border-amber-500" 
+                  className={`block flex-1 min-w-0 px-4 py-3 text-sm text-slate-700 dark:text-slate-200 bg-slate-50 dark:bg-slate-800 rounded-xl border focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:bg-white dark:focus:bg-slate-800 transition ${lookupSuccess
+                    ? "border-emerald-500 dark:border-emerald-500/85 bg-emerald-50/5"
+                    : lookupError
+                      ? "border-amber-400 dark:border-amber-500"
                       : "border-slate-200 dark:border-slate-700 focus:border-blue-600"
-                  }`}
+                    }`}
                 />
-                
+
                 <button
                   type="button"
                   onClick={handleManualTaxLookup}
@@ -1064,15 +1077,15 @@ export default function App() {
     const isRetailOnly = selectedIndustryId === 1;
     const hasProfession = isRetailOnly ? true : (session.answers && session.answers["7.1_profession"] !== undefined ? String(session.answers["7.1_profession"]).trim() !== "" : true);
     const isTab7Completed = hasSolutions && hasProfession;
-    
+
     if (isTab7Completed) {
       completedTabsCount++;
     }
-    
-    tabStatuses[7] = { 
-      isCompleted: isTab7Completed, 
-      answeredCount: (hasSolutions ? 1 : 0) + (isRetailOnly ? 0 : (hasProfession ? 1 : 0)), 
-      totalCount: isRetailOnly ? 1 : 2 
+
+    tabStatuses[7] = {
+      isCompleted: isTab7Completed,
+      answeredCount: (hasSolutions ? 1 : 0) + (isRetailOnly ? 0 : (hasProfession ? 1 : 0)),
+      totalCount: isRetailOnly ? 1 : 2
     };
 
     const totalTabs = 6;
@@ -1088,11 +1101,11 @@ export default function App() {
   // ==========================================
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-slate-950 flex flex-col justify-between transition-colors duration-200">
-      
+
       {/* HEADER ĐIỀU HƯỚNG */}
       <header className="no-print bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 py-4 px-6 sticky top-0 z-50 shadow-sm transition-colors duration-200">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-          
+
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 bg-blue-600 rounded-xl flex items-center justify-center text-white font-bold text-lg shadow-md shadow-blue-600/25">
               DX
@@ -1154,7 +1167,7 @@ export default function App() {
       <div className="no-print max-w-7xl mx-auto w-full px-4 md:px-6 pt-6 -mb-2">
         <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm transition-colors duration-200">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-5">
-            
+
             {/* Phía bên trái: Tỷ lệ hoàn thành */}
             <div className="flex-1 min-w-[280px]">
               <div className="flex items-center justify-between mb-2">
@@ -1169,10 +1182,10 @@ export default function App() {
                   {completionInfo.percent}% ({completionInfo.completedTabsCount}/6 mục)
                 </span>
               </div>
-              
+
               {/* Thanh tiến trình CSS */}
               <div className="w-full bg-slate-100 dark:bg-slate-800 rounded-full h-2.5 overflow-hidden shadow-inner relative">
-                <div 
+                <div
                   className="bg-gradient-to-r from-blue-500 to-indigo-600 h-full rounded-full transition-all duration-500 ease-out"
                   style={{ width: `${completionInfo.percent}%` }}
                 />
@@ -1184,7 +1197,7 @@ export default function App() {
               {[1, 2, 3, 4, 5, 7].map((tabId) => {
                 const status = completionInfo.tabStatuses[tabId];
                 const isActive = activeTab === tabId;
-                
+
                 let tabColorClass = "bg-slate-50 text-slate-500 border-slate-200 hover:bg-slate-100 dark:bg-slate-800 dark:text-slate-400 dark:border-slate-800 dark:hover:bg-slate-700";
                 let statusLabel = "Chưa điền";
                 let badgeDot = <span className="w-1.5 h-1.5 rounded-full bg-slate-300 dark:bg-slate-600"></span>;
@@ -1226,10 +1239,10 @@ export default function App() {
 
       {/* MAIN CONTAINER: DUAL-UI GRID CHIA ĐÔI */}
       <main className="no-print flex-1 max-w-7xl mx-auto w-full px-4 md:px-6 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-        
+
         {/* CỘT TRÁI (LUỒNG CHAT CHUYÊN GIA VỚI AGENTIC AI) */}
         <section className="lg:col-span-5 flex flex-col bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-lg p-5 min-h-[580px] max-h-[680px] justify-between transition-colors duration-200">
-          
+
           {/* Header thanh Chat */}
           <div className="flex items-center justify-between pb-4 border-b border-slate-200 dark:border-slate-800">
             <div className="flex items-center gap-2.5">
@@ -1244,7 +1257,7 @@ export default function App() {
                 <p className="text-[10px] text-emerald-600 dark:text-emerald-400 font-medium">Bản quyền tư vấn Bộ KH&CN</p>
               </div>
             </div>
-            
+
             <span className="text-[10px] font-mono bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 px-2 py-1 rounded">
               LẬP LỊCH 7 NHÓM
             </span>
@@ -1254,25 +1267,24 @@ export default function App() {
           <div ref={chatContainerRef} className="flex-1 overflow-y-auto scrollbar-none my-4 pr-0 space-y-4 max-h-[440px] min-h-[300px]">
             <AnimatePresence initial={false}>
               {session.chatHistory.map((item, idx) => (
-                <motion.div 
+                <motion.div
                   key={idx}
                   initial={{ opacity: 0, scale: 0.99 }}
                   animate={{ opacity: 1, scale: 1 }}
                   transition={{ duration: 0.2, ease: "easeOut" }}
                   className={`flex gap-2.5 items-end ${item.sender === 'user' ? 'justify-end' : 'justify-start'}`}
                 >
-                  
+
                   {item.sender === 'agent' && (
                     <div className="w-8 h-8 rounded-lg bg-blue-50 dark:bg-blue-950/40 border border-blue-100 dark:border-blue-900/60 flex items-center justify-center shrink-0">
                       <Bot className="w-4 h-4 text-blue-600 dark:text-blue-400" />
                     </div>
                   )}
 
-                  <div className={`max-w-[85%] text-xs p-3.5 rounded-2xl ${
-                    item.sender === 'user' 
-                      ? 'chat-bubble-user font-medium' 
-                      : 'chat-bubble-agent text-slate-700 dark:text-slate-200 leading-relaxed border border-slate-200 dark:border-slate-800 shadow-xs'
-                  }`}>
+                  <div className={`max-w-[85%] text-xs p-3.5 rounded-2xl ${item.sender === 'user'
+                    ? 'chat-bubble-user font-medium'
+                    : 'chat-bubble-agent text-slate-700 dark:text-slate-200 leading-relaxed border border-slate-200 dark:border-slate-800 shadow-xs'
+                    }`}>
                     {item.sender === 'agent' ? parseAgentMessage(item.text) : item.text}
                   </div>
 
@@ -1286,7 +1298,7 @@ export default function App() {
               ))}
 
               {isSendingChat && (
-                <motion.div 
+                <motion.div
                   initial={{ opacity: 0, scale: 0.95 }}
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0 }}
@@ -1344,21 +1356,21 @@ export default function App() {
 
         </section>
 
-        
+
         {/* CỘT PHẢI (LIVE DYNAMIC FORM KHẢO SÁT & DASHBOARD ĐIỂM SỐ TOPSIS) */}
         <section className="lg:col-span-7 flex flex-col gap-6">
-          
+
           {/* PHẦN 1: BIỂU MẪU ĐỘNG LIVE FORM & SƠ ĐỒ CÂY PHỤ THUỘC */}
           <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-lg p-5 transition-colors duration-200">
 
             {/* Nội dung biểu mẫu các mục */}
             <div className="space-y-6">
-              
+
               {activeTab !== 7 && (
                 <>
                   {QUESTION_GROUPS.filter(g => g.id === activeTab).map((group) => (
                     <div key={group.id} className="space-y-6">
-                      
+
                       <div className="bg-slate-50 dark:bg-slate-800 p-4 rounded-xl border border-slate-200 dark:border-slate-800/80">
                         <h4 className="text-xs font-bold text-slate-800 dark:text-slate-100">{group.title}</h4>
                         <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1">{group.description}</p>
@@ -1383,11 +1395,10 @@ export default function App() {
                                     <button
                                       key={opt}
                                       onClick={() => saveAnswer(q.id, opt)}
-                                      className={`text-left p-3 text-xs font-medium rounded-xl border transition cursor-pointer ${
-                                        isSelected 
-                                          ? "bg-blue-50/50 dark:bg-blue-950/40 border-blue-500 dark:border-blue-400 text-blue-700 dark:text-blue-300 font-semibold shadow-sm" 
-                                          : "bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300"
-                                      }`}
+                                      className={`text-left p-3 text-xs font-medium rounded-xl border transition cursor-pointer ${isSelected
+                                        ? "bg-blue-50/50 dark:bg-blue-950/40 border-blue-500 dark:border-blue-400 text-blue-700 dark:text-blue-300 font-semibold shadow-sm"
+                                        : "bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300"
+                                        }`}
                                     >
                                       {opt}
                                     </button>
@@ -1402,7 +1413,7 @@ export default function App() {
                                   const isChecked = currentArr.includes(opt);
 
                                   const handleMultiToggle = () => {
-                                    const nextArr = isChecked 
+                                    const nextArr = isChecked
                                       ? currentArr.filter(item => item !== opt)
                                       : [...currentArr, opt];
                                     saveAnswer(q.id, nextArr);
@@ -1412,17 +1423,16 @@ export default function App() {
                                     <button
                                       key={opt}
                                       onClick={handleMultiToggle}
-                                      className={`text-left p-3 text-xs font-medium rounded-xl border transition cursor-pointer ${
-                                        isChecked 
-                                          ? "bg-indigo-50/40 dark:bg-indigo-950/40 border-indigo-500 dark:border-indigo-400 text-indigo-700 dark:text-indigo-300 font-semibold shadow-sm" 
-                                          : "bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300"
-                                      }`}
+                                      className={`text-left p-3 text-xs font-medium rounded-xl border transition cursor-pointer ${isChecked
+                                        ? "bg-indigo-50/40 dark:bg-indigo-950/40 border-indigo-500 dark:border-indigo-400 text-indigo-700 dark:text-indigo-300 font-semibold shadow-sm"
+                                        : "bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300"
+                                        }`}
                                     >
-                                      <input 
-                                        type="checkbox" 
-                                        checked={isChecked} 
-                                        readOnly 
-                                        className="mr-2 accent-indigo-600 dark:accent-indigo-500 inline-block align-middle" 
+                                      <input
+                                        type="checkbox"
+                                        checked={isChecked}
+                                        readOnly
+                                        className="mr-2 accent-indigo-600 dark:accent-indigo-500 inline-block align-middle"
                                       />
                                       <span className="align-middle inline-block w-[85%]">{opt}</span>
                                     </button>
@@ -1475,7 +1485,7 @@ export default function App() {
                         </span>
                       </div>
                     </div>
-                    
+
                     {/* CÂU 7.1: Nghề hoạt động chính. Ẩn hoàn toàn nếu thuộc Bán lẻ (ID 1) */}
                     {!isRetailOnly ? (
                       <div className="space-y-2">
@@ -1503,7 +1513,7 @@ export default function App() {
                     {/* CÂU 7.2: Chọn giải pháp chuyển đổi đặc thù */}
                     <div className="space-y-3">
                       <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 leading-relaxed">
-                        {isRetailOnly 
+                        {isRetailOnly
                           ? "Câu 7. Doanh nghiệp hiện đang sử dụng những giải pháp công nghệ nào sau đây?"
                           : "Câu 7.2. Doanh nghiệp hiện đang sử dụng những giải pháp công nghệ nào sau đây? (Có liên kết phụ thuộc chéo)"
                         }
@@ -1516,18 +1526,17 @@ export default function App() {
                             <div
                               key={sol.code}
                               onClick={() => handleSolutionToggle(sol.code)}
-                              className={`p-3 rounded-xl border transition cursor-pointer flex flex-col justify-between ${
-                                isChecked 
-                                  ? "bg-emerald-50/40 dark:bg-emerald-950/40 border-emerald-500 dark:border-emerald-450 text-emerald-800 dark:text-emerald-300 font-semibold shadow-sm" 
-                                  : "bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300"
-                              }`}
+                              className={`p-3 rounded-xl border transition cursor-pointer flex flex-col justify-between ${isChecked
+                                ? "bg-emerald-50/40 dark:bg-emerald-950/40 border-emerald-500 dark:border-emerald-450 text-emerald-800 dark:text-emerald-300 font-semibold shadow-sm"
+                                : "bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300"
+                                }`}
                             >
                               <div className="flex items-start gap-4">
-                                <input 
-                                  type="checkbox" 
-                                  checked={isChecked} 
+                                <input
+                                  type="checkbox"
+                                  checked={isChecked}
                                   readOnly
-                                  className="mt-1 accent-emerald-500 shrink-0" 
+                                  className="mt-1 accent-emerald-500 shrink-0"
                                 />
                                 <div>
                                   <span className="text-[10px] uppercase font-bold text-slate-400 dark:text-slate-400 font-mono tracking-wider block">
@@ -1566,14 +1575,14 @@ export default function App() {
             </h3>
 
             <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
-              
+
               {/* Huy hiệu điểm số khổng lồ */}
               <div className="md:col-span-5 text-center bg-gradient-to-tr from-slate-50 to-blue-50/30 dark:from-slate-800 dark:to-blue-950/20 p-5 rounded-2xl border border-slate-200 dark:border-blue-900/30 flex flex-col items-center justify-center">
                 <span className="text-[10px] text-slate-400 dark:text-slate-500 uppercase tracking-widest font-bold">Chỉ số tương đồng</span>
                 <span className="text-3xl font-bold text-blue-600 dark:text-blue-400 font-mono mt-1">
                   {topsisScore}%
                 </span>
-                
+
                 <span className="text-xs font-bold text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-900 px-2.5 py-1 rounded mt-3">
                   {dxLevel}
                 </span>
@@ -1612,13 +1621,15 @@ export default function App() {
           ========================================== */}
       <section className="print-only max-w-2xl mx-auto p-12 bg-white text-black font-sans leading-relaxed border-[8px] border-double border-slate-800 rounded">
         {/* Quốc hiệu tiêu ngữ */}
-        <div className="text-center mb-8">
-          <p className="font-bold uppercase tracking-wider text-sm">BỘ KHOA HỌC VÀ CÔNG NGHỆ</p>
-          <p className="font-bold border-b border-black w-40 mx-auto pb-1 text-[11px] mb-2">Số: ... / CN-SME-DX / 2026</p>
-          
-          <div className="mt-4">
-            <h2 className="font-bold uppercase text-lg">CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM</h2>
-            <h3 className="font-semibold text-xs underline underline-offset-4 tracking-widest mt-1">Độc lập - Tự do - Hạnh phúc</h3>
+        <div className="grid grid-cols-2 gap-12 text-center mb-8 text-xs mt-8">
+          <div>
+            <p className="font-bold uppercase tracking-wider text-sm">TRUNG TÂM ĐÁNH GIÁ MỨC ĐỘ CHUYỂN ĐỔI SỐ DOANH NGHIỆP NHỎ VÀ VỪA</p>
+            <p className="border-t border-black w-[60%] mx-auto pb-1 pt-3 text-[11px] mb-2">Số: {session.id.toString().replace("session-", "").toUpperCase()}/2026/CN-SME-DX</p>
+          </div>
+
+          <div>
+            <p className="font-bold uppercase text-sm">CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM</p>
+            <p className="font-semibold text-xs underline underline-offset-4 tracking-widest mt-1">Độc lập - Tự do - Hạnh phúc</p>
           </div>
         </div>
 
@@ -1628,10 +1639,10 @@ export default function App() {
         </div>
 
         {/* Thông tin hồ sơ đơn vị */}
-        <div className="space-y-3 my-8 text-sm border-y border-dashed border-slate-300 py-6">
+        <div className="space-y-3 my-8 text-sm border-y border-dashed border-slate-300 p-2">
           <p>Tên Đơn vị Doanh nghiệp khảo sát: <strong className="uppercase">{session.company_name}</strong></p>
           <p>Mã số thuế đăng ký pháp lý: <strong className="font-mono">{session.tax_code}</strong></p>
-          <p>Ngành hẹp/Lĩnh vực xếp loại chính: <strong>{industries.find(i => i.id === selectedIndustryId)?.name}</strong></p>
+          <p>Ngành/Lĩnh vực xếp loại chính: <strong>{industries.find(i => i.id === selectedIndustryId)?.name}</strong></p>
           <p>Thời gian thẩm định trực tuyến: <strong>{new Date().toLocaleDateString("vi-VN")}</strong></p>
         </div>
 
@@ -1654,7 +1665,7 @@ export default function App() {
         </div>
 
         {/* LỘ TRÌNH ĐẦU TƯ CÔNG NGHỆ KHUYÊN DÙNG (CÁ NHÂN HÓA BỞI AI) */}
-        <div className="space-y-4 my-8">
+        <div className="space-y-4 my-8 p-2">
           <h3 className="font-bold text-xs uppercase border-b border-black pb-1">LỘ TRÌNH ĐỀ XUẤT CÔNG NGHỆ CHUYÊN BIỆT</h3>
           <p className="text-xs leading-relaxed text-justify">
             Căn cứ trên kết quả đối soát liên kết phụ thuộc công nghệ hẹp, doanh nghiệp cần tập trung bổ sung các mảng đầu tư hạ tầng lõi sau:
@@ -1686,16 +1697,16 @@ export default function App() {
         </div>
 
         {/* Chữ ký đóng dấu hành chính */}
-        <div className="grid grid-cols-2 gap-12 text-center mt-12 text-xs">
-          <div>
+        <div className="gap-12 text-center mt-12 text-xs mb-8">
+          {/* <div>
             <p className="font-bold uppercase">Đại Diện Doanh Nghiệp</p>
             <p className="italic text-[10px] text-slate-500 mt-1">(Ký, ghi rõ họ tên và đóng dấu)</p>
             <div className="h-20"></div>
             <p className="font-bold border-t border-slate-200 pt-1 w-32 mx-auto uppercase">{session.company_name}</p>
-          </div>
+          </div> */}
 
           <div>
-            <p className="font-bold uppercase">Hội Đồng Thâm Định SME-DX</p>
+            <p className="font-bold uppercase">Hội Đồng Thẩm Định SME-DX</p>
             <p className="italic text-[10px] text-slate-500 mt-1">(Bút phê số hóa trực tuyến)</p>
             <div className="h-12 flex justify-center items-center">
               <span className="border-2 border-red-600 rounded text-red-600 uppercase font-bold text-[10px] px-2 py-1 rotate-6">
@@ -1703,7 +1714,7 @@ export default function App() {
               </span>
             </div>
             <div className="h-8"></div>
-            <p className="font-bold border-t border-slate-200 pt-1 w-32 mx-auto uppercase">BỘ KHOA HỌC & CÔNG NGHỆ</p>
+            <p className="font-bold mx-auto uppercase">BỘ KHOA HỌC & CÔNG NGHỆ</p>
           </div>
         </div>
 

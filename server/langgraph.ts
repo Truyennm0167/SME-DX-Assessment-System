@@ -2,46 +2,313 @@ import { StateGraph, START, END, Annotation } from "@langchain/langgraph";
 import { Type } from "@google/genai";
 import { ai } from "./gemini.js";
 import { getSolutionsForIndustry, GROUP_QUESTIONS } from "./constants.js";
+import { fileURLToPath } from "url";
+import path from "path";
+import { execFileSync } from "child_process";
+import { exit } from "process";
+import dotenv from "dotenv";
+dotenv.config();
+
+const supervisor_llm = process.env.SUPERVISOR_LLM;
+const grader_llm = process.env.GRADER_LLM;
+const search_grounding_llm = process.env.SEARCH_GROUNDING_LLM;
+const rag_llm = process.env.RAG_LLM;
+const survey_llm = process.env.SURVEY_LLM;
+
+
+// Tương thích cả ES Module (khi chạy dev với tsx) và CommonJS (khi esbuild đóng gói)
+let currentDir = "";
+try {
+  currentDir = path.dirname(fileURLToPath(import.meta.url));
+} catch (e) {
+  currentDir = __dirname;
+}
 
 // Khai báo cấu trúc Annotation của LangGraph sử dụng Root mới
 export const GraphState = Annotation.Root({
+  // Legacy fields for server.ts compatibility
   session: Annotation<any>(),
   message: Annotation<string>(),
   reply: Annotation<string>(),
-  extracted_slots: Annotation<any[]>(),
-  detected_industry_id: Annotation<number | null>(),
-  solutions_detected: Annotation<string[]>(),
-  cross_validation_question: Annotation<string | null>(),
+  extracted_slots: Annotation<any[]>({
+    reducer: (a, b) => b ?? a,
+    default: () => []
+  }),
+  detected_industry_id: Annotation<number | null>({
+    reducer: (a, b) => b ?? a,
+    default: () => null
+  }),
+  solutions_detected: Annotation<string[]>({
+    reducer: (a, b) => b ?? a,
+    default: () => []
+  }),
+  cross_validation_question: Annotation<string | null>({
+    reducer: (a, b) => b ?? a,
+    default: () => null
+  }),
+
+  // Fields from temp/main.ipynb architecture
+  question: Annotation<string>(),
+  docs: Annotation<any[]>({
+    reducer: (a, b) => b ?? a,
+    default: () => []
+  }),
+  grade: Annotation<string>({
+    reducer: (a, b) => b ?? a,
+    default: () => ""
+  }),
+  answer: Annotation<string>({
+    reducer: (a, b) => b ?? a,
+    default: () => ""
+  }),
+  source: Annotation<string>({
+    reducer: (a, b) => b ?? a,
+    default: () => ""
+  }),
+  survey_responses: Annotation<Record<string, string>>({
+    reducer: (a, b) => ({ ...a, ...b }),
+    default: () => ({})
+  }),
+  next_question_id: Annotation<string>({
+    reducer: (a, b) => b ?? a,
+    default: () => ""
+  }),
+  suggested_options: Annotation<string[]>({
+    reducer: (a, b) => b ?? a,
+    default: () => []
+  }),
+  intent: Annotation<string>({
+    reducer: (a, b) => b ?? a,
+    default: () => ""
+  }),
 });
 
 export type GraphStateT = typeof GraphState.State;
 
-// NODE 1: Trích xuất thông tin (Extractor Node)
-export async function extractorNode(state: GraphStateT) {
+// NODE 1: Supervisor Node (Router)
+export async function supervisorNode(state: GraphStateT) {
   const session = state.session;
-  const message = state.message;
+  const message = state.message || state.question || "";
+
+  if (!ai) {
+    console.warn("[SUPERVISOR] Chạy chế độ demo, mặc định chuyển SURVEY");
+    return { intent: "SURVEY" };
+  }
+
+  const prompt = `
+    Lịch sử cuộc trò chuyện gần dưới dạng bối cảnh:
+    ${JSON.stringify(session.chatHistory.slice(-4))}
+    
+    Phân loại intent của người dùng:
+    Câu hỏi: ${message}
+
+    Chỉ trả lời bằng **RAG_SEARCH** hoặc **SURVEY**:
+    - RAG_SEARCH nếu là hỏi đáp, tra cứu pháp lý, khái niệm, quyết định...
+    - SURVEY nếu là trả lời khảo sát (quy mô, doanh thu, công nghệ đang dùng...)`;
+
+  try {
+    console.log("[SUPERVISOR] Kích hoạt Supervisor...")
+    const response = await ai.models.generateContent({
+      model: supervisor_llm,
+      contents: prompt,
+      config: {
+        temperature: 0.0,
+      }
+    });
+
+    const text = response.text ? response.text.trim().toUpperCase() : "SURVEY";
+    const intent = text.includes("RAG_SEARCH") ? "RAG_SEARCH" : "SURVEY";
+    console.log(`🧭 Intent: ${intent}`);
+    return { intent };
+  } catch (error) {
+    console.error("[SUPERVISOR ERROR]", error);
+    state.reply = "Xin lỗi, hệ thống đang gặp sự cố. Vui lòng thử lại sau.";
+    state["intent"] = "ERROR";
+    return state;
+  }
+}
+
+// NODE 2: RAG_SearchGrounding Node
+export async function ragSearchGroundingNode(state: GraphStateT) {
+  if (state["intent"] == "ERROR") {
+    return state;
+  }
+
+  const message = state.message || state.question || "";
 
   if (!ai) {
     return {
-      extracted_slots: [],
-      detected_industry_id: null,
-      solutions_detected: [],
+      reply: "Hệ thống đang chạy trong chế độ demo.",
+      answer: "Hệ thống đang chạy trong chế độ demo."
     };
   }
 
-  const currentIndustryId = state.detected_industry_id || session.industry_id;
+  // 1. Gọi retrieve.py bằng Python để truy xuất Chroma VectorStore cục bộ và Rerank bằng Flashrank
+  let docs: any[] = [];
+  try {
+    const pythonScript = path.join(currentDir, "retrieve.py");
+    const stdout = execFileSync("python", [pythonScript, message], { encoding: "utf-8" });
+    docs = JSON.parse(stdout.trim());
+    console.log(`[RAG SEARCH] Đã tìm và xếp hạng ${docs.length} tài liệu phù hợp.`);
+    console.log('Retrieval documents:', docs.slice(0, 3));
+  } catch (error) {
+    console.error("[RAG SEARCH ERROR] Triệu gọi retrieve.py thất bại:", error);
+    state["intent"] = "ERROR";
+    return state;
+  }
+
+  // 2. Chuẩn bị bối cảnh chấm điểm
+  const context = docs.length > 0
+    ? docs.map(d => d.page_content).join("\n\n---\n\n")
+    : "Không có tài liệu";
+  // console.log('Context: ', context);
+  // console.log('Question: ', message);
+
+  const graderPrompt = `Bạn là chuyên gia đánh giá tài liệu pháp luật.
+Đánh giá xem các tài liệu được cung cấp có đủ thông tin để trả lời câu hỏi một cách CHÍNH XÁC và ĐẦY ĐỦ không?
+
+Câu hỏi: ${message}
+
+Tài liệu:
+${context}
+
+Trả lời chỉ bằng **YES** hoặc **NO**.   
+- YES nếu có đủ thông tin chính xác.
+- NO nếu thiếu thông tin, mơ hồ, hoặc không liên quan trực tiếp.`;
+
+  let grade = "NO";
+  try {
+    console.log("[RAG NODE] Kích hoạt Grader...")
+    const response = await ai.models.generateContent({
+      model: grader_llm,
+      contents: graderPrompt,
+      config: {
+        temperature: 0.0,
+      }
+    });
+    const score = response.text ? response.text.toUpperCase() : "NO";
+    grade = score.includes("YES") ? "YES" : "NO";
+    console.log(`📊 Grader đánh giá tài liệu: ${grade}`);
+    // process.exit()
+
+  } catch (error) {
+    console.error("[RAG GRADER ERROR]", error);
+    grade = "ERROR";
+  }
+
+  let reply = "";
+  let source = "";
+
+  // 3. Xử lý Grounding/RAG tương ứng
+  if (grade === "ERROR") {
+    reply = "Gặp sự cố khi thực hiện tra cứu thông tin.";
+    return state;
+  } else if (grade === "NO") {
+    console.log("🔍 Grader đánh giá thiếu thông tin. Bật Grounding với Google Search...");
+    const searchPrompt = `Trả lời câu hỏi sau một cách chính xác. Sử dụng thông tin từ Google Search khi cần:\n\nCâu hỏi: ${message}`;
+    try {
+      const response = await ai.models.generateContent({
+        model: search_grounding_llm,
+        contents: searchPrompt,
+        config: {
+          temperature: 0,
+          tools: [{ googleSearch: {} }]
+        }
+      });
+      reply = response.text || "Không tìm thấy thông tin trên Google Search.";
+      source = "google_grounding";
+    } catch (error) {
+      console.error("[RAG GROUNDING ERROR]", error);
+      reply = "Gặp sự cố khi thực hiện tra cứu thông tin trên Internet.";
+      source = "error";
+    }
+  } else {
+    console.log("📊 Grader đánh giá đủ thông tin. Bật RAG...");
+    const ragContext = docs.map(d => {
+      const docTitle = d.metadata?.doc_title || "Không rõ";
+      const hierarchyPath = d.metadata?.hierarchy_path || "Không rõ";
+      return `Nguồn: ${docTitle} | ${hierarchyPath}\n${d.page_content}`;
+    }).join("\n\n---\n\n");
+
+    const ragPrompt = `Bạn là chuyên gia pháp luật Việt Nam về Chuyển đổi số.
+Trả lời CHÍNH XÁC, TRÍCH DẪN NGUỒN (văn bản, Điều, Khoản, hierarchy_path).
+Chỉ dùng thông tin từ context. Không suy diễn.
+
+Context:
+${ragContext}
+
+Câu hỏi: ${message}
+
+Trả lời:`;
+
+    try {
+      const response = await ai.models.generateContent({
+        model: rag_llm,
+        contents: ragPrompt,
+        config: {
+          temperature: 0.1,
+        }
+      });
+      reply = response.text || "";
+      source = "vector_rag";
+    } catch (error) {
+      console.error("[RAG SYNTHESIZE ERROR]", error);
+      reply = "Gặp sự cố khi tổng hợp câu trả lời từ tài liệu pháp lý.";
+      source = "error";
+    }
+  }
+
+  return {
+    reply: reply,
+    answer: reply,
+    docs: docs,
+    grade: grade,
+    source: source,
+  };
+}
+
+// NODE 3: Survey Node
+export async function surveyNode(state: GraphStateT) {
+  if (state["intent"] == "ERROR") {
+    return state;
+  }
+
+  const session = state.session;
+  const message = state.message || state.question || "";
+
+  if (!ai) {
+    return {
+      reply: "Hệ thống đang chạy trong chế độ demo.",
+      answer: "Hệ thống đang chạy trong chế độ demo."
+    };
+  }
+
+  const currentIndustryId = state.detected_industry_id || session?.industry_id || 1;
   const industrySolutions = getSolutionsForIndustry(currentIndustryId);
   const activeSolutionsString = industrySolutions.map(s => `- ${s.code}: ${s.name}`).join("\n");
 
-  const prompt = `Bạn là Trợ lý ảo tư vấn chuyển đổi số doanh nghiệp (bám sát Quyết định số 1567/QĐ-BKHCN của Bộ Khoa học và Công nghệ).
-Nhiệm vụ của bạn là đọc tin nhắn mới nhất của người dùng dưới đây, kết hợp với lịch sử gần nhất để trích xuất các thông tin / mốc thực tế để tự động điền (Slot-Filling).
+  // Tổng hợp dữ liệu khảo sát hiện có
+  const currentResponses = {
+    ...(session?.answers || {}),
+    ...(state.survey_responses || {})
+  };
 
-Tin nhắn mới của người dùng: "${message}"
+  // Làm sạch dữ liệu để tránh gửi các khóa kỹ thuật lên prompt
+  const cleanResponses: Record<string, string> = {};
+  for (const [k, v] of Object.entries(currentResponses)) {
+    if (!k.startsWith("_") && k !== "7.1") {
+      cleanResponses[k] = String(v);
+    }
+  }
 
+  const prompt = `Bạn là trợ lý khảo sát chuyển đổi số theo Quyết định 1567.
+Người dùng: ${message}
+
+Trạng thái khảo sát hiện tại của doanh nghiệp: ${JSON.stringify(cleanResponses)}
 Lịch sử cuộc trò chuyện gần dưới dạng bối cảnh:
 ${JSON.stringify(session.chatHistory.slice(-4))}
 
-Hãy rà soát xem tin nhắn mới này có chứa thông tin trả lời cho các tiêu chí/mốc sau không:
+Danh sách câu hỏi khảo sát:
 - 1.1: Quy mô nhân sự (các mốc chuẩn hóa: 'Dưới 10 người', '10–49 người', '50–199 người', 'Từ 200 người trở lên')
 - 1.2: Doanh thu năm gần nhất (các mốc chuẩn hóa: 'Dưới 2 tỷ VNĐ', '2-dưới 5 tỷ VNĐ', '5-10 tỷ', 'Trên 10 tỷ')
 - 2.1: Nhà cung cấp hạ tầng Cloud điện toán đám mây ('Không sử dụng cloud', 'FPT', 'Viettel', 'VNPT', 'Google', 'Amazon', 'Microsoft')
@@ -60,25 +327,38 @@ Hãy rà soát xem tin nhắn mới này có chứa thông tin trả lời cho c
 - 5.1: Mục tiêu chính khi chuyển đổi số của doanh nghiệp ('Tăng doanh thu', 'Tối ưu hóa chi phí', 'Nâng cao năng suất nhân sự', 'Tăng trải nghiệm khách hàng', 'Mở rộng phân khúc thị trường', 'Đổi mới sản xuất sản phẩm/dịch vụ')
 - 5.2: Mức độ sẵn sàng chuyển đổi số của doanh nghiệp ('Rất thấp', 'Thấp', 'Trung bình', 'Cao', 'Rất cao')
 - 5.3: Nỗ lực chuyển đổi số trước đây ('Không thành công', 'Rất ít hiệu quả', 'Tạm ổn', 'Tương đối thành công', 'Rất thành công')
+Trong đó: Câu 2.1, 2.4, 2.5, 4.1, 4.2, 5.1 là những câu dạng check box được chọn nhiều đáp án. Các câu còn lại là dạng radio button, chỉ chọn 1 đáp án.
 
 Đồng thời, đối với đặc thù liên kết công nghệ của ngành hẹp hiện tại (Ngành ID: ${currentIndustryId}), hãy phát hiện xem người dùng có nhắc đến việc đã trang bị hoặc đang sử dụng các giải pháp phần mềm sau đây không:
 ${activeSolutionsString}
 
-Trả về kết quả chuẩn định dạng JSON chứa chính xác:
-1. "extracted_slots": Mảng các đối tượng { "question_id": chuỗi câu hỏi VD '1.1', "value": văn bản giá trị mốc được chuẩn hóa }
-2. "detected_industry_id": ID của ngành nếu người dùng nêu rõ họ chuyển sang một ngành cụ thể (từ 1 đến 25), nếu không giữ nguyên null.
-3. "solutions_detected": Mảng các chuỗi mã giải pháp chuyên ngành (VD: 'PMS_Core', 'WMS_Core') phát hiện được là người dùng đang sử dụng.`;
+Hãy:
+1. Bóc tách thông tin dựa theo danh sách câu hỏi và cập nhật vào survey_responses_delta.
+2. Xác định next_question_id (ID câu hỏi tiếp theo, nếu đã xong hoặc đầy đủ thì trả về "DONE").
+3. Sinh 2-3 gợi ý trả lời cá nhân hóa ngắn gọn, gần gũi theo ngành nghề và quy mô.
+4. Phát hiện xem người dùng có nhắc đến việc đã trang bị hoặc đang sử dụng các giải pháp phần mềm chuyên ngành ở trên hay không. Trích xuất mã giải pháp vào solutions_detected.
+5. Xác định xem người dùng có muốn chuyển sang một ngành cụ thể (từ 1 đến 25) không. Trích xuất ID ngành đó vào detected_industry_id, nếu không có thì trả về null.
+
+Trả về kết quả JSON chứa chính xác:
+- "survey_responses_delta": Đối tượng chứa cặp khóa-trị (question_id: value) các thông tin khảo sát mới bóc tách được.
+- "next_question_id": Chuỗi câu hỏi khảo sát tiếp theo cần hỏi (VD: '1.2' hoặc 'DONE').
+- "suggested_options": Mảng 2-3 gợi ý trả lời ngắn gọn, gần gũi.
+- "explanation_or_query": Lời giải thích ngắn hoặc câu hỏi làm rõ/dẫn dắt khéo léo để hỏi tiếp tiêu chí tiếp theo.
+- "solutions_detected": Mảng các chuỗi mã giải pháp chuyên ngành phát hiện được.
+- "detected_industry_id": ID ngành nghề mới phát hiện được (nếu có), không thì trả về null.`;
 
   try {
+    console.log("[SURVEY NODE] Kích hoạt Survey Node...")
     const response = await ai.models.generateContent({
-      model: "gemma-4-31b-it",
+      // Use Gemini model that supports Structured JSON output
+      model: survey_llm,
       contents: prompt,
       config: {
         responseMimeType: "application/json",
         responseSchema: {
           type: Type.OBJECT,
           properties: {
-            extracted_slots: {
+            survey_responses_delta: {
               type: Type.ARRAY,
               items: {
                 type: Type.OBJECT,
@@ -89,175 +369,155 @@ Trả về kết quả chuẩn định dạng JSON chứa chính xác:
                 required: ["question_id", "value"]
               }
             },
-            detected_industry_id: { type: Type.INTEGER, nullable: true },
+            next_question_id: { type: Type.STRING },
+            suggested_options: {
+              type: Type.ARRAY,
+              items: { type: Type.STRING }
+            },
+            explanation_or_query: { type: Type.STRING },
             solutions_detected: {
               type: Type.ARRAY,
               items: { type: Type.STRING }
-            }
+            },
+            detected_industry_id: { type: Type.INTEGER, nullable: true }
           },
-          required: ["extracted_slots", "solutions_detected"]
+          required: ["survey_responses_delta", "next_question_id", "suggested_options", "explanation_or_query", "solutions_detected"]
         }
       }
     });
 
-    const text = response.text ? response.text.trim() : "{}";
-    const data = JSON.parse(text);
-  
-    console.log("[LANGGRAPH EXTRACTOR] Trích xuất thông tin thành công:", data);
-
-    return {
-      extracted_slots: data.extracted_slots || [],
-      detected_industry_id: data.detected_industry_id || null,
-      solutions_detected: data.solutions_detected || [],
-    };
-  } catch (error) {
-    console.error("[LANGGRAPH EXTRACTOR ERROR]", error);
-    return {
-      extracted_slots: [],
-      detected_industry_id: null,
-      solutions_detected: []
-    };
-  }
-}
-
-// NODE 2: Kiểm tra chéo đồng nhất (Cross Validation Node)
-export async function crossValidatorNode(state: GraphStateT) {
-  const session = state.session;
-  const solutionsDetected = state.solutions_detected || [];
-  
-  // Tổng hợp tất cả các giải pháp mà doanh nghiệp đang có (đã có từ trước + mới khai báo)
-  const allSolutions = Array.from(new Set([
-    ...(session.answers["7.1"] || []),
-    ...solutionsDetected
-  ]));
-
-  const industryId = state.detected_industry_id || session.industry_id;
-  const industrySolutions = getSolutionsForIndustry(industryId);
-
-  let crossValidationQuestion: string | null = null;
-
-  // Thực hiện đối soát kiểm tra chéo dựa trên quy chuẩn phụ thuộc công nghệ định nghĩa sẵn
-  for (const solCode of allSolutions) {
-    const solutionInfo = industrySolutions.find(s => s.code === solCode);
-    if (solutionInfo && solutionInfo.depends_on_code) {
-      const depCode = solutionInfo.depends_on_code;
-      
-      // Nếu giải pháp phụ thuộc không nằm trong tập giải pháp doanh nghiệp hiện có
-      if (!allSolutions.includes(depCode)) {
-        const depInfo = industrySolutions.find(s => s.code === depCode);
-        const depName = depInfo ? depInfo.name : depCode;
-        
-        // Phát hiện mâu thuẫn phụ thuộc công nghệ! Ghi nhận câu hỏi chất vấn chéo
-        crossValidationQuestion = `Anh/Chị đã trang bị và sử dụng giải pháp "${solutionInfo.name}", tuy nhiên hệ thống chưa ghi nhận thông tin về giải pháp nền tảng liên kết bắt buộc là "${depName}". Bên mình đã triển khai hay tích hợp "${depName}" chưa ạ?`;
-        console.log(`[LANGGRAPH CROSS-VALIDATOR] Tìm thấy mâu thuẫn liên kết phụ thuộc: ${solCode} yêu cầu ${depCode}`);
-        break; // Tối ưu hỏi từng mâu thuẫn một để tránh quá tải thông tin
+    // Safely parse the LLM response JSON, tolerating stray characters
+    let parsed = {};
+    if (response.text) {
+      try {
+        parsed = JSON.parse(response.text.trim());
+      } catch (e) {
+        // Attempt to extract the first JSON object from the string
+        const match = response.text.match(/\{[\s\S]*\}/);
+        if (match) {
+          try {
+            parsed = JSON.parse(match[0]);
+          } catch (e2) {
+            console.error('[SURVEY NODE] Failed to parse JSON response', e2);
+          }
+        } else {
+          console.error('[SURVEY NODE] Invalid JSON response', e);
+        }
       }
     }
-  }
+    const delta = parsed.survey_responses_delta || {};
+    const solutionsDetected = parsed.solutions_detected || [];
+    const detectedIndustryId = parsed.detected_industry_id || null;
+    console.log('History: ', JSON.stringify(session.chatHistory.slice(-4)))
+    console.log('Delta: ', delta);
+    console.log('Solutions Detected: ', solutionsDetected);
+    console.log('Detected Industry ID: ', detectedIndustryId);
+    console.log('Suggested Options: ', parsed.suggested_options);
+    console.log('Explanation or Query: ', parsed.explanation_or_query);
+    console.log('Next Question ID: ', parsed.next_question_id);
 
-  return {
-    cross_validation_question: crossValidationQuestion
-  };
-}
+    // Chuyển đổi delta sang extracted_slots để tương thích ngược với server.ts
+    const extracted_slots = Array.isArray(delta) ? delta : Object.entries(delta).map(([key, val]) => ({
+      question_id: key,
+      value: val
+    }));
+    console.log('Extracted Slots: ', extracted_slots);
 
-// NODE 3: Soạn thảo phản hồi (Responder Node)
-export async function responderNode(state: GraphStateT) {
-  const session = state.session;
-  const message = state.message;
-  const crossValidationQuestion = state.cross_validation_question;
-  const extractedSlots = state.extracted_slots || [];
 
-  if (!ai) {
-    return { reply: "Hệ thống đang chạy trong chế độ demo." };
-  }
+    // Quy trình Kiểm tra Chéo (Cross-Validation)
+    const existingSolutions = session?.answers?.["7.1"] || [];
+    const allSolutions = Array.from(new Set([...existingSolutions, ...solutionsDetected]));
+    const industryId = detectedIndustryId || session?.industry_id || currentIndustryId;
+    const industrySols = getSolutionsForIndustry(industryId);
+    let crossValidationQuestion: string | null = null;
 
-  // Cập nhật giả định các câu hỏi đã có câu trả lời để tìm câu hỏi tiếp theo
-  const tempAnswers = { ...(session.answers || {}) };
-  for (const slot of extractedSlots) {
-    if (slot.question_id && slot.value) {
-      tempAnswers[slot.question_id] = slot.value;
+    for (const solCode of allSolutions) {
+      const solutionInfo = industrySols.find(s => s.code === solCode);
+      if (solutionInfo && solutionInfo.depends_on_code) {
+        const depCode = solutionInfo.depends_on_code;
+        if (!allSolutions.includes(depCode)) {
+          const depInfo = industrySols.find(s => s.code === depCode);
+          const depName = depInfo ? depInfo.name : depCode;
+          crossValidationQuestion = `Anh/Chị đã trang bị và sử dụng giải pháp "${solutionInfo.name}", tuy nhiên hệ thống chưa ghi nhận thông tin về giải pháp nền tảng liên kết bắt buộc là "${depName}". Bên mình đã triển khai hay tích hợp "${depName}" chưa ạ?`;
+          console.log(`[LANGGRAPH SURVEY] Tìm thấy mâu thuẫn liên kết phụ thuộc: ${solCode} yêu cầu ${depCode}`);
+          break;
+        }
+      }
     }
-  }
 
-  // Tìm câu hỏi đầu tiên còn trống từ nhóm 1 đến nhóm 5 để dẫn dắt phỏng vấn thông minh
-  const trackGroups = [1, 2, 3, 4, 5];
-  let nextMissingQuestionGuidance = "";
+    let finalReply = parsed.explanation_or_query || "";
+    if (crossValidationQuestion) {
+      try {
+        const blendPrompt = `Bạn là Trợ lý ảo tư vấn chuyển đổi số doanh nghiệp chuẩn quốc gia.
+Đang có mâu thuẫn liên kết phụ thuộc công nghệ trong doanh nghiệp này:
+"${crossValidationQuestion}"
 
-  for (const gId of trackGroups) {
-    const qIds = GROUP_QUESTIONS[gId] || [];
-    const missing = qIds.filter(id => {
-      const val = tempAnswers[id];
-      return val === undefined || val === null || val === "";
-    });
-
-    if (missing.length > 0) {
-      nextMissingQuestionGuidance = `Trong Nhóm tiêu chí ${gId}, doanh nghiệp hiện chưa có câu trả lời hoàn thiện cho: [${missing.join(", ")}]. Hãy khéo léo gợi mở, phỏng vấn hoặc giải thích ý nghĩa của các tiêu chí này để họ chia sẻ thêm.`;
-      break;
-    }
-  }
-
-  if (!nextMissingQuestionGuidance) {
-    // Nếu các nhóm 1-5 đã đầy đủ, kiểm tra phẩn công nghệ chuyên ngành (Nhóm 7)
-    const selectedS7 = tempAnswers["7.1"] || [];
-    if (selectedS7.length === 0) {
-      nextMissingQuestionGuidance = "Hiện tại doanh nghiệp đã cung cấp đủ thông tin khảo sát chung, nhưng chưa ghi nhận giải pháp công nghệ chuyên ngành nào ở Nhóm 7. Hãy gợi nhắc họ nêu các phần mềm, ứng dụng họ sử dụng cho chuyên môn ngành.";
-    }
-  }
-
-  const prompt = `Bạn là Trợ lý ảo tư vấn chuyển đổi số doanh nghiệp chuẩn quốc gia (SME-DX, Bộ Khoa học và Công nghệ).
-Hãy soạn thảo phản hồi phân tích phản hồi thông minh, sâu sát bằng tiếng Việt ấm áp, hành chính nhưng dễ hiểu, truyền cảm hứng.
-
-Tin nhắn mới từ doanh nghiệp: "${message}"
-
-Bối cảnh doanh nghiệp:
-- Tên công ty: ${session.company_name}
-- Ngành nghề ID: ${state.detected_industry_id || session.industry_id}
-- Số tiêu chí mới ghi nhận thêm qua hội thoại này: ${JSON.stringify(extractedSlots)}
-- Giải pháp chuyên ngành phát hiện được: ${JSON.stringify(state.solutions_detected)}
-
-Định hướng viết câu phản hồi:
-${crossValidationQuestion ? `CỰC KỲ QUAN TRỌNG: Đang có mâu thuẫn liên kết phụ thuộc công nghệ. Bạn hãy tích hợp câu hỏi kiểm tra chéo sau vào lời phản hồi một cách tự nhiên tinh tế, giải thích tại sao hai giải pháp này cần đi kèm nhau:\n"${crossValidationQuestion}"` : `Hành trình tư duy tốt. Bạn hãy ghi nhận điểm phỏng vấn của họ, đưa ra lời giải thích sắc bén và dẫn dắt khéo léo để hỏi tiếp tiêu chí sau:\n${nextMissingQuestionGuidance || "Toàn bộ khảo sát đã hoàn tất đầy đủ 100%! Hãy chúc mừng nỗ lực của doanh nghiệp và mời họ xem bảng phân tích TOPSIS chi tiết ở bảng đồ thị phía trên."}`}
+Hãy viết lại phản hồi sau đây để lồng ghép câu hỏi kiểm tra chéo này một cách tự nhiên và tinh tế nhất, giải thích tại sao hai giải pháp này cần đi kèm nhau:
+"${finalReply}"
 
 Trả về kết quả JSON chứa:
 "reply": Văn bản phản hồi bằng Tiếng Việt chỉ chu, chuyên sâu, không dùng các ký tự markdown quá đà, xuống dòng phân đoạn rõ ràng để người đọc dễ theo dõi.`;
 
-  try {
-    const response = await ai.models.generateContent({
-      model: "gemini-3.5-flash",
-      contents: prompt,
-      config: {
-        responseMimeType: "application/json",
-        responseSchema: {
-          type: Type.OBJECT,
-          properties: {
-            reply: { type: Type.STRING }
-          },
-          required: ["reply"]
+        const blendRes = await ai.models.generateContent({
+          model: "gemini-3.5-flash",
+          contents: blendPrompt,
+          config: {
+            responseMimeType: "application/json",
+            responseSchema: {
+              type: Type.OBJECT,
+              properties: {
+                reply: { type: Type.STRING }
+              },
+              required: ["reply"]
+            }
+          }
+        });
+        const blendParsed = JSON.parse(blendRes.text ? blendRes.text.trim() : "{}");
+        if (blendParsed.reply) {
+          finalReply = blendParsed.reply;
         }
+      } catch (blendErr) {
+        console.error("[SURVEY BLEND ERROR]", blendErr);
+        finalReply = `${finalReply}\n\n${crossValidationQuestion}`;
       }
-    });
+    } else if (parsed.next_question_id === "DONE") {
+      finalReply = `Toàn bộ khảo sát đã hoàn tất đầy đủ 100%! Tôi xin chúc mừng nỗ lực của doanh nghiệp mình. Anh/chị vui lòng xem bảng phân tích chi tiết cấp độ và biểu đồ nhện ở giao diện bên cạnh nhé.`;
+    }
 
-    const parsed = JSON.parse(response.text ? response.text.trim() : "{}");
     return {
-      reply: parsed.reply || "Cảm ơn thông tin của bên mình, tôi đã ghi nhận hệ thống."
+      survey_responses: delta,
+      extracted_slots: extracted_slots,
+      detected_industry_id: detectedIndustryId,
+      solutions_detected: solutionsDetected,
+      cross_validation_question: crossValidationQuestion,
+      next_question_id: parsed.next_question_id || "",
+      suggested_options: parsed.suggested_options || [],
+      reply: finalReply,
+      answer: finalReply,
     };
   } catch (error) {
-    console.error("[LANGGRAPH RESPONDER ERROR]", error);
+    console.error("[LANGGRAPH SURVEY ERROR]", error);
     return {
-      reply: "Tôi đã tiếp nhận thông tin từ bạn và đã đồng bộ cập nhật hồ sơ khảo sát."
+      reply: "Tôi đã tiếp nhận thông tin từ bạn và đã đồng bộ cập nhật hồ sơ khảo sát.",
+      answer: "Tôi đã tiếp nhận thông tin từ bạn và đã đồng bộ cập nhật hồ sơ khảo sát.",
     };
   }
 }
 
-// Xây dựng sơ đồ điều phối với StateGraph
+// Xây dựng sơ đồ điều phối với StateGraph và định tuyến dựa trên Intent
 const workflow = new StateGraph(GraphState)
-  .addNode("extractor", extractorNode)
-  .addNode("crossValidator", crossValidatorNode)
-  .addNode("responder", responderNode)
-  .addEdge(START, "extractor")
-  .addEdge("extractor", "crossValidator")
-  .addEdge("crossValidator", "responder")
-  .addEdge("responder", END);
+  .addNode("Supervisor", supervisorNode)
+  .addNode("RAG_SearchGrounding", ragSearchGroundingNode)
+  .addNode("Survey", surveyNode)
+  .addEdge(START, "Supervisor")
+  .addConditionalEdges(
+    "Supervisor",
+    (state) => {
+      return state.intent === "RAG_SEARCH" ? "RAG_SearchGrounding" : "Survey";
+    }
+  )
+  .addEdge("RAG_SearchGrounding", END)
+  .addEdge("Survey", END);
 
 // Biên dịch đồ thị
 export const agentGraph = workflow.compile();
