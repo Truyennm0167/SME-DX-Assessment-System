@@ -6,5 +6,5 @@ coverage/
 *.log
 .env*
 !.env.example
-temp/
+temp (AI is not allowed to read)/
 documents/

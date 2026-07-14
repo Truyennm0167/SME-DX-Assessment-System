@@ -8,7 +8,7 @@ import { getSession, saveSession } from "./server/db.js";
 import { ai } from "./server/gemini.js";
 import { computeScoreAssessments, calculateAnchoredTopsis } from "./server/scoring.js";
 import { agentGraph } from "./server/langgraph.js";
-import { SurveySession, AgentState } from "./server/types.js";
+import { SurveySession, AgentState, ChatMessage } from "./server/types.js";
 
 dotenv.config();
 
@@ -28,7 +28,8 @@ app.post("/api/session/start", async (req, res) => {
     return res.status(400).json({ error: "Vui lòng nhập mã số thuế và tên doanh nghiệp chính xác." });
   }
 
-  const sessionId = "session-" + Math.random().toString(36).substr(2, 9);
+  // Đổi thành UUID khớp với DB column `id` của bảng `surveys`
+  const surveyId = crypto.randomUUID ? crypto.randomUUID() : "session-" + Math.random().toString(36).substr(2, 9);
 
   // Ánh xạ Lĩnh vực hoạt động chính (main_field) sang một ngành hẹp mặc định hợp lý khởi động
   let defaultIndustryId = 1; // Bán lẻ làm mặc định gốc
@@ -36,7 +37,6 @@ app.post("/api/session/start", async (req, res) => {
   if (industry_id && INDUSTRIES.some(ind => ind.id === Number(industry_id))) {
     defaultIndustryId = Number(industry_id);
   } else if (main_field) {
-    // Find matching industry by name
     const matched = INDUSTRIES.find(ind => ind.name.toLowerCase() === main_field.toLowerCase() || ind.name === main_field);
     if (matched) {
       defaultIndustryId = matched.id;
@@ -53,24 +53,27 @@ app.post("/api/session/start", async (req, res) => {
     }
   }
 
+  const welcomeText = `Xin chào đại diện doanh nghiệp ${company_name}! Em là Trợ lý ảo tư vấn chuyển đổi số bám sát Quyết định 1567/QĐ-BKHCN. Hãy cùng trò chuyện tự nhiên cùng em hoặc tích chọn trực tiếp bảng câu hỏi động bên phải để tìm ra cấp độ chuyển đổi số chuẩn mực của doanh nghiệp anh/chị nhé.\nĐể hiểu đúng quy mô của doanh nghiệp mình, anh/chị vui lòng chia sẻ số lượng nhân sự hiện tại và doanh thu năm gần nhất của công ty mình là bao nhiêu được không ạ?`;
+
   const newSession: SurveySession = {
-    id: sessionId,
+    id: surveyId,
+    enterprise_id: "", // Sẽ được sinh tự động và cập nhật khi saveSession
     industry_id: defaultIndustryId,
-    tax_code: tax_code,
-    company_name: company_name,
+    tax_id: tax_code,
+    enterprise_name: company_name,
     address: address || "",
     main_field: main_field || "Bán lẻ",
-    survey_status: "IN_PROGRESS",
+    status: "in_progress",
     current_group: 1,
     answers: {},
     chatHistory: [
-      { sender: "agent", text: `Xin chào đại diện doanh nghiệp ${company_name}! Em là Trợ lý ảo tư vấn chuyển đổi số bám sát Quyết định 1567/QĐ-BKHCN. Hãy cùng trò chuyện tự nhiên cùng em hoặc tích chọn trực tiếp bảng câu hỏi động bên phải để tìm ra cấp độ chuyển đổi số chuẩn mực của doanh nghiệp anh/chị nhé.\nĐể hiểu đúng quy mô của doanh nghiệp mình, anh/chị vui lòng chia sẻ số lượng nhân sự hiện tại và doanh thu năm gần nhất của công ty mình là bao nhiêu được không ạ?` },
+      { role: "assistant", content: welcomeText }
     ]
   };
 
   await saveSession(newSession);
 
-  res.json({ session_id: sessionId, session: newSession });
+  res.json({ session_id: surveyId, session: newSession });
 });
 
 // 1b. Tra cứu mã số thuế doanh nghiệp (API Proxy tới VietQR)
@@ -171,12 +174,12 @@ app.post("/api/session/:id/chat", async (req, res) => {
     }
 
     // 1. Lưu tin nhắn của user vào hội thoại tạm thời
-    session.chatHistory.push({ sender: "user", text: message });
+    session.chatHistory.push({ role: "user", content: message });
 
     // 2. Kiểm tra xem Gemini API có cấu hình không
     if (!ai) {
       const fallbackReply = `[HỆ THỐNG TRONG CHẾ ĐỘ DEMO] Cảm ơn thông tin phản hồi từ bên mình: "${message}". Tôi đã ghi nhận nội dung trao đổi này để lưu trữ và phân tích.\n\n*Mách nhỏ cho lập trình viên:* Bạn đang chạy ứng dụng cục bộ ở chế độ Demo (không có API Key). Để kết nối và trò chuyện tương tác trực tuyến với Trợ lý AI thực tế, vui lòng tạo tệp tin \`.env\` tại thư mục gốc của dự án và điền mã khóa \`GEMINI_API_KEY="MÃ_API_KEY_CỦA_BẠN"\`.`;
-      session.chatHistory.push({ sender: "agent", text: fallbackReply });
+      session.chatHistory.push({ role: "assistant", content: fallbackReply });
       await saveSession(session);
       return res.json({ session, reply: fallbackReply });
     }
@@ -212,7 +215,7 @@ app.post("/api/session/:id/chat", async (req, res) => {
                   : [];
 
               // New values come as a comma‑separated string
-              const newVals = slot.value.split(/\s*,\s*/).map(v => v.trim());
+              const newVals = slot.value.split(/\s*,\s*/).map((v: string) => v.trim());
 
               // Merge, deduplicate, keep as an array
               const merged = Array.from(new Set([...existingVals, ...newVals]));
@@ -231,7 +234,6 @@ app.post("/api/session/:id/chat", async (req, res) => {
             }
           } catch (slotError) {
             console.error("[SLOT PROCESSING ERROR]", slotError);
-            // Continue with other slots even if one fails
           }
         }
       }
@@ -240,7 +242,7 @@ app.post("/api/session/:id/chat", async (req, res) => {
       const reply = finalState.reply || "Tôi đã nhận được thông tin, hãy tiếp tục trao đổi nhé.";
 
       // 6. Save agent reply to chat history
-      session.chatHistory.push({ sender: "agent", text: reply });
+      session.chatHistory.push({ role: "assistant", content: reply });
 
       // 7. Persist session to Supabase
       await saveSession(session);
@@ -258,7 +260,7 @@ app.post("/api/session/:id/chat", async (req, res) => {
     } catch (error: any) {
       console.error("[LANGGRAPH ORCHESTRATION CHAT ERROR]", error);
       const errReply = `Có một lỗi nhỏ khi kết nối phân tích câu chat của bạn thông qua LangGraph. Tuy nhiên, bạn hoàn toàn có thể tiếp tục tích tay vào các mốc câu hỏi bên phải nhé! Chi tiết: ${error.message}`;
-      session.chatHistory.push({ sender: "agent", text: errReply });
+      session.chatHistory.push({ role: "assistant", content: errReply });
       await saveSession(session);
       return res.json({ session, reply: errReply });
     }

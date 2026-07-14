@@ -14,19 +14,23 @@ export interface Solution {
 }
 
 export interface ChatMessage {
-  sender: "user" | "agent";
-  text: string;
+  id?: string;
+  role: "user" | "assistant" | "system";
+  content: string;
+  metadata?: any;
+  created_at?: string;
 }
 
 export interface SurveySession {
-  id: string;
+  id: string; // Bản chất là survey_id
+  enterprise_id: string;
   industry_id: number;
-  tax_code: string;
-  company_name: string;
+  tax_id: string;
+  enterprise_name: string;
   address?: string;
   main_field?: string;
-  survey_status: "IN_PROGRESS" | "COMPLETED";
-  current_group: number;
+  status: "in_progress" | "completed";
+  current_group: number; // in-memory only
   answers: Record<string, any>;
   chatHistory: ChatMessage[];
 }

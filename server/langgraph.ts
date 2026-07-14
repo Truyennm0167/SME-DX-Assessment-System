@@ -2,10 +2,7 @@ import { StateGraph, START, END, Annotation } from "@langchain/langgraph";
 import { Type } from "@google/genai";
 import { ai } from "./gemini.js";
 import { getSolutionsForIndustry, GROUP_QUESTIONS } from "./constants.js";
-import { fileURLToPath } from "url";
-import path from "path";
-import { execFileSync } from "child_process";
-import { exit } from "process";
+import { retrieve } from "./retrieve.js";
 import dotenv from "dotenv";
 dotenv.config();
 
@@ -14,15 +11,8 @@ const grader_llm = process.env.GRADER_LLM;
 const search_grounding_llm = process.env.SEARCH_GROUNDING_LLM;
 const rag_llm = process.env.RAG_LLM;
 const survey_llm = process.env.SURVEY_LLM;
+const conflict_llm = process.env.CONFLICT_LLM;
 
-
-// Tương thích cả ES Module (khi chạy dev với tsx) và CommonJS (khi esbuild đóng gói)
-let currentDir = "";
-try {
-  currentDir = path.dirname(fileURLToPath(import.meta.url));
-} catch (e) {
-  currentDir = __dirname;
-}
 
 // Khai báo cấu trúc Annotation của LangGraph sử dụng Root mới
 export const GraphState = Annotation.Root({
@@ -97,7 +87,7 @@ export async function supervisorNode(state: GraphStateT) {
 
   const prompt = `
     Lịch sử cuộc trò chuyện gần dưới dạng bối cảnh:
-    ${JSON.stringify(session.chatHistory.slice(-4))}
+    ${JSON.stringify(session.chatHistory.slice(-4).map(h => ({ role: h.role, content: h.content })))}
     
     Phân loại intent của người dùng:
     Câu hỏi: ${message}
@@ -143,16 +133,14 @@ export async function ragSearchGroundingNode(state: GraphStateT) {
     };
   }
 
-  // 1. Gọi retrieve.py bằng Python để truy xuất Chroma VectorStore cục bộ và Rerank bằng Flashrank
+  // 1. Truy xuất tài liệu từ Supabase pgvector và rerank bằng FlashRank (TypeScript)
   let docs: any[] = [];
   try {
-    const pythonScript = path.join(currentDir, "retrieve.py");
-    const stdout = execFileSync("python", [pythonScript, message], { encoding: "utf-8" });
-    docs = JSON.parse(stdout.trim());
+    docs = await retrieve(message);
     console.log(`[RAG SEARCH] Đã tìm và xếp hạng ${docs.length} tài liệu phù hợp.`);
     console.log('Retrieval documents:', docs.slice(0, 3));
   } catch (error) {
-    console.error("[RAG SEARCH ERROR] Triệu gọi retrieve.py thất bại:", error);
+    console.error("[RAG SEARCH ERROR] Truy xuất tài liệu thất bại:", error);
     state["intent"] = "ERROR";
     return state;
   }
@@ -306,7 +294,7 @@ Người dùng: ${message}
 
 Trạng thái khảo sát hiện tại của doanh nghiệp: ${JSON.stringify(cleanResponses)}
 Lịch sử cuộc trò chuyện gần dưới dạng bối cảnh:
-${JSON.stringify(session.chatHistory.slice(-4))}
+${JSON.stringify(session.chatHistory.slice(-4).map(h => ({ role: h.role, content: h.content })))}
 
 Danh sách câu hỏi khảo sát:
 - 1.1: Quy mô nhân sự (các mốc chuẩn hóa: 'Dưới 10 người', '10–49 người', '50–199 người', 'Từ 200 người trở lên')
@@ -387,7 +375,7 @@ Trả về kết quả JSON chứa chính xác:
     });
 
     // Safely parse the LLM response JSON, tolerating stray characters
-    let parsed = {};
+    let parsed: any = {};
     if (response.text) {
       try {
         parsed = JSON.parse(response.text.trim());
@@ -408,7 +396,7 @@ Trả về kết quả JSON chứa chính xác:
     const delta = parsed.survey_responses_delta || {};
     const solutionsDetected = parsed.solutions_detected || [];
     const detectedIndustryId = parsed.detected_industry_id || null;
-    console.log('History: ', JSON.stringify(session.chatHistory.slice(-4)))
+    console.log('History: ', JSON.stringify(session.chatHistory.slice(-4).map(h => ({ role: h.role, content: h.content }))))
     console.log('Delta: ', delta);
     console.log('Solutions Detected: ', solutionsDetected);
     console.log('Detected Industry ID: ', detectedIndustryId);
@@ -459,7 +447,7 @@ Trả về kết quả JSON chứa:
 "reply": Văn bản phản hồi bằng Tiếng Việt chỉ chu, chuyên sâu, không dùng các ký tự markdown quá đà, xuống dòng phân đoạn rõ ràng để người đọc dễ theo dõi.`;
 
         const blendRes = await ai.models.generateContent({
-          model: "gemini-3.5-flash",
+          model: conflict_llm || "gemini-3.5-flash",
           contents: blendPrompt,
           config: {
             responseMimeType: "application/json",

@@ -281,7 +281,7 @@ export default function App() {
         }
       })
       .catch((err) => console.error("Lỗi lấy giải pháp ngành hẹp:", err));
-  }, [selectedIndustryId, session]);
+  }, [selectedIndustryId, !!session]);
 
   // Cuộn tin nhắn xuống đáy khi thực sự có tin nhắn mới hoặc đang gửi chat (chỉ cuộn phần khung chat, không cuộn màn hình)
   useEffect(() => {
@@ -412,10 +412,15 @@ export default function App() {
           setDxDescription(data.topsis.level_description);
         }
         if (data.session) {
-          setSession(data.session);
-          if (data.session.answers["7.1"]) {
-            setSelectedSolutions(data.session.answers["7.1"]);
-          }
+          setSession((prev) => {
+            if (!prev) return null;
+            // Giữ nguyên answers mới nhất từ client để tránh race condition/flicker
+            return {
+              ...data.session,
+              answers: { ...data.session.answers, ...prev.answers }
+            };
+          });
+          // Bỏ qua việc cập nhật setSelectedSolutions từ response để tránh làm flicker nhóm câu hỏi 7 (đã được cập nhật trực tiếp từ client)
         }
       }
     } catch (err) {
@@ -498,7 +503,7 @@ export default function App() {
       if (!prev) return null;
       return {
         ...prev,
-        chatHistory: [...prev.chatHistory, { sender: "user", text }]
+        chatHistory: [...prev.chatHistory, { role: "user", content: text }]
       };
     });
 
@@ -1118,7 +1123,7 @@ export default function App() {
                 </span>
               </h1>
               <p className="text-[11px] text-slate-400 dark:text-slate-400">
-                Doanh nghiệp: <strong className="text-slate-600 dark:text-slate-200">{session.company_name}</strong> | MST: <strong className="font-mono text-slate-600 dark:text-slate-300">{session.tax_code}</strong>
+                Doanh nghiệp: <strong className="text-slate-600 dark:text-slate-200">{session.enterprise_name}</strong> | MST: <strong className="font-mono text-slate-600 dark:text-slate-300">{session.tax_id}</strong>
               </p>
             </div>
           </div>
@@ -1232,6 +1237,13 @@ export default function App() {
               })}
             </div>
 
+            {/* Nút Hoàn thành khảo sát. Khi tiến độ là 100% thì sẽ xuất hiện nút này. */}
+            {completionInfo.percent === 100 && (
+              <div className="flex items-center gap-2">
+                <button className="bg-blue-600 text-white border-blue-600 dark:bg-blue-500 dark:border-blue-500 shadow px-4 py-2 rounded-xl text-sm font-bold cursor-pointer hover:scale-[1.02] active:scale-[0.98]" onClick={() => { }} >Hoàn thành</button>
+              </div>
+            )}
+
           </div>
         </div>
       </div>
@@ -1272,23 +1284,23 @@ export default function App() {
                   initial={{ opacity: 0, scale: 0.99 }}
                   animate={{ opacity: 1, scale: 1 }}
                   transition={{ duration: 0.2, ease: "easeOut" }}
-                  className={`flex gap-2.5 items-end ${item.sender === 'user' ? 'justify-end' : 'justify-start'}`}
+                  className={`flex gap-2.5 items-end ${item.role === 'user' ? 'justify-end' : 'justify-start'}`}
                 >
 
-                  {item.sender === 'agent' && (
+                  {item.role === 'assistant' && (
                     <div className="w-8 h-8 rounded-lg bg-blue-50 dark:bg-blue-950/40 border border-blue-100 dark:border-blue-900/60 flex items-center justify-center shrink-0">
                       <Bot className="w-4 h-4 text-blue-600 dark:text-blue-400" />
                     </div>
                   )}
 
-                  <div className={`max-w-[85%] text-xs p-3.5 rounded-2xl ${item.sender === 'user'
+                  <div className={`max-w-[85%] text-xs p-3.5 rounded-2xl ${item.role === 'user'
                     ? 'chat-bubble-user font-medium'
                     : 'chat-bubble-agent text-slate-700 dark:text-slate-200 leading-relaxed border border-slate-200 dark:border-slate-800 shadow-xs'
                     }`}>
-                    {item.sender === 'agent' ? parseAgentMessage(item.text) : item.text}
+                    {item.role === 'assistant' ? parseAgentMessage(item.content) : item.content}
                   </div>
 
-                  {item.sender === 'user' && (
+                  {item.role === 'user' && (
                     <div className="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center shrink-0">
                       <User className="w-4 h-4 text-slate-600 dark:text-slate-400" />
                     </div>
@@ -1382,8 +1394,16 @@ export default function App() {
 
                         return (
                           <div key={q.id} className="space-y-2">
-                            <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 leading-relaxed">
-                              {q.label}
+                            <label className="flex items-center gap-1.5 text-xs font-bold text-slate-700 dark:text-slate-300 leading-relaxed">
+                              <span>{q.label}</span>
+                              <button
+                                type="button"
+                                onClick={() => setChatMessage(`Giải thích cho tôi: ${q.label}`)}
+                                className="inline-flex items-center justify-center p-0.5 rounded-full text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer shrink-0"
+                                title="Yêu cầu AI giải thích câu hỏi này"
+                              >
+                                <HelpCircle className="w-3.5 h-3.5" />
+                              </button>
                             </label>
 
                             {/* Render câu hỏi chọn 1 (Select) */}
@@ -1473,7 +1493,7 @@ export default function App() {
                           Doanh nghiệp đang thực hiện:
                         </span>
                         <span className="text-xs font-semibold text-slate-700 dark:text-slate-200 block">
-                          {session?.company_name} (MST: {session?.tax_code})
+                          {session?.enterprise_name} (MST: {session?.tax_id})
                         </span>
                       </div>
                       <div>
@@ -1640,8 +1660,8 @@ export default function App() {
 
         {/* Thông tin hồ sơ đơn vị */}
         <div className="space-y-3 my-8 text-sm border-y border-dashed border-slate-300 p-2">
-          <p>Tên Đơn vị Doanh nghiệp khảo sát: <strong className="uppercase">{session.company_name}</strong></p>
-          <p>Mã số thuế đăng ký pháp lý: <strong className="font-mono">{session.tax_code}</strong></p>
+          <p>Tên Đơn vị Doanh nghiệp khảo sát: <strong className="uppercase">{session.enterprise_name}</strong></p>
+          <p>Mã số thuế đăng ký pháp lý: <strong className="font-mono">{session.tax_id}</strong></p>
           <p>Ngành/Lĩnh vực xếp loại chính: <strong>{industries.find(i => i.id === selectedIndustryId)?.name}</strong></p>
           <p>Thời gian thẩm định trực tuyến: <strong>{new Date().toLocaleDateString("vi-VN")}</strong></p>
         </div>
@@ -1702,7 +1722,7 @@ export default function App() {
             <p className="font-bold uppercase">Đại Diện Doanh Nghiệp</p>
             <p className="italic text-[10px] text-slate-500 mt-1">(Ký, ghi rõ họ tên và đóng dấu)</p>
             <div className="h-20"></div>
-            <p className="font-bold border-t border-slate-200 pt-1 w-32 mx-auto uppercase">{session.company_name}</p>
+            <p className="font-bold border-t border-slate-200 pt-1 w-32 mx-auto uppercase">{session.enterprise_name}</p>
           </div> */}
 
           <div>

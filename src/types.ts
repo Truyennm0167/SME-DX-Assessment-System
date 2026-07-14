@@ -18,17 +18,26 @@ export interface Solution {
   reason?: string;
 }
 
+export interface ChatMessage {
+  id?: string;
+  role: "user" | "assistant" | "system";
+  content: string;
+  metadata?: any;
+  created_at?: string;
+}
+
 export interface SurveySession {
-  id: string;
+  id: string; // survey_id
+  enterprise_id: string;
   industry_id: number;
-  tax_code: string;
-  company_name: string;
+  tax_id: string;
+  enterprise_name: string;
   address?: string;
   main_field?: string;
-  survey_status: "IN_PROGRESS" | "COMPLETED";
+  status: "in_progress" | "completed";
   current_group: number;
   answers: Record<string, any>;
-  chatHistory: { sender: "user" | "agent"; text: string }[];
+  chatHistory: ChatMessage[];
 }
 
 export interface Question {
