@@ -164,6 +164,8 @@ export default function App() {
   const [dxDescription, setDxDescription] = useState<string>(
     "Doanh nghiệp chưa có sự áp dụng công nghệ số rõ nét ở các mảng vận hành chủ chốt, nhận thức về lợi ích của sự dịch chuyển mô hình còn khá sơ lược."
   );
+  const [isCompleting, setIsCompleting] = useState(false);
+  const [isSurveyCompleted, setIsSurveyCompleted] = useState(false);
 
   // Form group states
   const [activeTab, setActiveTab] = useState<number>(1);
@@ -351,9 +353,8 @@ export default function App() {
     }
   };
 
-  // Đồng bộ hóa kết quả đánh giá lên Frontend và tính toán chỉ số TOPSIS
+  // Đồng bộ hóa session từ Backend (không tính TOPSIS real-time nữa)
   const syncAssessments = (currentSession: SurveySession) => {
-    // Gọi API response rỗng để trigger tính toán metrics từ Backend Express
     fetch(`/api/session/${currentSession.id}/response`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -362,14 +363,6 @@ export default function App() {
       .then((res) => res.json())
       .then((data) => {
         if (data.status === "success") {
-          setScoreG2(data.g2);
-          setScoreG3(data.g3);
-          setScoreG7(data.g7);
-          if (data.topsis) {
-            setTopsisScore(data.topsis.closeness_score);
-            setDxLevel(data.topsis.dx_level);
-            setDxDescription(data.topsis.level_description);
-          }
           if (data.session) {
             setSession(data.session);
             setSelectedIndustryId(data.session.industry_id);
@@ -403,14 +396,6 @@ export default function App() {
       });
       const data = await response.json();
       if (data.status === "success") {
-        setScoreG2(data.g2);
-        setScoreG3(data.g3);
-        setScoreG7(data.g7);
-        if (data.topsis) {
-          setTopsisScore(data.topsis.closeness_score);
-          setDxLevel(data.topsis.dx_level);
-          setDxDescription(data.topsis.level_description);
-        }
         if (data.session) {
           setSession((prev) => {
             if (!prev) return null;
@@ -420,7 +405,6 @@ export default function App() {
               answers: { ...data.session.answers, ...prev.answers }
             };
           });
-          // Bỏ qua việc cập nhật setSelectedSolutions từ response để tránh làm flicker nhóm câu hỏi 7 (đã được cập nhật trực tiếp từ client)
         }
       }
     } catch (err) {
@@ -555,6 +539,47 @@ export default function App() {
       setScoreG3(0);
       setScoreG7(0);
       setActiveTab(1);
+      setIsSurveyCompleted(false);
+    }
+  };
+
+  // Hoàn thành khảo sát và tính điểm TOPSIS chung cuộc
+  const handleCompleteSurvey = async () => {
+    if (!session) return;
+    if (isCompleting) return;
+
+    if (!window.confirm("Bạn có chắc chắn muốn hoàn thành khảo sát? Sau khi hoàn thành, hệ thống sẽ tính điểm chuyển đổi số chung cuộc.")) {
+      return;
+    }
+
+    setIsCompleting(true);
+    try {
+      const response = await fetch(`/api/session/${session.id}/complete`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ answers: session.answers }),
+      });
+      const data = await response.json();
+
+      if (data.status === "completed" && data.topsis) {
+        setTopsisScore(data.topsis.final_score_100);
+        setDxLevel(data.topsis.dx_level);
+        setDxDescription(data.topsis.level_description);
+        setScoreG2(data.g2 || 0);
+        setScoreG3(data.g3 || 0);
+        setScoreG7(data.g7 || 0);
+        setIsSurveyCompleted(true);
+        if (data.session) {
+          setSession({ ...data.session, status: "completed" });
+        }
+      } else if (data.error) {
+        alert(`Lỗi: ${data.error}`);
+      }
+    } catch (err) {
+      console.error("Lỗi hoàn thành khảo sát:", err);
+      alert("Đã xảy ra lỗi khi tính điểm. Vui lòng thử lại.");
+    } finally {
+      setIsCompleting(false);
     }
   };
 
@@ -567,15 +592,15 @@ export default function App() {
     const height = 300;
     const cx = width / 2;
     const cy = height / 2;
-    const rMax = 90; // Bán kính tối đa ứng với 100% điểm số (4.0 cho G2/G3, 1.0 cho G7)
+    const rMax = 90; // Bán kính tối đa ứng với 100% điểm số (1.0 cho tất cả trục)
 
-    // Trục 1: Nhận thức chiến lược G3 (Thang 0-4.0)
-    // Trục 2: Mức độ thâm nhập G2 (Thang 0-4.0)
+    // Trục 1: Nhận thức chiến lược G3 (Thang 0-1.0)
+    // Trục 2: Mức độ thâm nhập G2 (Thang 0-1.0)
     // Trục 3: Ứng dụng đặc thù G7 (Thang 0-1.0)
     const pointsConfig = [
-      { label: "Nhận thức Chiến lược G3", value: scoreG3, max: 4.0, angle: -Math.PI / 2 },
-      { label: "Thâm nhập Công nghệ G2", value: scoreG2, max: 4.0, angle: Math.PI / 6 },
-      { label: "Mức đặc thù Ngành G7", value: scoreG7, max: 1.0, angle: (5 * Math.PI) / 6 }
+      { label: "Nhận thức Chiến lược", value: scoreG3, max: 1.0, angle: -Math.PI / 2 },
+      { label: "Thâm nhập Công nghệ", value: scoreG2, max: 1.0, angle: Math.PI / 6 },
+      { label: "Giải pháp đã triển khai", value: scoreG7, max: 1.0, angle: (5 * Math.PI) / 6 }
     ];
 
     // Vẽ đa giác nền (Lưới mốc 25%, 50%, 75%, 100%)
@@ -1238,9 +1263,31 @@ export default function App() {
             </div>
 
             {/* Nút Hoàn thành khảo sát. Khi tiến độ là 100% thì sẽ xuất hiện nút này. */}
-            {completionInfo.percent === 100 && (
+            {completionInfo.percent >= 83 && !isSurveyCompleted && (
               <div className="flex items-center gap-2">
-                <button className="bg-blue-600 text-white border-blue-600 dark:bg-blue-500 dark:border-blue-500 shadow px-4 py-2 rounded-xl text-sm font-bold cursor-pointer hover:scale-[1.02] active:scale-[0.98]" onClick={() => { }} >Hoàn thành</button>
+                <button
+                  className="bg-emerald-600 text-white border-emerald-600 dark:bg-emerald-500 dark:border-emerald-500 shadow-lg shadow-emerald-600/25 px-5 py-2.5 rounded-xl text-sm font-bold cursor-pointer hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
+                  onClick={handleCompleteSurvey}
+                  disabled={isCompleting}
+                >
+                  {isCompleting ? (
+                    <>
+                      <Loader2 className="w-4 h-4 animate-spin" />
+                      Đang tính điểm...
+                    </>
+                  ) : (
+                    <>
+                      <CheckCircle2 className="w-4 h-4" />
+                      Hoàn thành khảo sát
+                    </>
+                  )}
+                </button>
+              </div>
+            )}
+            {isSurveyCompleted && (
+              <div className="flex items-center gap-2 px-3 py-2 bg-emerald-50 dark:bg-emerald-950/40 rounded-xl border border-emerald-200 dark:border-emerald-800">
+                <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+                <span className="text-xs font-bold text-emerald-700 dark:text-emerald-400">Đã hoàn thành — Điểm: {topsisScore}%</span>
               </div>
             )}
 
@@ -1588,46 +1635,62 @@ export default function App() {
           </div>
 
           {/* PHẦN 2: BẢNG CHỈ SỐ DASHBOARD CHI TIẾT (TOPSIS SCORE) */}
-          <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-lg p-5 transition-colors duration-200">
-            <h3 className="text-xs font-bold text-slate-800 dark:text-slate-100 uppercase tracking-wider flex items-center gap-2 mb-4">
-              <Award className="w-4 h-4 text-blue-600 dark:text-blue-400" />
-              Báo cáo giám sát năng lực toán học (Anchored TOPSIS)
-            </h3>
+          {/* Chỉ hiển thị khi đã hoàn thành khảo sát */}
+          {isSurveyCompleted ? (
+            <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-lg p-5 transition-colors duration-200">
+              <h3 className="text-xs font-bold text-slate-800 dark:text-slate-100 uppercase tracking-wider flex items-center gap-2 mb-4">
+                <Award className="w-4 h-4 text-blue-600 dark:text-blue-400" />
+                Báo cáo đánh giá mức độ chuyển đổi số
+              </h3>
 
-            <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+              <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
 
-              {/* Huy hiệu điểm số khổng lồ */}
-              <div className="md:col-span-5 text-center bg-gradient-to-tr from-slate-50 to-blue-50/30 dark:from-slate-800 dark:to-blue-950/20 p-5 rounded-2xl border border-slate-200 dark:border-blue-900/30 flex flex-col items-center justify-center">
-                <span className="text-[10px] text-slate-400 dark:text-slate-500 uppercase tracking-widest font-bold">Chỉ số tương đồng</span>
-                <span className="text-3xl font-bold text-blue-600 dark:text-blue-400 font-mono mt-1">
-                  {topsisScore}%
-                </span>
+                {/* Huy hiệu điểm số khổng lồ */}
+                <div className="md:col-span-5 text-center bg-gradient-to-tr from-slate-50 to-blue-50/30 dark:from-slate-800 dark:to-blue-950/20 p-5 rounded-2xl border border-slate-200 dark:border-blue-900/30 flex flex-col items-center justify-center">
+                  <span className="text-[10px] text-slate-400 dark:text-slate-500 uppercase tracking-widest font-bold">Điểm chung cuộc</span>
+                  <span className="text-3xl font-bold text-blue-600 dark:text-blue-400 font-mono mt-1">
+                    {topsisScore}
+                  </span>
 
-                <span className="text-xs font-bold text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-900 px-2.5 py-1 rounded mt-3">
-                  {dxLevel}
-                </span>
+                  <span className="text-xs font-bold text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-900 px-2.5 py-1 rounded mt-3">
+                    {dxLevel}
+                  </span>
 
-                <div className="mt-4 text-[10px] text-slate-400 dark:text-slate-500">
-                  Weights: G3: 0.3 | G2: 0.3 | G7: 0.4
+                  <div className="mt-4 text-[10px] text-slate-400 dark:text-slate-500">
+                    Phương pháp: TOPSIS so sánh đa doanh nghiệp
+                  </div>
                 </div>
+
+                {/* Biểu đồ Radar SVG ghim mốc tự tách dòng nhãn dài */}
+                <div className="md:col-span-7 border-l border-slate-200 dark:border-slate-800 pl-0 md:pl-6">
+                  <h4 className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider text-center mb-2 flex items-center gap-1 justify-center">
+                    <TrendingUp className="w-3.5 h-3.5 text-blue-500 dark:text-blue-400" />
+                    Ma trận chuyển đổi số của doanh nghiệp
+                  </h4>
+                  {renderRadarChart()}
+                </div>
+
               </div>
 
-              {/* Biểu đồ Radar SVG ghim mốc tự tách dòng nhãn dài */}
-              <div className="md:col-span-7 border-l border-slate-200 dark:border-slate-800 pl-0 md:pl-6">
-                <h4 className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider text-center mb-2 flex items-center gap-1 justify-center">
-                  <TrendingUp className="w-3.5 h-3.5 text-blue-500 dark:text-blue-400" />
-                  Mạng nhện so sánh mốc neo lý tưởng A+ (100%)
-                </h4>
-                {renderRadarChart()}
+              {/* Giải thích mức đánh giá */}
+              <div className="mt-4 p-3 bg-indigo-50/40 dark:bg-indigo-950/20 rounded-xl border border-indigo-200 dark:border-indigo-900/60 text-xs text-indigo-800 dark:text-indigo-300">
+                <strong>Ý nghĩa cấp độ:</strong> {dxDescription}
               </div>
-
             </div>
-
-            {/* Giải thích mức đánh giá */}
-            <div className="mt-4 p-3 bg-indigo-50/40 dark:bg-indigo-950/20 rounded-xl border border-indigo-200 dark:border-indigo-900/60 text-xs text-indigo-800 dark:text-indigo-300">
-              <strong>Ý nghĩa cấp độ:</strong> {dxDescription}
+          ) : (
+            <div className="bg-white dark:bg-slate-900 rounded-3xl border border-dashed border-slate-300 dark:border-slate-700 shadow-sm p-8 transition-colors duration-200 flex flex-col items-center justify-center text-center gap-4">
+              <Award className="w-10 h-10 text-slate-300 dark:text-slate-600" />
+              <h3 className="text-sm font-bold text-slate-500 dark:text-slate-400">
+                Báo cáo đánh giá mức độ chuyển đổi số
+              </h3>
+              <p className="text-xs text-slate-400 dark:text-slate-500 max-w-md">
+                Hoàn thành tất cả 6 mục khảo sát và nhấn nút <strong className="text-blue-600 dark:text-blue-400">"Hoàn thành khảo sát"</strong> để hệ thống tính điểm TOPSIS chung cuộc và hiển thị báo cáo chi tiết.
+              </p>
+              <div className="text-[10px] text-slate-400 dark:text-slate-600 bg-slate-50 dark:bg-slate-800 rounded-lg px-3 py-2 border border-slate-200 dark:border-slate-700">
+                Tiến độ hiện tại: <strong className="text-blue-600 dark:text-blue-400">{completionInfo.percent}%</strong> ({completionInfo.completedTabsCount}/6 mục)
+              </div>
             </div>
-          </div>
+          )}
 
         </section>
 
@@ -1637,108 +1700,111 @@ export default function App() {
       {/* ==========================================
           IN ẤN CERTIFICATE DÀNH RIÊNG (PRINT-ONLY) - CHƯƠNG 5 CỦA SRS
           HOÀN TOÀN ẨN KHI XEM TRÊN TRÌNH DUYỆT SCREEN
-          TỰ ĐỘNG CHUYỂN HOÀN MỸ KHIwindow.print BAN HÀNH PHÁP LÝ
+          TỰ ĐỘNG CHUYỂN HOÀN MỸ KHI window.print BAN HÀNH PHÁP LÝ
+          CHỈ HIỂN THỊ KHI ĐÃ HOÀN THÀNH KHẢO SÁT
           ========================================== */}
-      <section className="print-only max-w-2xl mx-auto p-12 bg-white text-black font-sans leading-relaxed border-[8px] border-double border-slate-800 rounded">
-        {/* Quốc hiệu tiêu ngữ */}
-        <div className="grid grid-cols-2 gap-12 text-center mb-8 text-xs mt-8">
-          <div>
-            <p className="font-bold uppercase tracking-wider text-sm">TRUNG TÂM ĐÁNH GIÁ MỨC ĐỘ CHUYỂN ĐỔI SỐ DOANH NGHIỆP NHỎ VÀ VỪA</p>
-            <p className="border-t border-black w-[60%] mx-auto pb-1 pt-3 text-[11px] mb-2">Số: {session.id.toString().replace("session-", "").toUpperCase()}/2026/CN-SME-DX</p>
+      {isSurveyCompleted && (
+        <section className="print-only max-w-2xl mx-auto p-12 bg-white text-black font-sans leading-relaxed border-[8px] border-double border-slate-800 rounded">
+          {/* Quốc hiệu tiêu ngữ */}
+          <div className="grid grid-cols-2 gap-12 text-center mb-8 text-xs mt-8">
+            <div>
+              <p className="font-bold uppercase tracking-wider text-sm">TRUNG TÂM ĐÁNH GIÁ MỨC ĐỘ CHUYỂN ĐỔI SỐ DOANH NGHIỆP NHỎ VÀ VỪA</p>
+              <p className="border-t border-black w-[60%] mx-auto pb-1 pt-3 text-[11px] mb-2">Số: {session.id.toString().replace("session-", "").toUpperCase()}/2026/CN-SME-DX</p>
+            </div>
+
+            <div>
+              <p className="font-bold uppercase text-sm">CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM</p>
+              <p className="font-semibold text-xs underline underline-offset-4 tracking-widest mt-1">Độc lập - Tự do - Hạnh phúc</p>
+            </div>
           </div>
 
-          <div>
-            <p className="font-bold uppercase text-sm">CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM</p>
-            <p className="font-semibold text-xs underline underline-offset-4 tracking-widest mt-1">Độc lập - Tự do - Hạnh phúc</p>
-          </div>
-        </div>
-
-        <div className="text-center mt-12 mb-8">
-          <h1 className="font-bold uppercase text-xl tracking-wider">CHỨNG NHẬN CAM KẾT & MỨC ĐỘ CHUYỂN ĐỔI SỐ</h1>
-          <p className="italic text-xs mt-2 text-slate-500">Ban hành kèm theo quy chuẩn Quyết định số 1567/QĐ-BKHCN</p>
-        </div>
-
-        {/* Thông tin hồ sơ đơn vị */}
-        <div className="space-y-3 my-8 text-sm border-y border-dashed border-slate-300 p-2">
-          <p>Tên Đơn vị Doanh nghiệp khảo sát: <strong className="uppercase">{session.enterprise_name}</strong></p>
-          <p>Mã số thuế đăng ký pháp lý: <strong className="font-mono">{session.tax_id}</strong></p>
-          <p>Ngành/Lĩnh vực xếp loại chính: <strong>{industries.find(i => i.id === selectedIndustryId)?.name}</strong></p>
-          <p>Thời gian thẩm định trực tuyến: <strong>{new Date().toLocaleDateString("vi-VN")}</strong></p>
-        </div>
-
-        {/* Kết quả chấm điểm TOPSIS chuẩn tắc */}
-        <div className="bg-slate-50 p-6 rounded border border-slate-200 my-6">
-          <div className="text-center mb-4">
-            <p className="text-xs uppercase font-semibold text-slate-500">Kết quả phân tích toán học (TOPSIS Score)</p>
-            <p className="text-4xl font-bold font-mono text-blue-700 mt-2">{topsisScore}%</p>
+          <div className="text-center mt-12 mb-8">
+            <h1 className="font-bold uppercase text-xl tracking-wider">CHỨNG NHẬN CAM KẾT & MỨC ĐỘ CHUYỂN ĐỔI SỐ</h1>
+            <p className="italic text-xs mt-2 text-slate-500">Ban hành kèm theo quy chuẩn Quyết định số 1567/QĐ-BKHCN</p>
           </div>
 
-          <div className="text-center">
-            <span className="font-bold text-white bg-slate-800 px-4 py-1 rounded text-xs inline-block uppercase">
-              XẾP HẠNG: {dxLevel}
-            </span>
+          {/* Thông tin hồ sơ đơn vị */}
+          <div className="space-y-3 my-8 text-sm border-y border-dashed border-slate-300 p-2">
+            <p>Tên Đơn vị Doanh nghiệp khảo sát: <strong className="uppercase">{session.enterprise_name}</strong></p>
+            <p>Mã số thuế đăng ký pháp lý: <strong className="font-mono">{session.tax_id}</strong></p>
+            <p>Ngành/Lĩnh vực xếp loại chính: <strong>{industries.find(i => i.id === selectedIndustryId)?.name}</strong></p>
+            <p>Thời gian thẩm định trực tuyến: <strong>{new Date().toLocaleDateString("vi-VN")}</strong></p>
           </div>
 
-          <p className="mt-4 text-xs leading-relaxed text-slate-600 text-justify">
-            <strong>Mô tả hiện trạng:</strong> {dxDescription}
-          </p>
-        </div>
+          {/* Kết quả chấm điểm TOPSIS chuẩn tắc */}
+          <div className="bg-slate-50 p-6 rounded border border-slate-200 my-6">
+            <div className="text-center mb-4">
+              <p className="text-xs uppercase font-semibold text-slate-500">Kết quả phân tích toán học (TOPSIS Score)</p>
+              <p className="text-4xl font-bold font-mono text-blue-700 mt-2">{topsisScore}%</p>
+            </div>
 
-        {/* LỘ TRÌNH ĐẦU TƯ CÔNG NGHỆ KHUYÊN DÙNG (CÁ NHÂN HÓA BỞI AI) */}
-        <div className="space-y-4 my-8 p-2">
-          <h3 className="font-bold text-xs uppercase border-b border-black pb-1">LỘ TRÌNH ĐỀ XUẤT CÔNG NGHỆ CHUYÊN BIỆT</h3>
-          <p className="text-xs leading-relaxed text-justify">
-            Căn cứ trên kết quả đối soát liên kết phụ thuộc công nghệ hẹp, doanh nghiệp cần tập trung bổ sung các mảng đầu tư hạ tầng lõi sau:
-          </p>
+            <div className="text-center">
+              <span className="font-bold text-white bg-slate-800 px-4 py-1 rounded text-xs inline-block uppercase">
+                XẾP HẠNG: {dxLevel}
+              </span>
+            </div>
 
-          <ul className="list-disc pl-5 text-xs space-y-2">
-            {/* Nếu thiếu giải pháp nền tảng nào thì AI đề xuất bù */}
-            {solutions.filter(s => s.depends_on_code).map(sol => {
-              const isChildSelected = selectedSolutions.includes(sol.code);
-              const parentSolution = solutions.find(s => s.code === sol.depends_on_code);
-              const isParentSelected = parentSolution ? selectedSolutions.includes(parentSolution.code) : false;
+            <p className="mt-4 text-xs leading-relaxed text-slate-600 text-justify">
+              <strong>Mô tả hiện trạng:</strong> {dxDescription}
+            </p>
+          </div>
 
-              if (isChildSelected && !isParentSelected && parentSolution) {
-                return (
-                  <li key={sol.code} className="text-xs text-slate-700">
-                    <strong>Đầu tư khẩn cấp:</strong> Khôi phục trạng thái chuẩn của <strong>{parentSolution.name}</strong> nhằm đảm bảo hiệu quả vận hành tối đa cho giải pháp đầu cuối <strong>{sol.name}</strong> đang có.
-                  </li>
-                );
-              }
-              return null;
-            })}
-            <li className="text-xs text-slate-700">
-              Đẩy mạnh số hóa quy trình và tích hợp mảng Phân dữ liệu thông minh nhằm tiến tới Cấp độ 4: Tối ưu.
-            </li>
-            <li className="text-xs text-slate-700">
-              Cập nhật định kỳ kế hoạch ngân sách và phân công nhân lực thâm nhập sâu công nghệ số theo khuyến nghị Quyết định 1567.
-            </li>
-          </ul>
-        </div>
+          {/* LỘ TRÌNH ĐẦU TƯ CÔNG NGHỆ KHUYÊN DÙNG (CÁ NHÂN HÓA BỞI AI) */}
+          <div className="space-y-4 my-8 p-2">
+            <h3 className="font-bold text-xs uppercase border-b border-black pb-1">LỘ TRÌNH ĐỀ XUẤT CÔNG NGHỆ CHUYÊN BIỆT</h3>
+            <p className="text-xs leading-relaxed text-justify">
+              Căn cứ trên kết quả đối soát liên kết phụ thuộc công nghệ hẹp, doanh nghiệp cần tập trung bổ sung các mảng đầu tư hạ tầng lõi sau:
+            </p>
 
-        {/* Chữ ký đóng dấu hành chính */}
-        <div className="gap-12 text-center mt-12 text-xs mb-8">
-          {/* <div>
+            <ul className="list-disc pl-5 text-xs space-y-2">
+              {/* Nếu thiếu giải pháp nền tảng nào thì AI đề xuất bù */}
+              {solutions.filter(s => s.depends_on_code).map(sol => {
+                const isChildSelected = selectedSolutions.includes(sol.code);
+                const parentSolution = solutions.find(s => s.code === sol.depends_on_code);
+                const isParentSelected = parentSolution ? selectedSolutions.includes(parentSolution.code) : false;
+
+                if (isChildSelected && !isParentSelected && parentSolution) {
+                  return (
+                    <li key={sol.code} className="text-xs text-slate-700">
+                      <strong>Đầu tư khẩn cấp:</strong> Khôi phục trạng thái chuẩn của <strong>{parentSolution.name}</strong> nhằm đảm bảo hiệu quả vận hành tối đa cho giải pháp đầu cuối <strong>{sol.name}</strong> đang có.
+                    </li>
+                  );
+                }
+                return null;
+              })}
+              <li className="text-xs text-slate-700">
+                Đẩy mạnh số hóa quy trình và tích hợp mảng Phân dữ liệu thông minh nhằm tiến tới Cấp độ 4: Tối ưu.
+              </li>
+              <li className="text-xs text-slate-700">
+                Cập nhật định kỳ kế hoạch ngân sách và phân công nhân lực thâm nhập sâu công nghệ số theo khuyến nghị Quyết định 1567.
+              </li>
+            </ul>
+          </div>
+
+          {/* Chữ ký đóng dấu hành chính */}
+          <div className="gap-12 text-center mt-12 text-xs mb-8">
+            {/* <div>
             <p className="font-bold uppercase">Đại Diện Doanh Nghiệp</p>
             <p className="italic text-[10px] text-slate-500 mt-1">(Ký, ghi rõ họ tên và đóng dấu)</p>
             <div className="h-20"></div>
             <p className="font-bold border-t border-slate-200 pt-1 w-32 mx-auto uppercase">{session.enterprise_name}</p>
           </div> */}
 
-          <div>
-            <p className="font-bold uppercase">Hội Đồng Thẩm Định SME-DX</p>
-            <p className="italic text-[10px] text-slate-500 mt-1">(Bút phê số hóa trực tuyến)</p>
-            <div className="h-12 flex justify-center items-center">
-              <span className="border-2 border-red-600 rounded text-red-600 uppercase font-bold text-[10px] px-2 py-1 rotate-6">
-                ĐÃ THẨM ĐỊNH (ONLINE ID: {session.id})
-              </span>
+            <div>
+              <p className="font-bold uppercase">Hội Đồng Thẩm Định SME-DX</p>
+              <p className="italic text-[10px] text-slate-500 mt-1">(Bút phê số hóa trực tuyến)</p>
+              <div className="h-12 flex justify-center items-center">
+                <span className="border-2 border-red-600 rounded text-red-600 uppercase font-bold text-[10px] px-2 py-1 rotate-6">
+                  ĐÃ THẨM ĐỊNH (ONLINE ID: {session.id})
+                </span>
+              </div>
+              <div className="h-8"></div>
+              <p className="font-bold mx-auto uppercase">BỘ KHOA HỌC & CÔNG NGHỆ</p>
             </div>
-            <div className="h-8"></div>
-            <p className="font-bold mx-auto uppercase">BỘ KHOA HỌC & CÔNG NGHỆ</p>
           </div>
-        </div>
 
-      </section>
+        </section>
+      )}
 
 
       {/* FOOTER */}

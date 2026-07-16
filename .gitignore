@@ -8,3 +8,4 @@ coverage/
 !.env.example
 temp (AI is not allowed to read)/
 documents/
+test/

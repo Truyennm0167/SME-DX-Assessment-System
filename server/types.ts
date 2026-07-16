@@ -46,7 +46,9 @@ export interface AgentState {
 }
 
 export interface TopsisResult {
-  closeness_score: number;
-  dx_level: string;
-  level_description: string;
+  closeness_score: number;   // Điểm thô TOPSIS (0-1)
+  final_score_100: number;   // Quy đổi sang thang 100
+  dx_level: string;          // Cấp độ chuyển đổi số
+  level_description: string; // Mô tả chi tiết cấp độ
+  rank_name: string;         // Tên xếp hạng (Khởi động, Xuất phát, Tăng tốc, Tối ưu, Tinh anh)
 }

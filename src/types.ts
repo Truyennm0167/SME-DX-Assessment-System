@@ -116,6 +116,7 @@ export const QUESTION_GROUPS: QuestionGroup[] = [
         type: "multi",
         label: "Câu 2.5. Anh/Chị đang sử dụng các kênh giao tiếp nào với khách hàng?",
         options: [
+          "Không sử dụng",
           "Email",
           "Mạng xã hội (Facebook, Instagram...)",
           "Ứng dụng di động riêng",

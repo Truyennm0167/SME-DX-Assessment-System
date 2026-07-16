@@ -1,5 +1,7 @@
 import { createClient, SupabaseClient } from "@supabase/supabase-js";
 import { SurveySession, ChatMessage } from "./types.js";
+import { getScoreForAnswer, EnterpriseScoreRow, calculateG7Score } from "./scoring.js";
+import { getSolutionsForIndustry } from "./constants.js";
 import dotenv from "dotenv";
 dotenv.config();
 
@@ -156,13 +158,24 @@ export async function saveSession(session: SurveySession): Promise<void> {
         throw new Error(`Lỗi lưu survey: ${surveyError.message}`);
       }
 
-      // 3. Đồng bộ hóa câu trả lời (Upsert vào survey_answers)
+      // 3. Đồng bộ hóa câu trả lời (Upsert vào survey_answers) + tính answer_score
       for (const [qId, value] of Object.entries(session.answers)) {
         if (value === undefined || value === null) continue;
-        const answerPayload = {
+        
+        let score = 0;
+        if (qId === "7.1") {
+          // Tính điểm G7 đặc thù ngành
+          const industrySolutions = getSolutionsForIndustry(session.industry_id);
+          score = calculateG7Score(value, industrySolutions);
+        } else {
+          score = getScoreForAnswer(qId, value);
+        }
+
+        const answerPayload: any = {
           survey_id: session.id,
           question_id: qId,
-          answer_data: value
+          answer_data: value,
+          answer_score: (score !== undefined && score !== null) ? score : null
         };
         const { error: ansError } = await db
           .from("survey_answers")
@@ -200,5 +213,106 @@ export async function saveSession(session: SurveySession): Promise<void> {
     } catch (err: any) {
       console.error("[SUPABASE] Lỗi ghi dữ liệu normalized:", err.message);
     }
+  }
+}
+
+// ==========================================
+// LẤY TẤT CẢ DOANH NGHIỆP ĐÃ HOÀN THÀNH ĐỂ TÍNH TOPSIS
+// ==========================================
+export async function getAllCompletedSurveyScores(): Promise<EnterpriseScoreRow[]> {
+  if (!db) return [];
+
+  try {
+    // 1. Lấy tất cả surveys đã completed kèm industry_id
+    const { data: surveys, error: surveyError } = await db
+      .from("surveys")
+      .select(`
+        id,
+        enterprise_id,
+        enterprises (
+          industry_id
+        )
+      `)
+      .eq("status", "completed");
+
+    if (surveyError || !surveys) {
+      console.error("[SUPABASE] Lỗi lấy surveys completed:", surveyError?.message);
+      return [];
+    }
+
+    const result: EnterpriseScoreRow[] = [];
+
+    for (const survey of surveys) {
+      // 2. Lấy câu trả lời + điểm cho mỗi survey
+      const { data: answers, error: ansError } = await db
+        .from("survey_answers")
+        .select("question_id, answer_data, answer_score")
+        .eq("survey_id", survey.id);
+
+      if (ansError || !answers) continue;
+
+      const scores: Record<string, number> = {};
+      let selectedSolutions: string[] = [];
+
+      for (const ans of answers) {
+        if (ans.answer_score !== null && ans.answer_score !== undefined) {
+          scores[ans.question_id] = ans.answer_score;
+        }
+        // Lấy danh sách giải pháp đã chọn cho G7
+        if (ans.question_id === "7.1" && Array.isArray(ans.answer_data)) {
+          selectedSolutions = ans.answer_data;
+        }
+      }
+
+      // 3. Tính G7
+      const ent = (survey as any).enterprises;
+      const industryId = ent?.industry_id || 1;
+      const industrySolutions = getSolutionsForIndustry(industryId);
+      const g7 = calculateG7Score(selectedSolutions, industrySolutions);
+
+      result.push({
+        survey_id: survey.id,
+        scores,
+        g7
+      });
+    }
+
+    return result;
+  } catch (err) {
+    console.error("[SUPABASE] Lỗi lấy dữ liệu tổng hợp:", err);
+    return [];
+  }
+}
+
+// ==========================================
+// LƯU ĐIỂM TOPSIS VÀO BẢNG SURVEYS
+// ==========================================
+export async function saveTopsisScore(
+  surveyId: string,
+  rawScore: number,
+  topsisScore: number,
+  dxLevel: number
+): Promise<void> {
+  if (!db) return;
+
+  try {
+    const { error } = await db
+      .from("surveys")
+      .update({
+        raw_score: rawScore,
+        topsis_score: topsisScore,
+        dx_level: dxLevel,
+        status: "completed",
+        completed_at: new Date().toISOString()
+      })
+      .eq("id", surveyId);
+
+    if (error) {
+      console.error(`[SUPABASE] Lỗi lưu TOPSIS score cho survey ${surveyId}:`, error.message);
+    } else {
+      console.log(`[TOPSIS] Đã lưu điểm cho survey ${surveyId}: raw_score=${rawScore}, topsis_score=${topsisScore}, dx_level=${dxLevel}`);
+    }
+  } catch (err) {
+    console.error(`[SUPABASE] Lỗi lưu TOPSIS:`, err);
   }
 }

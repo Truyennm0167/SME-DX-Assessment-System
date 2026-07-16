@@ -45,10 +45,14 @@ CREATE TABLE survey_answers (
   survey_id UUID REFERENCES surveys(id) ON DELETE CASCADE,
   question_id VARCHAR(50) NOT NULL,
   answer_data JSONB NOT NULL,
+  answer_score FLOAT,  -- Điểm số quy đổi từ câu trả lời (theo bảng quy đổi điểm)
   is_flagged_anomaly BOOLEAN DEFAULT FALSE,
   created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
   UNIQUE (survey_id, question_id)
 );
+
+-- Migration: Thêm cột answer_score nếu bảng đã tồn tại
+-- ALTER TABLE survey_answers ADD COLUMN IF NOT EXISTS answer_score FLOAT;
 
 -- 4B. BẢNG CHAT_MESSAGES (Lịch sử hội thoại)
 -- Quản lý toàn bộ lịch sử chat giữa Đại diện doanh nghiệp và Agentic AI trong suốt phiên khảo sát/tư vấn

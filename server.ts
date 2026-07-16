@@ -4,9 +4,9 @@ import { createServer as createViteServer } from "vite";
 import dotenv from "dotenv";
 
 import { INDUSTRIES, getSolutionsForIndustry } from "./server/constants.js";
-import { getSession, saveSession } from "./server/db.js";
+import { getSession, saveSession, getAllCompletedSurveyScores, saveTopsisScore } from "./server/db.js";
 import { ai } from "./server/gemini.js";
-import { computeScoreAssessments, calculateAnchoredTopsis } from "./server/scoring.js";
+import { getScoreForAnswer, calculateG7Score, evaluateAllEnterprises, assignRank, EnterpriseScoreRow } from "./server/scoring.js";
 import { agentGraph } from "./server/langgraph.js";
 import { SurveySession, AgentState, ChatMessage } from "./server/types.js";
 
@@ -116,7 +116,7 @@ app.get("/api/solutions/:industryId", (req, res) => {
   res.json({ solutions: getSolutionsForIndustry(industryId) });
 });
 
-// 5. Cập nhật câu trả lời thủ công từ live form và tính điểm tức thời
+// 5. Cập nhật câu trả lời thủ công từ live form (không còn tính TOPSIS real-time)
 app.post("/api/session/:id/response", async (req, res) => {
   const session = await getSession(req.params.id);
   if (!session) {
@@ -145,19 +145,102 @@ app.post("/api/session/:id/response", async (req, res) => {
     }
   }
 
-  const assessments = computeScoreAssessments(session);
-  const topsisResult = calculateAnchoredTopsis(assessments.g3, assessments.g2, assessments.g7);
-
   await saveSession(session);
 
   res.json({
     status: "success",
-    session,
-    g3: assessments.g3,
-    g2: assessments.g2,
-    g7: assessments.g7,
-    topsis: topsisResult
+    session
   });
+});
+
+// 5b. Hoàn thành khảo sát và tính điểm TOPSIS chung cuộc
+app.post("/api/session/:id/complete", async (req, res) => {
+  try {
+    const session = await getSession(req.params.id);
+    if (!session) {
+      return res.status(404).json({ error: "Không tìm thấy phiên khảo sát tương thích." });
+    }
+
+    // Ghi đè toàn bộ câu trả lời cuối cùng từ client lên session trước khi lưu
+    // Khắc phục race condition khi user điền khảo sát nhanh, DB chưa kịp lưu multi-select
+    const { answers } = req.body || {};
+    if (answers && typeof answers === "object") {
+      session.answers = { ...session.answers, ...answers };
+    }
+
+    // Đánh dấu hoàn thành
+    session.status = "completed";
+    await saveSession(session);
+
+    // Lấy TẤT CẢ doanh nghiệp đã hoàn thành (đã bao gồm cả doanh nghiệp này)
+    const allEnterprises = await getAllCompletedSurveyScores();
+
+    if (allEnterprises.length === 0) {
+      return res.status(400).json({ error: "Không có dữ liệu doanh nghiệp nào để tính toán TOPSIS." });
+    }
+
+    // Chạy TOPSIS cho TẤT CẢ doanh nghiệp (vì điểm tương đối)
+    const allResults = evaluateAllEnterprises(allEnterprises);
+
+    // Chỉ lấy và lưu điểm của doanh nghiệp HIỆN TẠI (không thay đổi điểm các doanh nghiệp đã tham gia khảo sát trước đó)
+    const currentResult = allResults.get(session.id);
+    if (currentResult) {
+      // Map rank_name -> dx_level number
+      const dxLevelMap: Record<string, number> = {
+        "Khởi động": 1, "Xuất phát": 2, "Tăng tốc": 3, "Tối ưu": 4, "Tinh anh": 5
+      };
+      const dxLevelNum = dxLevelMap[currentResult.rank_name] || 1;
+      await saveTopsisScore(
+        session.id,
+        currentResult.closeness_score, // raw_score (từ 0 đến 1)
+        currentResult.final_score_100, // topsis_score (thang điểm 100)
+        dxLevelNum
+      );
+    }
+
+    // Tìm thông tin điểm gốc g2, g3, g7 của doanh nghiệp hiện tại để trả về vẽ Radar Chart
+    const currentEnterprise = allEnterprises.find(e => e.survey_id === session.id);
+    let g2_score = 0;
+    let g3_score = 0;
+    let g7_score = 0;
+
+    if (currentEnterprise) {
+      // 1. Tính G3 (Chiến lược): Tỷ lệ phần trăm (thang 0-1.0)
+      const q3Keys = ["3.1", "3.2", "3.3", "3.4"];
+      let sumG3 = 0;
+      for (const k of q3Keys) {
+        sumG3 += currentEnterprise.scores[k] || 0;
+      }
+      g3_score = Math.min(1.0, sumG3 / 14.0); // 14.0 là tổng điểm tối đa G3
+
+      // 2. Tính G2 (Thâm nhập): Tỷ lệ phần trăm (thang 0-1.0)
+      const q2Keys = ["2.1", "2.2", "2.3", "2.4", "2.5", "2.6"];
+      let sumG2 = 0;
+      for (const k of q2Keys) {
+        sumG2 += currentEnterprise.scores[k] || 0;
+      }
+      g2_score = Math.min(1.0, sumG2 / 43.0); // 43.0 là tổng điểm tối đa G2
+
+      // G7 đã tính sẵn trong object
+      g7_score = currentEnterprise.g7 || 0;
+    }
+
+    res.json({
+      status: "completed",
+      session,
+      topsis: currentResult || null,
+      g2: g2_score,
+      g3: g3_score,
+      g7: g7_score,
+      total_enterprises: allEnterprises.length
+    });
+  } catch (error: any) {
+    console.error("[COMPLETE ERROR]", error);
+    return res.status(500).json({
+      error: "Đã xảy ra lỗi khi tính điểm TOPSIS",
+      details: error.message
+    });
+  }
 });
 
 // 6. Điểm cuối AI Agentic phỏng vấn, slot-filling và kiểm tra chéo (Semantic Chat Endpoint)
