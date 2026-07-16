@@ -170,6 +170,17 @@ END;
 $$;
 
 
+-- 8. BẢNG ADVISOR_REPORTS (Báo cáo phân tích chuyên sâu CĐS)
+-- Lưu trữ "bộ nhớ lõi" cho Agent Advisor — sinh tự động 1 lần khi hoàn thành khảo sát
+CREATE TABLE advisor_reports (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  survey_id UUID REFERENCES surveys(id) ON DELETE CASCADE UNIQUE,
+  report_content TEXT NOT NULL,
+  dx_level_at_generation VARCHAR(50),
+  topsis_score_at_generation FLOAT,
+  created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
+);
+
 -- ============================================================================
 -- VÔ HIỆU HÓA ROW LEVEL SECURITY (RLS) ĐỂ TRÁNH LỖI PHÂN QUYỀN TRÊN SUPABASE
 -- Hãy chạy các lệnh này trong SQL Editor của Supabase để sửa lỗi "new row violates row-level security policy"
@@ -182,4 +193,5 @@ ALTER TABLE chat_messages DISABLE ROW LEVEL SECURITY;
 ALTER TABLE certificates DISABLE ROW LEVEL SECURITY;
 ALTER TABLE topsis_configs DISABLE ROW LEVEL SECURITY;
 ALTER TABLE documents DISABLE ROW LEVEL SECURITY;
+ALTER TABLE advisor_reports DISABLE ROW LEVEL SECURITY;
 

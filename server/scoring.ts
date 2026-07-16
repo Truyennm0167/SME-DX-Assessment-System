@@ -164,6 +164,16 @@ export function calculateG7Score(selectedSolutions: string[], solutions: Solutio
   if (solutions.length === 0) return 0;
   if (selectedSolutions.length === 0) return 0;
 
+  let max_score = 0;
+
+  for (const sol of solutions) {
+    if (!sol.depends_on_code) {
+      max_score += 1.0;
+    } else {
+      max_score += 0.5;
+    }
+  }
+
   let score = 0;
   for (const sol of solutions) {
     if (selectedSolutions.includes(sol.code)) {
@@ -171,17 +181,18 @@ export function calculateG7Score(selectedSolutions: string[], solutions: Solutio
         // Độc lập: + 1 điểm
         score += 1.0;
       } else {
-        // Có phụ thuộc: kiểm tra xem giải pháp nền tảng đã được trang bị chưa
-        if (selectedSolutions.includes(sol.depends_on_code)) {
-          score += 1.0; // Hợp lệ
-        } else {
-          score += 0.5; // Phạt do thiếu dependency nền tảng
-        }
+        score += 0.5;
+        // // Có phụ thuộc: kiểm tra xem giải pháp nền tảng đã được trang bị chưa
+        // if (selectedSolutions.includes(sol.depends_on_code)) {
+        //   score += 1.0; // Hợp lệ
+        // } else {
+        //   score += 0.5; // Phạt do thiếu dependency nền tảng
+        // }
       }
     }
   }
 
-  return Math.min(1.0, score / solutions.length);
+  return Math.min(1.0, score / max_score);
 }
 
 // ==========================================

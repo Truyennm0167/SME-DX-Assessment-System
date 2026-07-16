@@ -4,10 +4,11 @@ import { createServer as createViteServer } from "vite";
 import dotenv from "dotenv";
 
 import { INDUSTRIES, getSolutionsForIndustry } from "./server/constants.js";
-import { getSession, saveSession, getAllCompletedSurveyScores, saveTopsisScore } from "./server/db.js";
+import { getSession, saveSession, getAllCompletedSurveyScores, saveTopsisScore, getAdvisorReport } from "./server/db.js";
 import { ai } from "./server/gemini.js";
 import { getScoreForAnswer, calculateG7Score, evaluateAllEnterprises, assignRank, EnterpriseScoreRow } from "./server/scoring.js";
 import { agentGraph } from "./server/langgraph.js";
+import { advisorGraph, generateAdvisorReport } from "./server/advisor.js";
 import { SurveySession, AgentState, ChatMessage } from "./server/types.js";
 
 dotenv.config();
@@ -225,6 +226,13 @@ app.post("/api/session/:id/complete", async (req, res) => {
       g7_score = currentEnterprise.g7 || 0;
     }
 
+    // Fire-and-forget: sinh báo cáo phân tích chuyên sâu ngầm (không block response)
+    if (currentResult) {
+      generateAdvisorReport(session, currentResult).catch(err => {
+        console.error("[ADVISOR REPORT] Lỗi sinh báo cáo ngầm:", err);
+      });
+    }
+
     res.json({
       status: "completed",
       session,
@@ -267,85 +275,130 @@ app.post("/api/session/:id/chat", async (req, res) => {
       return res.json({ session, reply: fallbackReply });
     }
 
-    try {
-      // 3. Khởi dựng trạng thái đầu vào cho LangGraph
-      const initialState: any = {
-        session: session,
-        message: message,
-        reply: "",
-        extracted_slots: [],
-        detected_industry_id: null,
-        solutions_detected: [],
-        cross_validation_question: null
-      };
+    // ======================================================================
+    // BRANCHING: Chọn Agent Graph dựa trên trạng thái session
+    // ======================================================================
+    if (session.status === "completed") {
+      // ===== CHẾ ĐỘ TƯ VẤN (ADVISOR) =====
+      try {
+        // Lấy báo cáo phân tích từ DB (bộ nhớ lõi)
+        const report = await getAdvisorReport(session.id);
 
-      // 4. Kích hoạt đồ thị điều phối LangGraph
-      const finalState: any = await agentGraph.invoke(initialState);
+        const advisorState: any = {
+          session: session,
+          message: message,
+          reply: "",
+          advisor_report: report?.report_content || "Báo cáo phân tích đang được hệ thống xử lý và sẽ sẵn sàng trong giây lát. Vui lòng hỏi lại sau.",
+          docs: [],
+          intent: "",
+          grade: "",
+          source: "",
+        };
 
-      // 5. Đồng bộ các slots đã được trích xuất vào câu trả lời của Session
-      if (finalState.extracted_slots && Array.isArray(finalState.extracted_slots)) {
-        for (const slot of finalState.extracted_slots) {
-          try {
-            // ----- slot‑value handling (array‑based merge) -----
-            if (slot.question_id && slot.value) {
-              const existing = session.answers[slot.question_id];
+        console.log(`[CHAT] Session ${session.id} đã completed → Chuyển sang Advisor Graph`);
+        const finalState: any = await advisorGraph.invoke(advisorState);
 
-              // Normalize any existing value to an array
-              const existingVals: string[] = Array.isArray(existing)
-                ? existing
-                : typeof existing === "string"
-                  ? existing.split(/\s*,\s*/).map(v => v.trim())
-                  : [];
+        const reply = finalState.reply || "Tôi sẵn sàng tư vấn chuyển đổi số cho doanh nghiệp bạn. Hãy đặt câu hỏi nhé!";
 
-              // New values come as a comma‑separated string
-              const newVals = slot.value.split(/\s*,\s*/).map((v: string) => v.trim());
+        session.chatHistory.push({ role: "assistant", content: reply });
+        await saveSession(session);
 
-              // Merge, deduplicate, keep as an array
-              const merged = Array.from(new Set([...existingVals, ...newVals]));
-              session.answers[slot.question_id] = merged.length === 1 ? merged[0] : merged;
+        res.json({
+          session,
+          reply,
+          source: finalState.source || "advisor",
+          mode: "advisor",
+        });
+      } catch (error: any) {
+        console.error("[ADVISOR GRAPH ERROR]", error);
+        const errReply = `Xin lỗi, có sự cố nhỏ khi xử lý tư vấn. Vui lòng thử lại. Chi tiết: ${error.message}`;
+        session.chatHistory.push({ role: "assistant", content: errReply });
+        await saveSession(session);
+        return res.json({ session, reply: errReply, mode: "advisor" });
+      }
+    } else {
+      // ===== CHẾ ĐỘ KHẢO SÁT (SURVEY) =====
+      try {
+        // 3. Khởi dựng trạng thái đầu vào cho LangGraph
+        const initialState: any = {
+          session: session,
+          message: message,
+          reply: "",
+          extracted_slots: [],
+          detected_industry_id: null,
+          solutions_detected: [],
+          cross_validation_question: null
+        };
+
+        // 4. Kích hoạt đồ thị điều phối LangGraph
+        const finalState: any = await agentGraph.invoke(initialState);
+
+        // 5. Đồng bộ các slots đã được trích xuất vào câu trả lời của Session
+        if (finalState.extracted_slots && Array.isArray(finalState.extracted_slots)) {
+          for (const slot of finalState.extracted_slots) {
+            try {
+              // ----- slot‑value handling (array‑based merge) -----
+              if (slot.question_id && slot.value) {
+                const existing = session.answers[slot.question_id];
+
+                // Normalize any existing value to an array
+                const existingVals: string[] = Array.isArray(existing)
+                  ? existing
+                  : typeof existing === "string"
+                    ? existing.split(/\s*,\s*/).map(v => v.trim())
+                    : [];
+
+                // New values come as a comma‑separated string
+                const newVals = slot.value.split(/\s*,\s*/).map((v: string) => v.trim());
+
+                // Merge, deduplicate, keep as an array
+                const merged = Array.from(new Set([...existingVals, ...newVals]));
+                session.answers[slot.question_id] = merged.length === 1 ? merged[0] : merged;
+              }
+
+              // ----- other updates from the LLM -----
+              if (finalState.detected_industry_id) {
+                session.industry_id = finalState.detected_industry_id;
+              }
+
+              if (finalState.solutions_detected && finalState.solutions_detected.length > 0) {
+                const prevSols = session.answers["7.1"] || [];
+                const mergedSols = Array.from(new Set([...prevSols, ...finalState.solutions_detected]));
+                session.answers["7.1"] = mergedSols;
+              }
+            } catch (slotError) {
+              console.error("[SLOT PROCESSING ERROR]", slotError);
             }
-
-            // ----- other updates from the LLM -----
-            if (finalState.detected_industry_id) {
-              session.industry_id = finalState.detected_industry_id;
-            }
-
-            if (finalState.solutions_detected && finalState.solutions_detected.length > 0) {
-              const prevSols = session.answers["7.1"] || [];
-              const mergedSols = Array.from(new Set([...prevSols, ...finalState.solutions_detected]));
-              session.answers["7.1"] = mergedSols;
-            }
-          } catch (slotError) {
-            console.error("[SLOT PROCESSING ERROR]", slotError);
           }
         }
+
+        // ----- final reply handling -----
+        const reply = finalState.reply || "Tôi đã nhận được thông tin, hãy tiếp tục trao đổi nhé.";
+
+        // 6. Save agent reply to chat history
+        session.chatHistory.push({ role: "assistant", content: reply });
+
+        // 7. Persist session to Supabase
+        await saveSession(session);
+
+        // Respond back to the frontend
+        res.json({
+          session,
+          reply,
+          extracted: finalState.extracted_slots || [],
+          detected_industry: finalState.detected_industry_id || null,
+          detected_solutions: finalState.solutions_detected || [],
+          suggested_options: finalState.suggested_options || [],
+          mode: "survey",
+        });
+
+      } catch (error: any) {
+        console.error("[LANGGRAPH ORCHESTRATION CHAT ERROR]", error);
+        const errReply = `Có một lỗi nhỏ khi kết nối phân tích câu chat của bạn thông qua LangGraph. Tuy nhiên, bạn hoàn toàn có thể tiếp tục tích tay vào các mốc câu hỏi bên phải nhé! Chi tiết: ${error.message}`;
+        session.chatHistory.push({ role: "assistant", content: errReply });
+        await saveSession(session);
+        return res.json({ session, reply: errReply, mode: "survey" });
       }
-
-      // ----- final reply handling -----
-      const reply = finalState.reply || "Tôi đã nhận được thông tin, hãy tiếp tục trao đổi nhé.";
-
-      // 6. Save agent reply to chat history
-      session.chatHistory.push({ role: "assistant", content: reply });
-
-      // 7. Persist session to Supabase
-      await saveSession(session);
-
-      // Respond back to the frontend
-      res.json({
-        session,
-        reply,
-        extracted: finalState.extracted_slots || [],
-        detected_industry: finalState.detected_industry_id || null,
-        detected_solutions: finalState.solutions_detected || [],
-        suggested_options: finalState.suggested_options || [],
-      });
-
-    } catch (error: any) {
-      console.error("[LANGGRAPH ORCHESTRATION CHAT ERROR]", error);
-      const errReply = `Có một lỗi nhỏ khi kết nối phân tích câu chat của bạn thông qua LangGraph. Tuy nhiên, bạn hoàn toàn có thể tiếp tục tích tay vào các mốc câu hỏi bên phải nhé! Chi tiết: ${error.message}`;
-      session.chatHistory.push({ role: "assistant", content: errReply });
-      await saveSession(session);
-      return res.json({ session, reply: errReply });
     }
 
   } catch (error: any) {
@@ -354,6 +407,20 @@ app.post("/api/session/:id/chat", async (req, res) => {
       error: "Đã xảy ra lỗi hệ thống",
       details: error.message
     });
+  }
+});
+
+// 6b. Lấy báo cáo phân tích chuyên sâu Advisor (nếu đã sinh)
+app.get("/api/session/:id/report", async (req, res) => {
+  try {
+    const report = await getAdvisorReport(req.params.id);
+    if (!report) {
+      return res.json({ status: "generating", report: null });
+    }
+    return res.json({ status: "ready", report });
+  } catch (error: any) {
+    console.error("[REPORT ENDPOINT ERROR]", error);
+    return res.status(500).json({ error: error.message });
   }
 });
 

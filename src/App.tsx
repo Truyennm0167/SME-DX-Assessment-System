@@ -570,7 +570,14 @@ export default function App() {
         setScoreG7(data.g7 || 0);
         setIsSurveyCompleted(true);
         if (data.session) {
-          setSession({ ...data.session, status: "completed" });
+          const updatedSession = { ...data.session, status: "completed" as const };
+          // Thêm tin nhắn chuyển tiếp sang chế độ tư vấn
+          const transitionMsg = `🎉 Khảo sát đã hoàn tất! Điểm CĐS của doanh nghiệp: **${data.topsis.final_score_100}/100** — **${data.topsis.rank_name}**\n\nBây giờ tôi chuyển sang vai trò Trợ lý Tư vấn Chuyển đổi số. Hãy hỏi tôi bất cứ điều gì về:\n• 📊 Kết quả phân tích báo cáo\n• 🗺️ Lộ trình và chiến lược CĐS\n• 💡 Giải pháp công nghệ phù hợp\n• 📜 Tra cứu văn bản pháp lý`;
+          updatedSession.chatHistory = [
+            ...updatedSession.chatHistory,
+            { role: "assistant", content: transitionMsg }
+          ];
+          setSession(updatedSession);
         }
       } else if (data.error) {
         alert(`Lỗi: ${data.error}`);
@@ -737,9 +744,92 @@ export default function App() {
       );
     }
 
-    // Lọc ra các giải pháp có liên kết phụ thuộc (để mô phỏng cây)
-    const solutionsWithDeps = solutions.filter(s => s.depends_on_code);
     const independentSolutions = solutions.filter(s => !s.depends_on_code);
+
+    const renderSolutionNode = (node: Solution, parentNode: Solution | null, depth: number) => {
+      const isEquipped = selectedSolutions.includes(node.code);
+      const isParentEquipped = parentNode ? selectedSolutions.includes(parentNode.code) : true;
+      const isDependencySatisfied = isParentEquipped;
+      const children = solutions.filter(s => s.depends_on_code === node.code);
+
+      if (depth === 1) {
+        // Root Node / Platform Level
+        return (
+          <div id={`parent-block-${node.code}`} key={node.code} className="p-3.5 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+            {/* Parent Node */}
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <div className={`w-3 h-10 rounded-l ${isEquipped ? "bg-emerald-500" : "bg-slate-300 dark:bg-slate-700"}`}></div>
+                <div>
+                  <span className="block font-mono text-[10px] text-slate-400 dark:text-slate-500 uppercase tracking-widest">Nền tảng chính</span>
+                  <span className="text-xs font-semibold text-slate-800 dark:text-slate-100">{node.name}</span>
+                </div>
+              </div>
+              <span className={`px-2 py-0.5 text-[10px] font-medium rounded-full ${isEquipped ? "bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-450" : "bg-slate-50 dark:bg-slate-800 text-slate-400 dark:text-slate-400"
+                }`}>
+                {isEquipped ? "Đã trang bị" : "Chưa trang bị"}
+              </span>
+            </div>
+
+            {/* Children Nodes (Các giải pháp phụ thuộc) */}
+            {children.length > 0 && (
+              <div className="mt-3 pl-6 border-l-2 border-slate-200 dark:border-slate-800 space-y-3">
+                {children.map((child) => renderSolutionNode(child, node, depth + 1))}
+              </div>
+            )}
+          </div>
+        );
+      } else {
+        // Depth > 1: Sub Nodes
+        return (
+          <div id={`child-block-${node.code}`} key={node.code} className="bg-slate-50/50 dark:bg-slate-800/40 p-2.5 rounded-lg border border-slate-200 dark:border-slate-800 text-xs space-y-2">
+            {/* Đường kết nối hiển thị trạng thái */}
+            <div className="flex items-center justify-between gap-4">
+              <div className="flex items-center gap-2">
+                {isEquipped ? (
+                  isDependencySatisfied ? (
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 shadow shadow-emerald-500"></span>
+                  ) : (
+                    <span className="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse"></span>
+                  )
+                ) : (
+                  <span className="w-1.5 h-1.5 rounded-full bg-slate-300 dark:bg-slate-700"></span>
+                )}
+                <span className="font-medium text-slate-700 dark:text-slate-200">{node.name}</span>
+              </div>
+
+              <span className="text-[10px] text-slate-400 dark:text-slate-550 font-mono">
+                (Phụ thuộc vào: {parentNode?.name})
+              </span>
+            </div>
+
+            {/* Cảnh báo thiếu hụt nền tảng */}
+            {isEquipped && !isDependencySatisfied && parentNode && (
+              <div className="text-[10px] text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-950/40 p-2 rounded border border-red-100 dark:border-red-900/50 flex items-start gap-1.5 animate-bounce">
+                <AlertCircle className="w-3.5 h-3.5 text-red-500 shrink-0 mt-0.5" />
+                <span>
+                  <strong>Cảnh báo đầu tư:</strong> Bạn khai báo đã dùng giải pháp này nhưng chưa kích hoạt giải pháp nền tảng: <strong>{parentNode.name}</strong>. Hệ thống tự động phạt trừ hệ số về 0.5 điểm khi tính mốc TOPSIS!
+                </span>
+              </div>
+            )}
+
+            {isEquipped && isDependencySatisfied && (
+              <div className="text-[10px] text-emerald-600 dark:text-emerald-450 bg-emerald-50/50 dark:bg-emerald-950/35 p-1.5 rounded flex items-center gap-1">
+                <CheckCircle2 className="w-3 h-3 text-emerald-500" />
+                Liên kết hoàn chỉnh. Cộng trọn vẹn 1.0 điểm.
+              </div>
+            )}
+
+            {/* Children of Sub Node */}
+            {children.length > 0 && (
+              <div className="mt-2.5 pl-4 border-l-2 border-indigo-200 dark:border-indigo-900/40 space-y-2.5">
+                {children.map((child) => renderSolutionNode(child, node, depth + 1))}
+              </div>
+            )}
+          </div>
+        );
+      }
+    };
 
     return (
       <div className="p-4 bg-slate-50 dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700">
@@ -770,82 +860,7 @@ export default function App() {
 
         {/* Thiết kế các Node Tree trực quan */}
         <div className="space-y-6">
-          {independentSolutions.map((parent) => {
-            const children = solutionsWithDeps.filter(s => s.depends_on_code === parent.code);
-            const parentEquipped = selectedSolutions.includes(parent.code);
-
-            return (
-              <div id={`parent-block-${parent.code}`} key={parent.code} className="p-3 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
-
-                {/* Parent Node */}
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-2">
-                    <div className={`w-3 h-10 rounded-l ${parentEquipped ? "bg-emerald-500" : "bg-slate-300 dark:bg-slate-700"}`}></div>
-                    <div>
-                      <span className="block font-mono text-[10px] text-slate-400 dark:text-slate-500 uppercase tracking-widest">Nền tảng chính</span>
-                      <span className="text-xs font-semibold text-slate-800 dark:text-slate-100">{parent.name}</span>
-                    </div>
-                  </div>
-                  <span className={`px-2 py-0.5 text-[10px] font-medium rounded-full ${parentEquipped ? "bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400" : "bg-slate-50 dark:bg-slate-800 text-slate-400 dark:text-slate-400"
-                    }`}>
-                    {parentEquipped ? "Đã trang bị" : "Chưa trang bị"}
-                  </span>
-                </div>
-
-                {/* Children Nodes (Các giải pháp phụ thuộc) */}
-                {children.length > 0 && (
-                  <div className="mt-3 pl-6 border-l-2 border-slate-200 dark:border-slate-800 space-y-3">
-                    {children.map((child) => {
-                      const childEquipped = selectedSolutions.includes(child.code);
-                      const isDependencySatisfied = parentEquipped; // Vì child phụ thuộc trực tiếp vào parent đang xét
-
-                      return (
-                        <div id={`child-block-${child.code}`} key={child.code} className="bg-slate-50/50 dark:bg-slate-800/40 p-2.5 rounded-lg border border-slate-200 dark:border-slate-800 text-xs">
-                          {/* Đường kết nối hiển thị trạng thái */}
-                          <div className="flex items-center justify-between gap-4">
-                            <div className="flex items-center gap-2">
-                              {childEquipped ? (
-                                isDependencySatisfied ? (
-                                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 shadow shadow-emerald-500"></span>
-                                ) : (
-                                  <span className="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse"></span>
-                                )
-                              ) : (
-                                <span className="w-1.5 h-1.5 rounded-full bg-slate-300 dark:bg-slate-700"></span>
-                              )}
-                              <span className="font-medium text-slate-700 dark:text-slate-200">{child.name}</span>
-                            </div>
-
-                            <span className="text-[10px] text-slate-400 dark:text-slate-500 font-mono">
-                              (Phụ thuộc vào mốc nền tảng trên)
-                            </span>
-                          </div>
-
-                          {/* Cảnh báo thiếu hụt nền tảng (Cốt lõi Phạt 0.5) */}
-                          {childEquipped && !isDependencySatisfied && (
-                            <div className="mt-2 text-[10px] text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-950/40 p-2 rounded border border-red-100 dark:border-red-900/50 flex items-start gap-1.5 animate-bounce">
-                              <AlertCircle className="w-3.5 h-3.5 text-red-500 shrink-0 mt-0.5" />
-                              <span>
-                                <strong>Cảnh báo đầu tư:</strong> Bạn khai báo đã dùng giải pháp này nhưng chưa kích hoạt giải pháp nền tảng chính: <strong>{parent.name}</strong>. Hệ thống tự động phạt trừ hệ số về 0.5 điểm khi tính mốc TOPSIS!
-                              </span>
-                            </div>
-                          )}
-
-                          {childEquipped && isDependencySatisfied && (
-                            <div className="mt-1 text-[10px] text-emerald-600 dark:text-emerald-450 bg-emerald-50/50 dark:bg-emerald-950/35 p-1.5 rounded flex items-center gap-1">
-                              <CheckCircle2 className="w-3 h-3 text-emerald-500" />
-                              Liên kết hoàn chỉnh. Cộng trọn vẹn 1.0 điểm.
-                            </div>
-                          )}
-                        </div>
-                      );
-                    })}
-                  </div>
-                )}
-
-              </div>
-            );
-          })}
+          {independentSolutions.map((parent) => renderSolutionNode(parent, null, 1))}
         </div>
       </div>
     );
@@ -1401,7 +1416,7 @@ export default function App() {
               value={chatMessage}
               onChange={(e) => setChatMessage(e.target.value)}
               onKeyDown={(e) => { if (e.key === 'Enter') handleSendChatMessage(); }}
-              placeholder="Nhập câu trả lời tự nhiên của bạn..."
+              placeholder={isSurveyCompleted ? "Hỏi tư vấn chuyển đổi số, tra cứu pháp lý..." : "Nhập câu trả lời tự nhiên của bạn..."}
               className="flex-1 bg-slate-50 dark:bg-slate-800 px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 text-xs text-slate-700 dark:text-slate-200 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-1 focus:ring-blue-600/30 dark:focus:ring-blue-500/30 focus:border-blue-600 dark:focus:border-blue-500 focus:bg-white dark:focus:bg-slate-800 focus:placeholder-slate-300 dark:focus:placeholder-slate-600 transition"
             />
             <button
@@ -1565,7 +1580,7 @@ export default function App() {
                         <input
                           id="q7.1-profession"
                           type="text"
-                          value={session?.answers["7.1_profession"] !== undefined ? session.answers["7.1_profession"] : (industries.find(i => i.id === selectedIndustryId)?.name || "")}
+                          // value={session?.answers["7.1_profession"] !== undefined ? session.answers["7.1_profession"] : (industries.find(i => i.id === selectedIndustryId)?.name || "")}
                           onChange={(e) => saveAnswer("7.1_profession", e.target.value)}
                           placeholder="Ví dụ: Sản xuất cơ khí, lắp ráp thiết bị, du lịch nội địa..."
                           className="block w-full px-4 py-2.5 text-xs text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600 focus:bg-white dark:focus:bg-slate-900 transition"
