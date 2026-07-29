@@ -101,3 +101,21 @@ html.dark .chat-bubble-user {
   display: none;  /* Chrome, Safari và Opera */
 }
 
+/* Chat box sticky — luôn neo cố định khi cuộn trang */
+@media (min-width: 1024px) {
+  .chat-sticky {
+    position: sticky;
+    top: 80px; /* Dưới header sticky */
+    height: calc(100vh - 100px);
+    max-height: calc(100vh - 100px);
+    min-height: 500px;
+  }
+}
+
+/* Trên mobile, chat box hiển thị bình thường */
+@media (max-width: 1023px) {
+  .chat-sticky {
+    min-height: 500px;
+    max-height: 680px;
+  }
+}

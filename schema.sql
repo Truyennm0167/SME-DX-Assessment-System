@@ -51,10 +51,7 @@ CREATE TABLE survey_answers (
   UNIQUE (survey_id, question_id)
 );
 
--- Migration: Thêm cột answer_score nếu bảng đã tồn tại
--- ALTER TABLE survey_answers ADD COLUMN IF NOT EXISTS answer_score FLOAT;
-
--- 4B. BẢNG CHAT_MESSAGES (Lịch sử hội thoại)
+-- 5. BẢNG CHAT_MESSAGES (Lịch sử hội thoại)
 -- Quản lý toàn bộ lịch sử chat giữa Đại diện doanh nghiệp và Agentic AI trong suốt phiên khảo sát/tư vấn
 CREATE TABLE chat_messages (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -65,7 +62,7 @@ CREATE TABLE chat_messages (
   created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
 );
 
--- 5. BẢNG CERTIFICATES (Cấp giấy chứng nhận - Bổ sung mới)
+-- 6. BẢNG CERTIFICATES (Cấp giấy chứng nhận - Bổ sung mới)
 -- Quản lý quy trình điền thông tin, xác thực OTP và cấp chứng nhận
 CREATE TABLE certificates (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -81,7 +78,7 @@ CREATE TABLE certificates (
   created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
 );
 
--- 6. BẢNG TOPSIS_CONFIGS (Cấu hình trọng số TOPSIS)
+-- 7. BẢNG TOPSIS_CONFIGS (Cấu hình trọng số TOPSIS)
 CREATE TABLE topsis_configs (
   id SERIAL PRIMARY KEY,
   criteria_weights JSONB NOT NULL,
@@ -89,30 +86,33 @@ CREATE TABLE topsis_configs (
   updated_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
 );
 
--- 7. BẢNG DOCUMENTS (Lưu trữ Vector để RAG)
+-- 8. BẢNG ADVISOR_REPORTS (Báo cáo phân tích chuyên sâu CĐS)
+-- Lưu trữ "bộ nhớ lõi" cho Agent Advisor — sinh tự động 1 lần khi hoàn thành khảo sát
+CREATE TABLE advisor_reports (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  survey_id UUID REFERENCES surveys(id) ON DELETE CASCADE UNIQUE,
+  report_content TEXT NOT NULL,
+  dx_level_at_generation VARCHAR(50),
+  topsis_score_at_generation FLOAT,
+  created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
+);
+
+-- 9. BẢNG DOCUMENTS (Lưu trữ Vector để RAG)
 -- Cập nhật: Tối ưu để chuyển dữ liệu (migrate) từ ChromaDB sang
 CREATE TABLE documents (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   chroma_id VARCHAR(255) UNIQUE,   -- Lưu lại ID gốc của ChromaDB để dễ đồng bộ/đối chiếu
   content TEXT NOT NULL,
   metadata JSONB,
-  
-  -- LƯU Ý QUAN TRỌNG: 
-  -- Số 768 ở đây là số chiều (dimension) của embedding model. 
-  -- Nếu ChromaDB của bạn dùng model khác (ví dụ: all-MiniLM-L6-v2 là 384, OpenAI text-embedding-3-small là 1536),
-  -- BẠN PHẢI SỬA SỐ 768 THÀNH SỐ TƯƠNG ỨNG TRƯỚC KHI CHẠY LỆNH NÀY.
-  embedding vector(768) 
+  embedding vector(3072) 
 );
-
-alter table documents
-alter column embedding type vector(3072);
 
 -- TẠO INDEX CHO VECTOR SEARCH (Tối ưu tốc độ truy vấn)
 -- Sử dụng thuật toán HNSW (Hierarchical Navigable Small World) của pgvector
 CREATE INDEX on documents USING hnsw (embedding vector_cosine_ops);
 
 -- Xóa HNSW index lỗi (nếu có)
-DROP INDEX IF EXISTS documents_embedding_idx;
+-- DROP INDEX IF EXISTS documents_embedding_idx;
 
 -- Tạo lại bằng IVFFlat Index (Thay 100 bằng số lists phù hợp với số lượng data của bạn)
 -- CREATE INDEX ON documents USING ivfflat (embedding vector_cosine_ops) WITH (lists = 100);
@@ -169,18 +169,6 @@ BEGIN
 END;
 $$;
 
-
--- 8. BẢNG ADVISOR_REPORTS (Báo cáo phân tích chuyên sâu CĐS)
--- Lưu trữ "bộ nhớ lõi" cho Agent Advisor — sinh tự động 1 lần khi hoàn thành khảo sát
-CREATE TABLE advisor_reports (
-  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-  survey_id UUID REFERENCES surveys(id) ON DELETE CASCADE UNIQUE,
-  report_content TEXT NOT NULL,
-  dx_level_at_generation VARCHAR(50),
-  topsis_score_at_generation FLOAT,
-  created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
-);
-
 -- ============================================================================
 -- VÔ HIỆU HÓA ROW LEVEL SECURITY (RLS) ĐỂ TRÁNH LỖI PHÂN QUYỀN TRÊN SUPABASE
 -- Hãy chạy các lệnh này trong SQL Editor của Supabase để sửa lỗi "new row violates row-level security policy"
@@ -194,4 +182,3 @@ ALTER TABLE certificates DISABLE ROW LEVEL SECURITY;
 ALTER TABLE topsis_configs DISABLE ROW LEVEL SECURITY;
 ALTER TABLE documents DISABLE ROW LEVEL SECURITY;
 ALTER TABLE advisor_reports DISABLE ROW LEVEL SECURITY;
-

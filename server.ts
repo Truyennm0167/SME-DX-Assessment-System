@@ -4,7 +4,7 @@ import { createServer as createViteServer } from "vite";
 import dotenv from "dotenv";
 
 import { INDUSTRIES, getSolutionsForIndustry } from "./server/constants.js";
-import { getSession, saveSession, getAllCompletedSurveyScores, saveTopsisScore, getAdvisorReport } from "./server/db.js";
+import { getSession, saveSession, getAllCompletedSurveyScores, saveTopsisScore, getAdvisorReport, db, SESSIONS } from "./server/db.js";
 import { ai } from "./server/gemini.js";
 import { getScoreForAnswer, calculateG7Score, evaluateAllEnterprises, assignRank, EnterpriseScoreRow } from "./server/scoring.js";
 import { agentGraph } from "./server/langgraph.js";
@@ -17,6 +17,9 @@ const app = express();
 app.use(express.json());
 
 const PORT = 3000;
+
+const isUuid = (id: string) => /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id);
+
 
 // ==========================================
 // API ROUTES FOR FRONTEND / BACKEND CORE
@@ -104,12 +107,131 @@ app.get("/api/industries", (req, res) => {
 
 // 3. Lấy thông tin phiên hiện tại
 app.get("/api/session/:id", async (req, res) => {
-  const session = await getSession(req.params.id);
+  const { id } = req.params;
+  if (!isUuid(id)) {
+    return res.status(400).json({ error: "Mã phiên khảo sát không đúng định dạng UUID." });
+  }
+
+  const session = await getSession(id);
   if (!session) {
     return res.status(404).json({ error: "Không tìm thấy phiên khảo sát tương thích." });
   }
-  res.json({ session });
+
+  let topsisData = null;
+  if (session.status === "completed" && db) {
+    try {
+      const { data: surveyData } = await db
+        .from("surveys")
+        .select("topsis_score, dx_level, raw_score")
+        .eq("id", session.id)
+        .maybeSingle();
+
+      if (surveyData) {
+        const dxLevels = [
+          "Cấp 1: Khởi động",
+          "Cấp 2: Xuất phát",
+          "Cấp 3: Tăng tốc",
+          "Cấp 4: Tối ưu",
+          "Cấp 5: Tinh anh"
+        ];
+        const dxDescriptions = [
+          "Doanh nghiệp chưa có sự áp dụng công nghệ số rõ nét ở các mảng vận hành chủ chốt, nhận thức về lợi ích của sự dịch chuyển mô hình còn khá sơ lược.",
+          "Doanh nghiệp đã bắt đầu triển khai một số công cụ số rời rạc hoặc số hóa cơ bản các quy trình nội bộ thiết yếu.",
+          "Doanh nghiệp tích hợp sâu rộng các giải pháp số vào quản trị hành chính và chuỗi cung ứng lõi, nâng cấp quy trình vận hành đồng bộ.",
+          "Doanh nghiệp tối ưu hóa hoạt động bằng dữ liệu số hóa liên tục, định hình mô hình kinh doanh xoay quanh hiệu năng số tiên tiến.",
+          "Doanh nghiệp dẫn đầu về đổi mới công nghệ số, xây dựng hệ sinh thái số toàn diện và tối ưu hóa chuỗi giá trị vượt trội."
+        ];
+
+        const lvlIdx = (surveyData.dx_level ? surveyData.dx_level - 1 : 0);
+
+        const allEnterprises = await getAllCompletedSurveyScores();
+        const currentEnterprise = allEnterprises.find(e => e.survey_id === session.id);
+
+        let g2_score = 0;
+        let g3_score = 0;
+        let g7_score = 0;
+
+        if (currentEnterprise) {
+          const q3Keys = ["3.1", "3.2", "3.3", "3.4"];
+          let sumG3 = 0;
+          for (const k of q3Keys) sumG3 += currentEnterprise.scores[k] || 0;
+          g3_score = Math.min(1.0, sumG3 / 14.0);
+
+          const q2Keys = ["2.1", "2.2", "2.3", "2.4", "2.5", "2.6"];
+          let sumG2 = 0;
+          for (const k of q2Keys) sumG2 += currentEnterprise.scores[k] || 0;
+          g2_score = Math.min(1.0, sumG2 / 43.0);
+
+          g7_score = currentEnterprise.g7 || 0;
+        }
+
+        topsisData = {
+          topsisScore: surveyData.topsis_score || 0,
+          dxLevel: dxLevels[lvlIdx] || "Cấp 1: Khởi động",
+          dxDescription: dxDescriptions[lvlIdx] || dxDescriptions[0],
+          g2: g2_score,
+          g3: g3_score,
+          g7: g7_score
+        };
+      }
+    } catch (err) {
+      console.error("Lỗi lấy thông tin TOPSIS khôi phục:", err);
+    }
+  }
+
+  res.json({ session, topsis: topsisData });
 });
+
+// 3b. Lấy danh sách session đã hoàn thành (dành cho kiểm thử/debug)
+app.get("/api/completed-sessions", async (req, res) => {
+  if (!db) {
+    const list = Object.values(SESSIONS)
+      .filter(s => s.status === "completed")
+      .map(s => ({
+        id: s.id,
+        tax_id: s.tax_id,
+        enterprise_name: s.enterprise_name,
+        topsis_score: 50,
+        dx_level: 1,
+        created_at: new Date()
+      }));
+    return res.json({ sessions: list });
+  }
+
+  try {
+    const { data, error } = await db
+      .from("surveys")
+      .select(`
+        id,
+        topsis_score,
+        dx_level,
+        created_at,
+        enterprises (
+          tax_id,
+          name
+        )
+      `)
+      .eq("status", "completed")
+      .order("created_at", { ascending: false });
+
+    if (error) throw error;
+
+    const list = data.map((item: any) => ({
+      id: item.id,
+      tax_id: item.enterprises?.tax_id || "",
+      enterprise_name: item.enterprises?.name || "",
+      topsis_score: item.topsis_score,
+      dx_level: item.dx_level,
+      created_at: item.created_at
+    }));
+
+    res.json({ sessions: list });
+  } catch (error: any) {
+    console.error("Lỗi lấy danh sách completed-sessions:", error);
+    res.status(500).json({ error: error.message });
+  }
+});
+
 
 // 4. Lấy giải pháp của ngành hẹp đang chọn
 app.get("/api/solutions/:industryId", (req, res) => {
@@ -119,9 +241,18 @@ app.get("/api/solutions/:industryId", (req, res) => {
 
 // 5. Cập nhật câu trả lời thủ công từ live form (không còn tính TOPSIS real-time)
 app.post("/api/session/:id/response", async (req, res) => {
-  const session = await getSession(req.params.id);
+  const { id } = req.params;
+  if (!isUuid(id)) {
+    return res.status(400).json({ error: "Mã phiên khảo sát không đúng định dạng UUID." });
+  }
+
+  const session = await getSession(id);
   if (!session) {
     return res.status(404).json({ error: "Không tìm thấy phiên khảo sát tương thích." });
+  }
+
+  if (session.status === "completed") {
+    return res.status(400).json({ error: "Khảo sát đã hoàn thành, không thể chỉnh sửa đáp án." });
   }
 
   const { question_id, value, industry_id, main_field } = req.body;
@@ -156,8 +287,13 @@ app.post("/api/session/:id/response", async (req, res) => {
 
 // 5b. Hoàn thành khảo sát và tính điểm TOPSIS chung cuộc
 app.post("/api/session/:id/complete", async (req, res) => {
+  const { id } = req.params;
+  if (!isUuid(id)) {
+    return res.status(400).json({ error: "Mã phiên khảo sát không đúng định dạng UUID." });
+  }
+
   try {
-    const session = await getSession(req.params.id);
+    const session = await getSession(id);
     if (!session) {
       return res.status(404).json({ error: "Không tìm thấy phiên khảo sát tương thích." });
     }
@@ -253,8 +389,13 @@ app.post("/api/session/:id/complete", async (req, res) => {
 
 // 6. Điểm cuối AI Agentic phỏng vấn, slot-filling và kiểm tra chéo (Semantic Chat Endpoint)
 app.post("/api/session/:id/chat", async (req, res) => {
+  const { id } = req.params;
+  if (!isUuid(id)) {
+    return res.status(400).json({ error: "Mã phiên khảo sát không đúng định dạng UUID." });
+  }
+
   try {
-    const session = await getSession(req.params.id);
+    const session = await getSession(id);
     if (!session) {
       return res.status(404).json({ error: "Không tìm thấy phiên khảo sát tương thích." });
     }
@@ -412,8 +553,13 @@ app.post("/api/session/:id/chat", async (req, res) => {
 
 // 6b. Lấy báo cáo phân tích chuyên sâu Advisor (nếu đã sinh)
 app.get("/api/session/:id/report", async (req, res) => {
+  const { id } = req.params;
+  if (!isUuid(id)) {
+    return res.status(400).json({ error: "Mã phiên khảo sát không đúng định dạng UUID." });
+  }
+
   try {
-    const report = await getAdvisorReport(req.params.id);
+    const report = await getAdvisorReport(id);
     if (!report) {
       return res.json({ status: "generating", report: null });
     }
