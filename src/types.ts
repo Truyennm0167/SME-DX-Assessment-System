@@ -55,6 +55,16 @@ export interface QuestionGroup {
   questions: Question[];
 }
 
+export const EXCLUSIVE_NONE_OPTIONS: Record<string, string[]> = {
+  "2.1": ["Không sử dụng cloud"],
+  "2.4": ["Không có"],
+  "2.5": ["Không sử dụng"],
+};
+
+export function isExclusiveNoneOption(questionId: string, option: string): boolean {
+  return EXCLUSIVE_NONE_OPTIONS[questionId]?.includes(option) ?? false;
+}
+
 // 7 nhóm câu hỏi theo Phụ lục I - Dành cho doanh nghiệp SME
 export const QUESTION_GROUPS: QuestionGroup[] = [
   {
@@ -198,6 +208,17 @@ export const QUESTION_GROUPS: QuestionGroup[] = [
         type: "select",
         label: "Câu 4.3. Anh/Chị có sẵn sàng đầu tư vào công nghệ số trong 12 tháng tới không?",
         options: ["Có", "Không", "Còn phân vân"]
+      },
+      {
+        id: "4.4",
+        type: "select",
+        label: "Câu 4.4. Doanh nghiệp có từng nhận hỗ trợ từ các chương trình quốc gia hoặc hiệp hội (nếu có)?",
+        options: [
+          "Không",
+          "Có nghe nhưng chưa tham gia",
+          "Đã từng nộp đăng ký",
+          "Đang tham gia chương trình hỗ trợ (ví dụ: RDX, SMEdx...)"
+        ]
       }
     ]
   },

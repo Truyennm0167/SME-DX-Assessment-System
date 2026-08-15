@@ -30,7 +30,7 @@ import {
   Zap,
   ClipboardCheck
 } from "lucide-react";
-import { QUESTION_GROUPS, Question, SurveySession, Industry, Solution } from "./types";
+import { QUESTION_GROUPS, Question, SurveySession, Industry, Solution, isExclusiveNoneOption } from "./types";
 import { motion, AnimatePresence } from "motion/react";
 
 // ==========================================
@@ -223,7 +223,7 @@ function detectAdvisorSection(line: string): number | null {
 function getIndentLevel(line: string): number {
   const match = line.match(/^(\s*)/);
   if (!match) return 0;
-  
+
   const whitespace = match[1];
   let spaces = 0;
   for (const char of whitespace) {
@@ -245,24 +245,24 @@ function parseReportToSections(text: string): ReportSection[] {
   for (const line of lines) {
     const trimmed = line.trim();
     const matchedSec = detectAdvisorSection(trimmed);
-    
+
     const isHeaderLine = matchedSec !== null && (
-      trimmed.startsWith("#") || 
-      trimmed.startsWith("*") || 
-      /^\d+\./.test(trimmed) || 
+      trimmed.startsWith("#") ||
+      trimmed.startsWith("*") ||
+      /^\d+\./.test(trimmed) ||
       trimmed.startsWith("-")
     );
-    
+
     if (isHeaderLine) {
       if (currentSection.lines.length > 0 || currentSection.level > 0) {
         parsedSections.push(currentSection);
       }
-      
+
       let cleanTitle = trimmed
         .replace(/^[#\s\d.*•\-+]+/g, "")
         .replace(/\*\*+/g, "")
         .trim();
-      
+
       currentSection = { level: matchedSec, title: cleanTitle, lines: [] };
     } else {
       const indent = getIndentLevel(line);
@@ -319,7 +319,7 @@ function renderReportLine(line: ReportLine, sectionLevel: number, key: string | 
   else if (trimmed.startsWith("-") || trimmed.startsWith("*") || trimmed.startsWith("•")) {
     const bulletMatch = trimmed.match(/^[-*•]\s+(.*)$/);
     const content = bulletMatch ? bulletMatch[1] : trimmed;
-    
+
     // Strengths
     if (sectionLevel === 2) {
       node = (
@@ -333,7 +333,7 @@ function renderReportLine(line: ReportLine, sectionLevel: number, key: string | 
         </div>
       );
     }
-    
+
     // Weaknesses
     else if (sectionLevel === 3) {
       node = (
@@ -397,7 +397,7 @@ function renderReportLine(line: ReportLine, sectionLevel: number, key: string | 
     const numMatch = trimmed.match(/^(\d+)\.\s+(.*)$/);
     const numPrefix = numMatch ? numMatch[1] : "1";
     const content = numMatch ? numMatch[2] : trimmed;
-    
+
     node = (
       <div className="flex items-start gap-3 pl-2 py-1.5">
         <span className="text-indigo-600 dark:text-indigo-400 font-bold font-mono text-[13px] select-none mt-0.5 shrink-0 bg-indigo-50 dark:bg-indigo-950/40 w-5 h-5 rounded-full flex items-center justify-center border border-indigo-100 dark:border-indigo-900/30 shadow-sm">
@@ -436,7 +436,7 @@ function renderRoadmapSection(lines: ReportLine[]): React.ReactNode {
     description: string;
     bullets: ReportLine[];
   }
-  
+
   const phases: RoadmapPhase[] = [];
   let currentPhase: RoadmapPhase | null = null;
   const generalLines: ReportLine[] = [];
@@ -444,27 +444,27 @@ function renderRoadmapSection(lines: ReportLine[]): React.ReactNode {
   for (const line of lines) {
     const trimmed = line.trimmed;
     if (!trimmed) continue;
-    
+
     const isPhase = trimmed.includes("Ngắn hạn") || trimmed.includes("Trung hạn") || trimmed.includes("Dài hạn");
     const isPhaseStart = isPhase && (
-      trimmed.startsWith("-") || 
-      trimmed.startsWith("*") || 
-      /^\d/.test(trimmed) || 
-      trimmed.startsWith("**") || 
+      trimmed.startsWith("-") ||
+      trimmed.startsWith("*") ||
+      /^\d/.test(trimmed) ||
+      trimmed.startsWith("**") ||
       trimmed.startsWith("###")
     );
-    
+
     if (isPhaseStart) {
       let title = "Hạng mục";
       if (trimmed.includes("Ngắn hạn")) title = "Ngắn hạn (0 - 6 tháng)";
       else if (trimmed.includes("Trung hạn")) title = "Trung hạn (6 - 18 tháng)";
       else if (trimmed.includes("Dài hạn")) title = "Dài hạn (18 - 36 tháng)";
-      
+
       let description = trimmed
         .replace(/^[#\s\d.*•\-+]+/g, "")
         .replace(/^(Ngắn hạn|Trung hạn|Dài hạn)(?:\s*\([^)]+\))?[:\s*]*/gi, "")
         .trim();
-      
+
       currentPhase = { title, description, bullets: [] };
       phases.push(currentPhase);
     } else {
@@ -491,7 +491,7 @@ function renderRoadmapSection(lines: ReportLine[]): React.ReactNode {
               <span className="absolute -left-[32px] top-1.5 flex h-4 w-4 items-center justify-center rounded-full bg-amber-100 dark:bg-amber-950 ring-4 ring-white dark:ring-slate-900 border border-amber-500 shadow-sm">
                 <span className="h-2 w-2 rounded-full bg-amber-500" />
               </span>
-              
+
               <div className="p-4 bg-amber-50/15 dark:bg-amber-950/10 border border-amber-100/50 dark:border-amber-900/20 rounded-2xl shadow-sm hover:border-amber-200 dark:hover:border-amber-800/40 transition">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-3 pb-2 border-b border-amber-100/30 dark:border-amber-900/10">
                   <h4 className="text-[13.5px] font-bold text-amber-700 dark:text-amber-400 flex items-center gap-1.5">
@@ -504,7 +504,7 @@ function renderRoadmapSection(lines: ReportLine[]): React.ReactNode {
                     </span>
                   )}
                 </div>
-                
+
                 <div className="space-y-1.5">
                   {phase.bullets.map((bullet, bIdx) => renderReportLine(bullet, 5, `b-${idx}-${bIdx}`))}
                 </div>
@@ -525,15 +525,15 @@ function isMainSolutionStart(line: string): boolean {
   const trimmed = line.trim();
   const bulletMatch = trimmed.match(/^[-*•]\s+\*\*([^*]+)\*\*(.*)$/);
   if (!bulletMatch) return false;
-  
+
   const title = bulletMatch[1].trim().toLowerCase();
-  
-  if (title.includes("mục tiêu") || 
-      title.includes("đề xuất") || 
-      title.includes("miễn phí") || 
-      title.includes("có phí") || 
-      title.includes("lợi ích") ||
-      title.includes("chi phí")) {
+
+  if (title.includes("mục tiêu") ||
+    title.includes("đề xuất") ||
+    title.includes("miễn phí") ||
+    title.includes("có phí") ||
+    title.includes("lợi ích") ||
+    title.includes("chi phí")) {
     return false;
   }
   return true;
@@ -550,25 +550,25 @@ function SolutionCard({ title, items }: { title: string; items: ReportLine[]; ke
           {title}
         </h5>
       </div>
-      
+
       <div className="pl-1 space-y-2">
         {items.map((item, idx) => {
           const itemTrimmed = item.trimmed;
-          
+
           let indentClass = "";
           if (item.indent > 0) {
             if (item.indent === 1) indentClass = "pl-3.5 md:pl-4 border-l border-slate-150 dark:border-slate-855 ml-1";
             else if (item.indent >= 2) indentClass = "pl-6 md:pl-8 border-l-2 border-slate-200 dark:border-slate-700 ml-2";
           }
-          
+
           const subMatch = itemTrimmed.match(/^(?:[-*•]\s+)?\*\*([^*]+)\*\*[:\s]*(.*)$/);
-          
+
           let elementNode: React.ReactNode;
-          
+
           if (subMatch) {
             const label = subMatch[1].trim();
             const val = subMatch[2].trim();
-            
+
             let badgeBg = "bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-350";
             if (label.toLowerCase().includes("mục tiêu")) {
               badgeBg = "bg-indigo-50 text-indigo-700 dark:bg-indigo-950/40 dark:text-indigo-300";
@@ -579,7 +579,7 @@ function SolutionCard({ title, items }: { title: string; items: ReportLine[]; ke
             } else if (label.toLowerCase().includes("có phí")) {
               badgeBg = "bg-amber-50 text-amber-700 dark:bg-amber-950/40 dark:text-amber-350";
             }
-            
+
             elementNode = (
               <div className="text-[12.5px] leading-relaxed flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-2">
                 <span className={`px-2 py-0.5 rounded-md font-bold text-[10px] uppercase tracking-wider shrink-0 w-fit ${badgeBg}`}>
@@ -597,7 +597,7 @@ function SolutionCard({ title, items }: { title: string; items: ReportLine[]; ke
               </p>
             );
           }
-          
+
           return (
             <div key={idx} className={indentClass}>
               {elementNode}
@@ -610,7 +610,7 @@ function SolutionCard({ title, items }: { title: string; items: ReportLine[]; ke
 }
 
 function renderSolutionsSection(lines: ReportLine[]): React.ReactNode {
-  type Section6Element = 
+  type Section6Element =
     | { type: "header"; text: string }
     | { type: "paragraph"; text: string }
     | { type: "solution"; title: string; items: ReportLine[] };
@@ -621,9 +621,9 @@ function renderSolutionsSection(lines: ReportLine[]): React.ReactNode {
   for (const line of lines) {
     const trimmed = line.trimmed;
     if (!trimmed) continue;
-    
+
     const isHeader = trimmed.startsWith("#") || /^\d+\.\d+\.?\s+/.test(trimmed);
-    
+
     if (isHeader) {
       activeSolution = null;
       elements.push({ type: "header", text: trimmed });
@@ -631,7 +631,7 @@ function renderSolutionsSection(lines: ReportLine[]): React.ReactNode {
       const match = trimmed.match(/^[-*•]\s+\*\*([^*]+)\*\*(.*)$/);
       const title = match ? match[1].trim() : trimmed;
       const extra = match ? match[2].trim().replace(/^[:\s]+/, "") : "";
-      
+
       activeSolution = { title, items: [] };
       if (extra) {
         activeSolution.items.push({ text: extra, trimmed: extra, indent: line.indent });
@@ -685,7 +685,7 @@ function ReportPanel({ section }: ReportPanelProps) {
   if (section.level === 5) {
     return <>{renderRoadmapSection(section.lines)}</>;
   }
-  
+
   if (section.level === 6) {
     return <>{renderSolutionsSection(section.lines)}</>;
   }
@@ -778,11 +778,10 @@ function AdvisorReportContainer({ reportText }: AdvisorReportContainerProps) {
                 <button
                   key={sec.level}
                   onClick={() => setActiveTab(sec.level)}
-                  className={`flex items-center gap-1.5 px-3 py-2 rounded-xl text-[12px] font-bold cursor-pointer transition-all duration-200 border-2 select-none ${
-                    isActive 
-                      ? `${conf.activeBg} text-slate-800 dark:text-white scale-102 shadow-sm` 
-                      : 'border-transparent bg-slate-50 dark:bg-slate-800/40 text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/80 hover:text-slate-700 dark:hover:text-slate-200'
-                  }`}
+                  className={`flex items-center gap-1.5 px-3 py-2 rounded-xl text-[12px] font-bold cursor-pointer transition-all duration-200 border-2 select-none ${isActive
+                    ? `${conf.activeBg} text-slate-800 dark:text-white scale-102 shadow-sm`
+                    : 'border-transparent bg-slate-50 dark:bg-slate-800/40 text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/80 hover:text-slate-700 dark:hover:text-slate-200'
+                    }`}
                 >
                   <span className={isActive ? conf.textClass : "text-slate-400 dark:text-slate-500"}>
                     {conf.icon}
@@ -798,18 +797,17 @@ function AdvisorReportContainer({ reportText }: AdvisorReportContainerProps) {
         <div className="mt-5 animate-[fadeIn_0.25s_ease-out]">
           <div className="mb-4 flex items-center justify-between">
             <h4 className="text-xs font-bold uppercase tracking-wider text-slate-800 dark:text-slate-200 flex items-center gap-2">
-              <span className={`w-2 h-4 rounded-sm ${
-                activeSection.level === 1 ? 'bg-blue-500' :
+              <span className={`w-2 h-4 rounded-sm ${activeSection.level === 1 ? 'bg-blue-500' :
                 activeSection.level === 2 ? 'bg-emerald-500' :
-                activeSection.level === 3 ? 'bg-rose-500' :
-                activeSection.level === 4 ? 'bg-purple-500' :
-                activeSection.level === 5 ? 'bg-amber-500' :
-                activeSection.level === 6 ? 'bg-teal-500' : 'bg-indigo-500'
-              }`} />
+                  activeSection.level === 3 ? 'bg-rose-500' :
+                    activeSection.level === 4 ? 'bg-purple-500' :
+                      activeSection.level === 5 ? 'bg-amber-500' :
+                        activeSection.level === 6 ? 'bg-teal-500' : 'bg-indigo-500'
+                }`} />
               {activeSection.title}
             </h4>
           </div>
-          
+
           <ReportPanel section={activeSection} />
         </div>
       </div>
@@ -884,6 +882,18 @@ export default function App() {
   );
   const [isCompleting, setIsCompleting] = useState(false);
   const [isSurveyCompleted, setIsSurveyCompleted] = useState(false);
+
+  // Conflict detection states
+  interface ConflictItem {
+    type: "infrastructure" | "strategy" | "dependency";
+    severity: "hard" | "soft";
+    title: string;
+    description: string;
+    affected_questions: string[];
+  }
+  const [conflictResult, setConflictResult] = useState<ConflictItem[]>([]);
+  const [isCheckingConflicts, setIsCheckingConflicts] = useState(false);
+  const [showConflictPanel, setShowConflictPanel] = useState(false);
 
   // View routing state (survey / result)
   const [currentView, setCurrentView] = useState<AppView>(getInitialView);
@@ -1392,15 +1402,48 @@ export default function App() {
     }
   };
 
-  // Hoàn thành khảo sát và tính điểm TOPSIS chung cuộc
+  // Hoàn thành khảo sát — Bước 1: Kiểm tra mâu thuẫn (Conflict Node)
   const handleCompleteSurvey = async () => {
     if (!session) return;
-    if (isCompleting) return;
+    if (isCompleting || isCheckingConflicts) return;
 
-    if (!window.confirm("Bạn có chắc chắn muốn hoàn thành khảo sát? Sau khi hoàn thành, hệ thống sẽ tính điểm chuyển đổi số chung cuộc.")) {
-      return;
+    setIsCheckingConflicts(true);
+    try {
+      // Bước 1: Kiểm tra mâu thuẫn trước khi hoàn thành
+      const checkRes = await fetch(`/api/session/${session.id}/check-conflicts`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ answers: session.answers }),
+      });
+      const checkData = await checkRes.json();
+
+      if (!checkRes.ok) {
+        // Nếu endpoint lỗi, bỏ qua kiểm tra và hoàn thành bình thường
+        console.warn("[CHECK-CONFLICTS] Lỗi endpoint, bỏ qua kiểm tra:", checkData);
+        await doCompleteSurvey();
+        return;
+      }
+
+      if (checkData.has_conflicts) {
+        // Có mâu thuẫn — hiển thị Conflict Panel, ở lại trang khảo sát
+        setConflictResult(checkData.conflicts || []);
+        setShowConflictPanel(true);
+      } else {
+        // Không có mâu thuẫn — hoàn thành bình thường
+        await doCompleteSurvey();
+      }
+    } catch (err) {
+      console.error("Lỗi kiểm tra mâu thuẫn:", err);
+      // Nếu lỗi mạng, vẫn tiếp tục hoàn thành
+      await doCompleteSurvey();
+    } finally {
+      setIsCheckingConflicts(false);
     }
+  };
 
+  // Hàm hoàn thành khảo sát thực sự (sau khi đã kiểm tra hoặc bỏ qua mâu thuẫn)
+  const doCompleteSurvey = async () => {
+    if (!session) return;
     setIsCompleting(true);
     try {
       const response = await fetch(`/api/session/${session.id}/complete`, {
@@ -1418,6 +1461,8 @@ export default function App() {
         setScoreG3(data.g3 || 0);
         setScoreG7(data.g7 || 0);
         setIsSurveyCompleted(true);
+        setShowConflictPanel(false);
+        setConflictResult([]);
         // Tự động chuyển sang trang kết quả
         setCurrentView("result");
         pushView("result");
@@ -1441,6 +1486,18 @@ export default function App() {
     } finally {
       setIsCompleting(false);
     }
+  };
+
+  // Xử lý khi người dùng bấm "Bỏ qua và Hoàn thành" trong Conflict Panel
+  const handleForceComplete = async () => {
+    setShowConflictPanel(false);
+    await doCompleteSurvey();
+  };
+
+  // Xử lý khi người dùng bấm "Xử lý Mâu thuẫn" — đóng panel, ở lại khảo sát
+  const handleDismissConflictPanel = () => {
+    setShowConflictPanel(false);
+    // Không reset conflictResult — để badge nhắc nhở user còn mâu thuẫn
   };
 
   // ==========================================
@@ -1755,7 +1812,7 @@ export default function App() {
               Tự Đánh Giá Chuyển Đổi Số SME
             </h2>
             <p className="mt-2 text-sm text-slate-400 dark:text-slate-400">
-              Nền tảng tích hợp Trợ lý hội thoại thông minh Agentic AI tư vấn chuyên sâu và Lõi toán học ghim mốc TOPSIS.
+              Nền tảng tích hợp Trợ lý hội thoại thông minh Agentic AI tư vấn chuyên sâu và tính điểm bằng phương pháp đánh giá đa tiêu chí TOPSIS.
             </p>
           </div>
 
@@ -1786,7 +1843,7 @@ export default function App() {
                   required
                   value={taxCode}
                   onChange={(e) => setTaxCode(e.target.value)}
-                  placeholder="Nhập MST (10 hoặc 13 chữ số)"
+                  placeholder="Nhập MST (10 chữ số)"
                   className={`block flex-1 min-w-0 px-4 py-3 text-sm text-slate-700 dark:text-slate-200 bg-slate-50 dark:bg-slate-800 rounded-xl border focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:bg-white dark:focus:bg-slate-800 transition ${lookupSuccess
                     ? "border-emerald-500 dark:border-emerald-500/85 bg-emerald-50/5"
                     : lookupError
@@ -1816,7 +1873,7 @@ export default function App() {
             {/* 2. Tên doanh nghiệp */}
             <div>
               <label htmlFor="company-name" className="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest mb-2">
-                Tên đầy đủ Doanh nghiệp (SME)
+                Tên đầy đủ Doanh nghiệp
               </label>
               <input
                 id="company-name"
@@ -1824,7 +1881,7 @@ export default function App() {
                 required
                 value={companyName}
                 onChange={(e) => setCompanyName(e.target.value)}
-                placeholder="Từ điền hoặc tự nhập: Ví dụ: Công ty TNHH Casso"
+                placeholder="Ví dụ: Công ty TNHH ABC"
                 className="block w-full px-4 py-3 text-sm text-slate-700 dark:text-slate-200 bg-slate-50 dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600 focus:bg-white dark:focus:bg-slate-800 transition"
               />
             </div>
@@ -1840,7 +1897,7 @@ export default function App() {
                 required
                 value={address}
                 onChange={(e) => setAddress(e.target.value)}
-                placeholder="Ví dụ: I.102D, Khu Công Nghệ Phần Mềm, ĐHQG TP.HCM"
+                placeholder="Ví dụ: Số 102, Đường Nguyễn Văn A, Phường B, TP. Cần Thơ"
                 className="block w-full px-4 py-3 text-sm text-slate-700 dark:text-slate-200 bg-slate-50 dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600 focus:bg-white dark:focus:bg-slate-800 transition"
               />
             </div>
@@ -2037,7 +2094,7 @@ export default function App() {
       { id: 1, questions: ["1.1", "1.2"] },
       { id: 2, questions: ["2.1", "2.2", "2.3", "2.4", "2.5", "2.6"] },
       { id: 3, questions: ["3.1", "3.2", "3.3", "3.4"] },
-      { id: 4, questions: ["4.1", "4.2", "4.3"] },
+      { id: 4, questions: ["4.1", "4.2", "4.3", "4.4"] },
       { id: 5, questions: ["5.1", "5.2", "5.3"] },
     ];
 
@@ -2231,12 +2288,28 @@ export default function App() {
               {/* Nút Hoàn thành khảo sát. Khi tiến độ là 100% thì sẽ xuất hiện nút này. */}
               {completionInfo.percent >= 83 && !isSurveyCompleted && (
                 <div className="flex items-center gap-2">
+                  {/* Badge cảnh báo mâu thuẫn (hiện khi đã phát hiện nhưng chưa xử lý) */}
+                  {conflictResult.length > 0 && !showConflictPanel && (
+                    <button
+                      onClick={() => setShowConflictPanel(true)}
+                      className="flex items-center gap-1.5 px-3 py-2 bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-400 hover:bg-amber-100 dark:hover:bg-amber-900/40 transition rounded-xl text-xs font-semibold cursor-pointer border border-amber-300 dark:border-amber-700/60"
+                      title="Xem danh sách mâu thuẫn"
+                    >
+                      <AlertCircle className="w-3.5 h-3.5" />
+                      {conflictResult.filter(c => c.severity === "hard").length} mâu thuẫn
+                    </button>
+                  )}
                   <button
                     className="bg-emerald-600 text-white border-emerald-600 dark:bg-emerald-500 dark:border-emerald-500 shadow-lg shadow-emerald-600/25 px-5 py-2.5 rounded-xl text-sm font-bold cursor-pointer hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
                     onClick={handleCompleteSurvey}
-                    disabled={isCompleting}
+                    disabled={isCompleting || isCheckingConflicts}
                   >
-                    {isCompleting ? (
+                    {isCheckingConflicts ? (
+                      <>
+                        <Loader2 className="w-4 h-4 animate-spin" />
+                        Đang kiểm tra...
+                      </>
+                    ) : isCompleting ? (
                       <>
                         <Loader2 className="w-4 h-4 animate-spin" />
                         Đang tính điểm...
@@ -2250,6 +2323,7 @@ export default function App() {
                   </button>
                 </div>
               )}
+
               {isSurveyCompleted && (
                 <div className="flex items-center gap-2">
                   <div className="flex items-center gap-2 px-3 py-2 bg-emerald-50 dark:bg-emerald-950/40 rounded-xl border border-emerald-200 dark:border-emerald-800">
@@ -2343,9 +2417,22 @@ export default function App() {
                   <div className="w-8 h-8 rounded-lg bg-blue-50 dark:bg-blue-950/40 border border-blue-100 dark:border-blue-900/60 flex items-center justify-center shrink-0">
                     <Bot className="w-4 h-4 text-blue-600 dark:text-blue-400" />
                   </div>
-                  <div className="chat-bubble-agent p-3.5 rounded-2xl flex items-center gap-1.5 text-xs text-slate-400 dark:text-slate-400">
-                    <Loader2 className="w-3.5 h-3.5 animate-spin text-blue-600 dark:text-blue-400" />
-                    Trợ lý ảo đang thực hiện phân tích Slot-Filling...
+                  <div className="chat-bubble-agent px-4 py-3.5 rounded-2xl flex items-center gap-1.5 border border-slate-200 dark:border-slate-800 shadow-xs">
+                    <motion.span
+                      className="w-2 h-2 rounded-full bg-slate-400 dark:bg-slate-400 inline-block"
+                      animate={{ y: [0, -5, 0], opacity: [0.4, 1, 0.4] }}
+                      transition={{ duration: 0.8, repeat: Infinity, ease: "easeInOut", delay: 0 }}
+                    />
+                    <motion.span
+                      className="w-2 h-2 rounded-full bg-slate-400 dark:bg-slate-400 inline-block"
+                      animate={{ y: [0, -5, 0], opacity: [0.4, 1, 0.4] }}
+                      transition={{ duration: 0.8, repeat: Infinity, ease: "easeInOut", delay: 0.18 }}
+                    />
+                    <motion.span
+                      className="w-2 h-2 rounded-full bg-slate-400 dark:bg-slate-400 inline-block"
+                      animate={{ y: [0, -5, 0], opacity: [0.4, 1, 0.4] }}
+                      transition={{ duration: 0.8, repeat: Infinity, ease: "easeInOut", delay: 0.36 }}
+                    />
                   </div>
                 </motion.div>
               )}
@@ -2454,8 +2541,8 @@ export default function App() {
                                               ? "cursor-not-allowed opacity-80"
                                               : "cursor-pointer"
                                               } ${isSelected
-                                              ? "bg-blue-50/50 dark:bg-blue-950/40 border-blue-500 dark:border-blue-400 text-blue-700 dark:text-blue-300 font-semibold shadow-sm"
-                                              : "bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300"
+                                                ? "bg-blue-50/50 dark:bg-blue-950/40 border-blue-500 dark:border-blue-400 text-blue-700 dark:text-blue-300 font-semibold shadow-sm"
+                                                : "bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300"
                                               }`}
                                           >
                                             {opt}
@@ -2467,14 +2554,23 @@ export default function App() {
                                     // Render câu hỏi chọn nhiều (Multi)
                                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                                       {q.options.map((opt) => {
-                                        const currentArr = Array.isArray(answer) ? answer : [];
+                                        const currentArr = Array.isArray(answer) ? answer : (answer ? [String(answer)] : []);
                                         const isChecked = currentArr.includes(opt);
 
                                         const handleMultiToggle = () => {
                                           if (isSurveyCompleted) return;
-                                          const nextArr = isChecked
-                                            ? currentArr.filter(item => item !== opt)
-                                            : [...currentArr, opt];
+                                          let nextArr: string[];
+                                          if (isChecked) {
+                                            nextArr = currentArr.filter(item => item !== opt);
+                                          } else {
+                                            if (isExclusiveNoneOption(q.id, opt)) {
+                                              // Khi chọn "Không" thì bỏ chọn các lựa chọn còn lại
+                                              nextArr = [opt];
+                                            } else {
+                                              // Khi chọn một lựa chọn khác thì bỏ chọn "Không" (nếu có)
+                                              nextArr = [...currentArr.filter(item => !isExclusiveNoneOption(q.id, item)), opt];
+                                            }
+                                          }
                                           saveAnswer(q.id, nextArr);
                                         };
 
@@ -2487,8 +2583,8 @@ export default function App() {
                                               ? "cursor-not-allowed opacity-80"
                                               : "cursor-pointer"
                                               } ${isChecked
-                                              ? "bg-indigo-50/40 dark:bg-indigo-950/40 border-indigo-500 dark:border-indigo-400 text-indigo-700 dark:text-indigo-300 font-semibold shadow-sm"
-                                              : "bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300"
+                                                ? "bg-indigo-50/40 dark:bg-indigo-950/40 border-indigo-500 dark:border-indigo-400 text-indigo-700 dark:text-indigo-300 font-semibold shadow-sm"
+                                                : "bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300"
                                               }`}
                                           >
                                             <input
@@ -2595,8 +2691,8 @@ export default function App() {
                                       ? "cursor-not-allowed opacity-80"
                                       : "cursor-pointer"
                                       } ${isChecked
-                                      ? "bg-emerald-50/40 dark:bg-emerald-950/40 border-emerald-500 dark:border-emerald-450 text-emerald-800 dark:text-emerald-300 font-semibold shadow-sm"
-                                      : "bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300"
+                                        ? "bg-emerald-50/40 dark:bg-emerald-950/40 border-emerald-500 dark:border-emerald-450 text-emerald-800 dark:text-emerald-300 font-semibold shadow-sm"
+                                        : "bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300"
                                       }`}
                                   >
                                     <div className="flex items-start gap-4">
@@ -2755,36 +2851,36 @@ export default function App() {
                     <div className="flex flex-col items-center justify-center py-12 text-center gap-4">
                       {/* Loading state — Đang chờ Agent tạo báo cáo */}
                       <div className="relative">
-                      <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-indigo-500/10 to-blue-500/10 dark:from-indigo-500/20 dark:to-blue-500/20 flex items-center justify-center">
-                        <Loader2 className="w-7 h-7 text-indigo-600 dark:text-indigo-400 animate-spin" />
+                        <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-indigo-500/10 to-blue-500/10 dark:from-indigo-500/20 dark:to-blue-500/20 flex items-center justify-center">
+                          <Loader2 className="w-7 h-7 text-indigo-600 dark:text-indigo-400 animate-spin" />
+                        </div>
+                        <span className="absolute -bottom-1 -right-1 w-4 h-4 bg-emerald-500 rounded-full border-2 border-white dark:border-slate-900 flex items-center justify-center">
+                          <Bot className="w-2.5 h-2.5 text-white" />
+                        </span>
                       </div>
-                      <span className="absolute -bottom-1 -right-1 w-4 h-4 bg-emerald-500 rounded-full border-2 border-white dark:border-slate-900 flex items-center justify-center">
-                        <Bot className="w-2.5 h-2.5 text-white" />
-                      </span>
-                    </div>
 
-                    <div className="max-w-sm space-y-2">
-                      <p className="text-sm font-semibold text-slate-700 dark:text-slate-200">
-                        Đang tạo báo cáo chuyên sâu...
-                      </p>
-                      <p className="text-xs text-slate-400 dark:text-slate-500 leading-relaxed">
-                        Trợ lý ảo đang thực hiện phân tích toàn diện kết quả khảo sát và tạo báo cáo chuyên sâu dành cho quý doanh nghiệp!
-                      </p>
-                    </div>
+                      <div className="max-w-sm space-y-2">
+                        <p className="text-sm font-semibold text-slate-700 dark:text-slate-200">
+                          Đang tạo báo cáo chuyên sâu...
+                        </p>
+                        <p className="text-xs text-slate-400 dark:text-slate-500 leading-relaxed">
+                          Trợ lý ảo đang thực hiện phân tích toàn diện kết quả khảo sát và tạo báo cáo chuyên sâu dành cho quý doanh nghiệp!
+                        </p>
+                      </div>
 
-                    {/* Skeleton loading bars */}
-                    <div className="w-full max-w-md space-y-3 mt-4">
-                      <div className="h-3 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
-                        <div className="h-full w-3/4 bg-gradient-to-r from-indigo-200 to-blue-200 dark:from-indigo-900/60 dark:to-blue-900/60 rounded-full animate-pulse" />
-                      </div>
-                      <div className="h-3 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
-                        <div className="h-full w-1/2 bg-gradient-to-r from-indigo-200 to-blue-200 dark:from-indigo-900/60 dark:to-blue-900/60 rounded-full animate-pulse" style={{ animationDelay: '0.2s' }} />
-                      </div>
-                      <div className="h-3 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
-                        <div className="h-full w-5/6 bg-gradient-to-r from-indigo-200 to-blue-200 dark:from-indigo-900/60 dark:to-blue-900/60 rounded-full animate-pulse" style={{ animationDelay: '0.4s' }} />
+                      {/* Skeleton loading bars */}
+                      <div className="w-full max-w-md space-y-3 mt-4">
+                        <div className="h-3 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                          <div className="h-full w-3/4 bg-gradient-to-r from-indigo-200 to-blue-200 dark:from-indigo-900/60 dark:to-blue-900/60 rounded-full animate-pulse" />
+                        </div>
+                        <div className="h-3 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                          <div className="h-full w-1/2 bg-gradient-to-r from-indigo-200 to-blue-200 dark:from-indigo-900/60 dark:to-blue-900/60 rounded-full animate-pulse" style={{ animationDelay: '0.2s' }} />
+                        </div>
+                        <div className="h-3 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                          <div className="h-full w-5/6 bg-gradient-to-r from-indigo-200 to-blue-200 dark:from-indigo-900/60 dark:to-blue-900/60 rounded-full animate-pulse" style={{ animationDelay: '0.4s' }} />
+                        </div>
                       </div>
                     </div>
-                  </div>
                   )}
                 </div>
 
@@ -2805,11 +2901,11 @@ export default function App() {
           CHỈ HIỂN THỊ KHI ĐÃ HOÀN THÀNH KHẢO SÁT
           ========================================== */}
       {isSurveyCompleted && (
-        <section className="print-only max-w-2xl mx-auto p-12 bg-white text-black font-sans leading-relaxed border-[8px] border-double border-slate-800 rounded">
+        <section className="print-only max-w-2xl min-h-[256mm] mx-auto p-12 bg-white text-black font-sans leading-relaxed border-[8px] border-double border-slate-800 rounded">
           {/* Quốc hiệu tiêu ngữ */}
           <div className="grid grid-cols-2 gap-12 text-center mb-8 text-xs mt-8">
             <div>
-              <p className="font-bold uppercase tracking-wider text-sm">TRUNG TÂM ĐÁNH GIÁ MỨC ĐỘ CHUYỂN ĐỔI SỐ DOANH NGHIỆP NHỎ VÀ VỪA</p>
+              <p className="font-bold uppercase tracking-wider text-sm">TRUNG TÂM ĐÁNH GIÁ MỨC ĐỘ CHUYỂN ĐỔI SỐ DOANH NGHIỆP</p>
               <p className="border-t border-black w-[60%] mx-auto pb-1 pt-3 text-[11px] mb-2">Số: {session.id.toString().replace("session-", "").toUpperCase()}/2026/CN-SME-DX</p>
             </div>
 
@@ -2820,29 +2916,27 @@ export default function App() {
           </div>
 
           <div className="text-center mt-12 mb-8">
-            <h1 className="font-bold uppercase text-xl tracking-wider">CHỨNG NHẬN CAM KẾT & MỨC ĐỘ CHUYỂN ĐỔI SỐ</h1>
-            <p className="italic text-xs mt-2 text-slate-500">Ban hành kèm theo quy chuẩn Quyết định số 1567/QĐ-BKHCN</p>
+            <h1 className="font-bold uppercase text-xl tracking-wider">CHỨNG NHẬN MỨC ĐỘ CHUYỂN ĐỔI SỐ</h1>
+            <p className="italic text-xs mt-2 text-slate-500">Ban hành kèm theo Báo cáo phân tích chuyên sâu</p>
           </div>
 
           {/* Thông tin hồ sơ đơn vị */}
           <div className="space-y-3 my-8 text-sm border-y border-dashed border-slate-300 p-2">
-            <p>Tên Đơn vị Doanh nghiệp khảo sát: <strong className="uppercase">{session.enterprise_name}</strong></p>
-            <p>Mã số thuế đăng ký pháp lý: <strong className="font-mono">{session.tax_id}</strong></p>
-            <p>Ngành/Lĩnh vực xếp loại chính: <strong>{industries.find(i => i.id === selectedIndustryId)?.name}</strong></p>
+            <p>Tên doanh nghiệp: <strong className="uppercase">{session.enterprise_name}</strong></p>
+            <p>Mã số thuế: <strong className="font-mono">{session.tax_id}</strong></p>
+            <p>Lĩnh vực/Ngành nghề hoạt động: <strong>{industries.find(i => i.id === selectedIndustryId)?.name}</strong></p>
             <p>Thời gian thẩm định trực tuyến: <strong>{new Date().toLocaleDateString("vi-VN")}</strong></p>
           </div>
 
           {/* Kết quả chấm điểm TOPSIS chuẩn tắc */}
           <div className="bg-slate-50 p-6 rounded border border-slate-200 my-6">
             <div className="text-center mb-4">
-              <p className="text-xs uppercase font-semibold text-slate-500">Kết quả phân tích toán học (TOPSIS Score)</p>
-              <p className="text-4xl font-bold font-mono text-blue-700 mt-2">{topsisScore}%</p>
+              <p className="text-xs uppercase font-semibold text-slate-500">Điểm số (TOPSIS Score)</p>
+              <p className="text-4xl font-bold font-mono text-blue-700 mt-2">{topsisScore}</p>
             </div>
 
             <div className="text-center">
-              <span className="font-bold text-white bg-slate-800 px-4 py-1 rounded text-xs inline-block uppercase">
-                XẾP HẠNG: {dxLevel}
-              </span>
+              <span className="font-bold text-white bg-slate-800 px-4 py-1 rounded text-xs inline-block uppercase">{dxLevel}</span>
             </div>
 
             <p className="mt-4 text-xs leading-relaxed text-slate-600 text-justify">
@@ -2851,15 +2945,15 @@ export default function App() {
           </div>
 
           {/* LỘ TRÌNH ĐẦU TƯ CÔNG NGHỆ KHUYÊN DÙNG (CÁ NHÂN HÓA BỞI AI) */}
-          <div className="space-y-4 my-8 p-2">
+          {/* <div className="space-y-4 my-8 p-2">
             <h3 className="font-bold text-xs uppercase border-b border-black pb-1">LỘ TRÌNH ĐỀ XUẤT CÔNG NGHỆ CHUYÊN BIỆT</h3>
             <p className="text-xs leading-relaxed text-justify">
               Căn cứ trên kết quả đối soát liên kết phụ thuộc công nghệ hẹp, doanh nghiệp cần tập trung bổ sung các mảng đầu tư hạ tầng lõi sau:
             </p>
 
-            <ul className="list-disc pl-5 text-xs space-y-2">
-              {/* Nếu thiếu giải pháp nền tảng nào thì AI đề xuất bù */}
-              {solutions.filter(s => s.depends_on_code).map(sol => {
+            <ul className="list-disc pl-5 text-xs space-y-2"> */}
+          {/* Nếu thiếu giải pháp nền tảng nào thì AI đề xuất bù */}
+          {/* {solutions.filter(s => s.depends_on_code).map(sol => {
                 const isChildSelected = selectedSolutions.includes(sol.code);
                 const parentSolution = solutions.find(s => s.code === sol.depends_on_code);
                 const isParentSelected = parentSolution ? selectedSolutions.includes(parentSolution.code) : false;
@@ -2880,7 +2974,7 @@ export default function App() {
                 Cập nhật định kỳ kế hoạch ngân sách và phân công nhân lực thâm nhập sâu công nghệ số theo khuyến nghị Quyết định 1567.
               </li>
             </ul>
-          </div>
+          </div> */}
 
           {/* Chữ ký đóng dấu hành chính */}
           <div className="gap-12 text-center mt-12 text-xs mb-8">
@@ -2900,7 +2994,7 @@ export default function App() {
                 </span>
               </div>
               <div className="h-8"></div>
-              <p className="font-bold mx-auto uppercase">BỘ KHOA HỌC & CÔNG NGHỆ</p>
+              <p className="font-bold mx-auto uppercase">TRUNG TÂM ĐÁNH GIÁ MỨC ĐỘ CHUYỂN ĐỔI SỐ DOANH NGHIỆP</p>
             </div>
           </div>
 
@@ -2923,6 +3017,128 @@ export default function App() {
         </div>
       </footer>
 
+      {/* ============================================================ */}
+      {/* CONFLICT PANEL MODAL — Hiển thị khi phát hiện mâu thuẫn     */}
+      {/* ============================================================ */}
+      <AnimatePresence>
+        {showConflictPanel && conflictResult.length > 0 && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-50 flex items-center justify-center p-4"
+            style={{ backgroundColor: "rgba(0,0,0,0.6)", backdropFilter: "blur(4px)" }}
+          >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.92, y: 24 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.92, y: 24 }}
+              transition={{ type: "spring", stiffness: 300, damping: 28 }}
+              className="bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-700 w-full max-w-2xl max-h-[85vh] flex flex-col overflow-hidden"
+            >
+              {/* Header */}
+              <div className="flex items-center gap-3 px-6 py-4 border-b border-slate-200 dark:border-slate-700 bg-red-50 dark:bg-red-950/30 flex-shrink-0">
+                <div className="w-10 h-10 rounded-xl bg-red-100 dark:bg-red-900/40 flex items-center justify-center flex-shrink-0">
+                  <AlertCircle className="w-5 h-5 text-red-600 dark:text-red-400" />
+                </div>
+                <div className="flex-1 min-w-0">
+                  <h2 className="text-base font-bold text-red-900 dark:text-red-200">
+                    Phát hiện {conflictResult.filter(c => c.severity === "hard").length} mâu thuẫn cần kiểm tra
+                  </h2>
+                  <p className="text-xs text-red-700 dark:text-red-400 mt-0.5">
+                    Hệ thống phát hiện một số điểm không nhất quán trong kết quả khảo sát. Bạn có thể xử lý hoặc bỏ qua.
+                  </p>
+                </div>
+              </div>
+
+              {/* Conflict List */}
+              <div className="flex-1 overflow-y-auto px-6 py-4 space-y-3">
+                {/* Hard conflicts */}
+                {conflictResult.filter(c => c.severity === "hard").map((conflict, idx) => (
+                  <div
+                    key={`hard-${idx}`}
+                    className="rounded-xl border border-red-200 dark:border-red-800/50 bg-red-50 dark:bg-red-950/20 p-4"
+                  >
+                    <div className="flex items-start gap-2.5">
+                      <span className="flex-shrink-0 mt-0.5 inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-bold bg-red-100 dark:bg-red-900/50 text-red-700 dark:text-red-300 uppercase tracking-wider">
+                        Mâu thuẫn
+                      </span>
+                      <div className="flex-1 min-w-0">
+                        <p className="text-sm font-semibold text-red-900 dark:text-red-200 leading-snug">
+                          {conflict.title}
+                        </p>
+                        <p className="text-xs text-red-700 dark:text-red-400 mt-1.5 leading-relaxed">
+                          {conflict.description}
+                        </p>
+                        {conflict.affected_questions.length > 0 && (
+                          <div className="flex flex-wrap gap-1 mt-2">
+                            {conflict.affected_questions.map(q => (
+                              <span key={q} className="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-mono bg-red-100 dark:bg-red-900/40 text-red-600 dark:text-red-400">
+                                Câu {q}
+                              </span>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                ))}
+
+                {/* Soft conflicts (dependency hints) */}
+                {conflictResult.filter(c => c.severity === "soft").length > 0 && (
+                  <details className="rounded-xl border border-amber-200 dark:border-amber-800/50 overflow-hidden">
+                    <summary className="flex items-center gap-2 px-4 py-3 bg-amber-50 dark:bg-amber-950/20 cursor-pointer text-sm font-semibold text-amber-800 dark:text-amber-300 select-none">
+                      <HelpCircle className="w-4 h-4 flex-shrink-0" />
+                      {conflictResult.filter(c => c.severity === "soft").length} gợi ý kiểm tra phụ thuộc (không bắt buộc)
+                    </summary>
+                    <div className="px-4 py-3 space-y-3 bg-amber-50/50 dark:bg-amber-950/10">
+                      {conflictResult.filter(c => c.severity === "soft").map((conflict, idx) => (
+                        <div key={`soft-${idx}`} className="text-xs">
+                          <p className="font-medium text-amber-800 dark:text-amber-300">{conflict.title}</p>
+                          <p className="text-amber-700 dark:text-amber-400 mt-0.5 leading-relaxed">{conflict.description}</p>
+                        </div>
+                      ))}
+                    </div>
+                  </details>
+                )}
+              </div>
+
+              {/* Action buttons */}
+              <div className="flex items-center gap-3 px-6 py-4 border-t border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50 flex-shrink-0">
+                <div className="flex-1 text-xs text-slate-500 dark:text-slate-400">
+                  Chat với trợ lý hoặc chỉnh sửa form để giải quyết mâu thuẫn, sau đó bấm lại "Hoàn thành".
+                </div>
+                <button
+                  onClick={handleDismissConflictPanel}
+                  className="px-4 py-2.5 rounded-xl text-sm font-semibold bg-blue-600 hover:bg-blue-700 text-white transition-all active:scale-[0.97] flex items-center gap-2 shadow-md shadow-blue-600/25 cursor-pointer"
+                >
+                  <ClipboardCheck className="w-4 h-4" />
+                  Xử lý mâu thuẫn
+                </button>
+                <button
+                  onClick={handleForceComplete}
+                  disabled={isCompleting}
+                  className="px-4 py-2.5 rounded-xl text-sm font-semibold bg-slate-200 hover:bg-slate-300 dark:bg-slate-700 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-300 transition-all active:scale-[0.97] flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+                >
+                  {isCompleting ? (
+                    <>
+                      <Loader2 className="w-4 h-4 animate-spin" />
+                      Đang xử lý...
+                    </>
+                  ) : (
+                    <>
+                      <ChevronRight className="w-4 h-4" />
+                      Bỏ qua & Hoàn thành
+                    </>
+                  )}
+                </button>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
     </div>
+
   );
 }
