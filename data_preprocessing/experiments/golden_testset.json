@@ -1,0 +1,452 @@
+[
+  {
+    "id": "CF_01",
+    "category": "context_fragmentation",
+    "question": "Theo Nghị định số 80/2021/NĐ-CP, doanh nghiệp nhỏ và vừa được hỗ trợ tối đa bao nhiêu phần trăm chi phí thuê địa điểm tại cơ sở ươm tạo, cơ sở kỹ thuật, khu làm việc chung?",
+    "ground_truth_answer": "Theo Khoản 1 Điều 12 Nghị định số 80/2021/NĐ-CP do Chính phủ ban hành, doanh nghiệp nhỏ và vừa tham gia cụm liên kết ngành, chuỗi giá trị được hỗ trợ 100% chi phí sử dụng trang thiết bị tại cơ sở kỹ thuật và hỗ trợ tối đa 50% chi phí thuê địa điểm tại cơ sở ươm tạo, cơ sở kỹ thuật, khu làm việc chung nhưng không quá giới hạn quy định.",
+    "ground_truth_contexts": [
+      "VĂN BẢN PHÁP LÝ: Nghị định quy định chi tiết và hướng dẫn thi hành một số điều của Luật Hỗ trợ doanh nghiệp nhỏ và vừa\nSỐ HIỆU: 80/2021/NĐ-CP\nĐƯỜNG DẪN PHÂN CẤP: Nghị định quy định chi tiết và hướng dẫn thi hành một số điều của Luật Hỗ trợ doanh nghiệp nhỏ và vừa > Chính văn > Điều 12. Hỗ trợ giá thuê mặt bằng"
+    ]
+  },
+  {
+    "id": "CF_02",
+    "category": "context_fragmentation",
+    "question": "Theo Luật Hỗ trợ doanh nghiệp nhỏ và vừa số 04/2017/QH14, nguyên tắc cơ bản nào được áp dụng khi có nhiều doanh nghiệp cùng đáp ứng điều kiện hỗ trợ nhưng nguồn lực có hạn?",
+    "ground_truth_answer": "Theo Khoản 3 Điều 5 Luật Hỗ trợ doanh nghiệp nhỏ và vừa số 04/2017/QH14 do Quốc hội ban hành, trường hợp nhiều doanh nghiệp nhỏ và vừa cùng đáp ứng điều kiện hỗ trợ theo quy định thì ưu tiên lựa chọn doanh nghiệp nhỏ và vừa do phụ nữ làm chủ, doanh nghiệp nhỏ và vừa sử dụng nhiều lao động nữ hơn.",
+    "ground_truth_contexts": [
+      "VĂN BẢN PHÁP LÝ: Luật Hỗ trợ doanh nghiệp nhỏ và vừa\nSỐ HIỆU: 04/2017/QH14\nĐƯỜNG DẪN PHÂN CẤP: Luật Hỗ trợ doanh nghiệp nhỏ và vừa > Chính văn > Điều 5. Nguyên tắc hỗ trợ doanh nghiệp nhỏ và vừa"
+    ]
+  },
+  {
+    "id": "CF_03",
+    "category": "context_fragmentation",
+    "question": "Nghị định 13/2023/NĐ-CP quy định chủ thể dữ liệu có bao nhiêu quyền cơ bản và quyền rút lại sự đồng ý được thực hiện như thế nào?",
+    "ground_truth_answer": "Theo Điều 9 Nghị định số 13/2023/NĐ-CP của Chính phủ về Bảo vệ dữ liệu cá nhân, chủ thể dữ liệu có 11 quyền cơ bản. Trong đó, quyền rút lại sự đồng ý (Khoản 2) quy định chủ thể dữ liệu có quyền rút lại sự đồng ý của mình, trừ trường hợp luật có quy định khác; việc rút lại sự đồng ý không ảnh hưởng đến tính hợp pháp của việc xử lý dữ liệu đã được đồng ý trước đó.",
+    "ground_truth_contexts": [
+      "VĂN BẢN PHÁP LÝ: Nghị định Bảo vệ dữ liệu cá nhân\nSỐ HIỆU: 13/2023/NĐ-CP\nĐƯỜNG DẪN PHÂN CẤP: Nghị định Bảo vệ dữ liệu cá nhân > Chính văn > Điều 9. Quyền của chủ thể dữ liệu"
+    ]
+  },
+  {
+    "id": "CF_04",
+    "category": "context_fragmentation",
+    "question": "Theo Luật Giao dịch điện tử số 20/2023/QH15, giá trị pháp lý của thông điệp dữ liệu có giá trị như văn bản gốc khi đáp ứng các điều kiện gì?",
+    "ground_truth_answer": "Theo Điều 10 Luật Giao dịch điện tử số 20/2023/QH15 do Quốc hội ban hành, thông điệp dữ liệu có giá trị như bản gốc khi thông tin chứa trong thông điệp dữ liệu đó có thể truy cập và sử dụng được để tham chiếu khi cần thiết và có bảo đảm độ tin cậy về tính toàn vẹn của thông tin kể từ khi được khởi tạo lần đầu.",
+    "ground_truth_contexts": [
+      "VĂN BẢN PHÁP LÝ: Luật Giao dịch điện tử\nSỐ HIỆU: 20/2023/QH15\nĐƯỜNG DẪN PHÂN CẤP: Luật Giao dịch điện tử > Chính văn > Điều 10. Thông điệp dữ liệu có giá trị như văn bản gốc"
+    ]
+  },
+  {
+    "id": "CF_05",
+    "category": "context_fragmentation",
+    "question": "Theo Thông tư 12/2022/TT-BTTTT của Bộ Thông tin và Truyền thông, hệ thống thông tin cấp độ 3 phải đáp ứng những yêu cầu tối thiểu nào về an toàn quản lý?",
+    "ground_truth_answer": "Theo Thông tư 12/2022/TT-BTTTT, hệ thống thông tin cấp độ 3 phải đáp ứng các yêu cầu an toàn quản lý bao gồm: thiết lập chính sách an toàn thông tin, tổ chức bộ phận chuyên trách an toàn thông tin, quản lý nhân sự, quản lý thiết kế và vận hành hệ thống, quản lý sự cố và kiểm tra đánh giá định kỳ tối thiểu 01 lần/năm.",
+    "ground_truth_contexts": [
+      "VĂN BẢN PHÁP LÝ: Thông tư quy định chi tiết và hướng dẫn một số điều của Nghị định số 85/2016/NĐ-CP\nSỐ HIỆU: 12/2022/TT-BTTTT\nĐƯỜNG DẪN PHÂN CẤP: Thông tư 12/2022/TT-BTTTT > Chính văn > Điều 15. Yêu cầu bảo đảm an toàn hệ thống thông tin cấp độ 3"
+    ]
+  },
+  {
+    "id": "CF_06",
+    "category": "context_fragmentation",
+    "question": "Luật Chuyển đổi số 148/2025/QH15 quy định những nguyên tắc cơ bản nào trong hoạt động chuyển đổi số quốc gia?",
+    "ground_truth_answer": "Theo Điều 4 Luật Chuyển đổi số số 148/2025/QH15, chuyển đổi số quốc gia phải lấy người dân và doanh nghiệp làm trung tâm; bảo đảm an toàn thông tin mạng, an ninh mạng và bảo vệ dữ liệu cá nhân; thúc đẩy đổi mới sáng tạo; bảo đảm tính toàn diện, bao trùm và không để ai bị bỏ lại phía sau.",
+    "ground_truth_contexts": [
+      "VĂN BẢN PHÁP LÝ: Luật Chuyển đổi số\nSỐ HIỆU: 148/2025/QH15\nĐƯỜNG DẪN PHÂN CẤP: Luật Chuyển đổi số > Chính văn > Điều 4. Nguyên tắc chuyển đổi số"
+    ]
+  },
+  {
+    "id": "CF_07",
+    "category": "context_fragmentation",
+    "question": "Theo Pháp lệnh 01/2026/UBTVQH16, cơ quan nào có thẩm quyền thực hiện việc hợp nhất văn bản quy phạm pháp luật và thời hạn hoàn thành là bao lâu?",
+    "ground_truth_answer": "Theo Pháp lệnh 01/2026/UBTVQH16 do Ủy ban Thường vụ Quốc hội ban hành, cơ quan chủ trì soạn thảo văn bản sửa đổi, bổ sung có trách nhiệm chủ trì thực hiện hợp nhất văn bản quy phạm pháp luật. Thời hạn hoàn thành việc hợp nhất là không quá 30 ngày kể từ ngày văn bản sửa đổi, bổ sung được ký ban hành hoặc thông qua.",
+    "ground_truth_contexts": [
+      "VĂN BẢN PHÁP LÝ: Pháp lệnh Sửa đổi, bổ sung một số điều của Pháp lệnh Hợp nhất văn bản quy phạm pháp luật\nSỐ HIỆU: 01/2026/UBTVQH16\nĐƯỜNG DẪN PHÂN CẤP: Pháp lệnh 01/2026/UBTVQH16 > Chính văn > Điều 5. Thẩm quyền và thời hạn hợp nhất"
+    ]
+  },
+  {
+    "id": "CF_08",
+    "category": "context_fragmentation",
+    "question": "Thông tư số 08/2026/TT-BNV của Bộ Nội vụ quy định cấu trúc mã định danh (ID) của hợp đồng lao động điện tử gồm những thành phần nào?",
+    "ground_truth_answer": "Theo Thông tư 08/2026/TT-BNV của Bộ Nội vụ, mã định danh hợp đồng lao động điện tử (ID) là chuỗi ký tự số được cấp tự động từ Nền tảng hợp đồng lao động điện tử quốc gia, bao gồm mã tổ chức/doanh nghiệp, mã năm ký kết và số thứ tự duy nhất không trùng lặp.",
+    "ground_truth_contexts": [
+      "VĂN BẢN PHÁP LÝ: Thông tư quy định chi tiết và hướng dẫn thi hành một số điều của Nghị định số 337/2025/NĐ-CP\nSỐ HIỆU: 08/2026/TT-BNV\nĐƯỜNG DẪN PHÂN CẤP: Thông tư 08/2026/TT-BNV > Chính văn > Điều 4. Quy định về mã định danh hợp đồng lao động điện tử"
+    ]
+  },
+  {
+    "id": "CF_09",
+    "category": "context_fragmentation",
+    "question": "Quyết định 146/QĐ-TTg đặt mục tiêu gì về tỷ lệ cán bộ, công chức, viên chức được đào tạo, bồi dưỡng kỹ năng số đến năm 2025?",
+    "ground_truth_answer": "Theo Quyết định số 146/QĐ-TTg của Thủ tướng Chính phủ, mục tiêu đến năm 2025 là 100% cán bộ, công chức, viên chức và người lao động trong cơ quan nhà nước được đào tạo, bồi dưỡng, phổ cập kỹ năng số cơ bản; 50% cán bộ chuyên trách CNTT được bồi dưỡng chuyên sâu.",
+    "ground_truth_contexts": [
+      "VĂN BẢN PHÁP LÝ: Quyết định phê duyệt Đề án “Nâng cao nhận thức, phổ cập kỹ năng và phát triển nguồn nhân lực chuyển đổi số quốc gia đến năm 2025, định hướng đến năm 2030”\nSỐ HIỆU: 146/QĐ-TTg\nĐƯỜNG DẪN PHÂN CẤP: Quyết định 146/QĐ-TTg > Chính văn > Mục II. Mục tiêu đến năm 2025"
+    ]
+  },
+  {
+    "id": "CF_10",
+    "category": "context_fragmentation",
+    "question": "Theo Quyết định 433/QĐ-TTg, mục tiêu cụ thể đến năm 2030 có bao nhiêu phần trăm doanh nghiệp nhỏ và vừa sử dụng nền tảng số trong quản trị và kinh doanh?",
+    "ground_truth_answer": "Theo Quyết định 433/QĐ-TTg của Thủ tướng Chính phủ phê duyệt Đề án Chuyển đổi số DNNVV giai đoạn 2026 - 2030, mục tiêu đến năm 2030 là tối thiểu 80% doanh nghiệp nhỏ và vừa sử dụng các nền tảng số trong hoạt động quản lý, điều hành và sản xuất kinh doanh.",
+    "ground_truth_contexts": [
+      "VĂN BẢN PHÁP LÝ: Quyết định phê duyệt Đề án Chuyển đổi số các doanh nghiệp nhỏ và vừa giai đoạn 2026 – 2030\nSỐ HIỆU: 433/QĐ-TTg\nĐƯỜNG DẪN PHÂN CẤP: Quyết định 433/QĐ-TTg > Chính văn > Mục II. Mục tiêu đến năm 2030"
+    ]
+  },
+  {
+    "id": "CF_11",
+    "category": "context_fragmentation",
+    "question": "Nghị quyết số 57-NQ/TW của Bộ Chính trị đặt mục tiêu đột phá về chỉ số năng lực cạnh tranh số của Việt Nam đến năm 2030 ở vị trí nào?",
+    "ground_truth_answer": "Theo Nghị quyết số 57-NQ/TW của Bộ Chính trị ngày 22/12/2024, mục tiêu đến năm 2030 là đưa Việt Nam thuộc nhóm 50 nước đứng đầu thế giới và nhóm 3 nước dẫn đầu khu vực ASEAN về năng lực cạnh tranh số và chỉ số đổi mới sáng tạo toàn cầu.",
+    "ground_truth_contexts": [
+      "VĂN BẢN PHÁP LÝ: Nghị quyết của Bộ Chính trị về đột phá phát triển khoa học, công nghệ, đổi mới sáng tạo và chuyển đổi số quốc gia\nSỐ HIỆU: 57-NQ/TW\nĐƯỜNG DẪN PHÂN CẤP: Nghị quyết 57-NQ/TW > Chính văn > Mục II. Mục tiêu đến năm 2030"
+    ]
+  },
+  {
+    "id": "CF_12",
+    "category": "context_fragmentation",
+    "question": "Nghị quyết số 71/NQ-CP của Chính phủ phân công cơ quan nào chủ trì triển khai cơ chế thử nghiệm có kiểm soát (Sandbox) cho các công nghệ số mới?",
+    "ground_truth_answer": "Theo Chương trình hành động tại Nghị quyết số 71/NQ-CP của Chính phủ, Bộ Khoa học và Công nghệ phối hợp cùng Bộ Thông tin và Truyền thông chủ trì xây dựng và trình ban hành khung pháp lý về cơ chế thử nghiệm có kiểm soát (Sandbox) cho các công nghệ số mới và mô hình kinh doanh số.",
+    "ground_truth_contexts": [
+      "VĂN BẢN PHÁP LÝ: Nghị quyết sửa đổi, bổ sung cập nhật Chương trình hành động của Chính phủ thực hiện Nghị quyết số 57-NQ/TW\nSỐ HIỆU: 71/NQ-CP\nĐƯỜNG DẪN PHÂN CẤP: Nghị quyết 71/NQ-CP > Chính văn > Nhiệm vụ giải pháp chủ yếu"
+    ]
+  },
+  {
+    "id": "CF_13",
+    "category": "context_fragmentation",
+    "question": "Quyết định số 749/QĐ-TTg xác định 8 lĩnh vực ưu tiên chuyển đổi số hàng đầu là những lĩnh vực nào?",
+    "ground_truth_answer": "Theo Quyết định số 749/QĐ-TTg của Thủ tướng Chính phủ, 8 lĩnh vực ưu tiên chuyển đổi số hàng đầu bao gồm: Y tế, Giáo dục, Tài chính - Ngân hàng, Nông nghiệp, Giao thông vận tải và logistics, Năng lượng, Tài nguyên và Môi trường, Sản xuất công nghiệp.",
+    "ground_truth_contexts": [
+      "VĂN BẢN PHÁP LÝ: Quyết định phê duyệt “Chương trình Chuyển đổi số quốc gia đến năm 2025, định hướng đến năm 2030”\nSỐ HIỆU: 749/QĐ-TTg\nĐƯỜNG DẪN PHÂN CẤP: Quyết định 749/QĐ-TTg > Chính văn > Mục IV. Một số lĩnh vực cần ưu tiên chuyển đổi số"
+    ]
+  },
+  {
+    "id": "CF_14",
+    "category": "context_fragmentation",
+    "question": "Theo Quyết định số 826/QĐ-TTg, mục tiêu trọng tâm về định danh điện tử và cơ sở dữ liệu dân cư đến năm 2030 là gì?",
+    "ground_truth_answer": "Theo Quyết định 826/QĐ-TTg của Thủ tướng Chính phủ, mục tiêu đến năm 2030 là 100% công dân trưởng thành có tài khoản định danh điện tử VNeID mức độ 2, tích hợp toàn diện các tiện ích thanh toán, an sinh xã hội, y tế, giáo dục và liên thông dữ liệu dân cư với tất cả các dịch vụ công trực tuyến.",
+    "ground_truth_contexts": [
+      "VĂN BẢN PHÁP LÝ: Quyết định phê duyệt Chương trình Đề án phát triển ứng dụng dữ liệu về dân cư, định danh và xác thực điện tử\nSỐ HIỆU: 826/QĐ-TTg\nĐƯỜNG DẪN PHÂN CẤP: Quyết định 826/QĐ-TTg > Chính văn > Mục II. Mục tiêu cụ thể"
+    ]
+  },
+  {
+    "id": "CF_15",
+    "category": "context_fragmentation",
+    "question": "Quyết định số 982/QĐ-TTg đưa ra giải pháp trọng tâm nào để hỗ trợ doanh nghiệp công nghệ số Việt Nam vươn ra thị trường quốc tế?",
+    "ground_truth_answer": "Theo Quyết định 982/QĐ-TTg của Thủ tướng Chính phủ, các giải pháp trọng tâm gồm: thành lập các trung tâm hỗ trợ doanh nghiệp công nghệ số Make in Viet Nam tại nước ngoài, hỗ trợ xúc tiến thương mại số, hỗ trợ đăng ký sở hữu trí tuệ quốc tế và hoàn thiện khung pháp lý dòng vốn đầu tư xuyên biên giới.",
+    "ground_truth_contexts": [
+      "VĂN BẢN PHÁP LÝ: Quyết định phê duyệt Đề án hỗ trợ, phát triển các doanh nghiệp công nghệ số vươn ra toàn cầu\nSỐ HIỆU: 982/QĐ-TTg\nĐƯỜNG DẪN PHÂN CẤP: Quyết định 982/QĐ-TTg > Chính văn > Mục III. Nhiệm vụ và giải pháp"
+    ]
+  },
+  {
+    "id": "CF_16",
+    "category": "context_fragmentation",
+    "question": "Quyết định số 1567/QĐ-BKHCN thay thế cho văn bản pháp lý nào trước đó về đánh giá mức độ chuyển đổi số doanh nghiệp?",
+    "ground_truth_answer": "Theo nội dung Quyết định số 1567/QĐ-BKHCN ngày 30/06/2025 của Bộ Khoa học và Công nghệ, Quyết định này ban hành Bộ tiêu chí đánh giá mức độ chuyển đổi số doanh nghiệp và chính thức thay thế Quyết định số 2158/QĐ-BTTTT ngày 07/11/2023 của Bộ Thông tin và Truyền thông.",
+    "ground_truth_contexts": [
+      "VĂN BẢN PHÁP LÝ: Quyết định ban hành Bộ tiêu chí đánh giá - Mức độ chuyển đổi số doanh nghiệp\nSỐ HIỆU: 1567/QĐ-BKHCN\nĐƯỜNG DẪN PHÂN CẤP: Quyết định 1567/QĐ-BKHCN > Chính văn > Điều khoản chuyển tiếp và thay thế"
+    ]
+  },
+  {
+    "id": "CF_17",
+    "category": "context_fragmentation",
+    "question": "Theo Nghị định 80/2021/NĐ-CP, điều kiện để một doanh nghiệp được xác định là doanh nghiệp siêu nhỏ trong lĩnh vực nông nghiệp, lâm nghiệp, thủy sản và công nghiệp, xây dựng là gì?",
+    "ground_truth_answer": "Theo Điều 5 Nghị định 80/2021/NĐ-CP, doanh nghiệp siêu nhỏ trong lĩnh vực nông, lâm, thủy sản và công nghiệp, xây dựng có số lao động tham gia bảo hiểm xã hội bình quân năm không quá 10 người và tổng doanh thu của năm không quá 3 tỷ đồng hoặc tổng nguồn vốn không quá 3 tỷ đồng.",
+    "ground_truth_contexts": [
+      "VĂN BẢN PHÁP LÝ: Nghị định quy định chi tiết và hướng dẫn thi hành một số điều của Luật Hỗ trợ doanh nghiệp nhỏ và vừa\nSỐ HIỆU: 80/2021/NĐ-CP\nĐƯỜNG DẪN PHÂN CẤP: Nghị định 80/2021/NĐ-CP > Chính văn > Điều 5. Tiêu chí xác định doanh nghiệp nhỏ và vừa"
+    ]
+  },
+  {
+    "id": "CF_18",
+    "category": "context_fragmentation",
+    "question": "Theo Luật Hỗ trợ doanh nghiệp nhỏ và vừa 04/2017/QH14, các nội dung hỗ trợ doanh nghiệp nhỏ và vừa khởi nghiệp sáng tạo bao gồm những gì?",
+    "ground_truth_answer": "Theo Điều 17 Luật Hỗ trợ doanh nghiệp nhỏ và vừa số 04/2017/QH14, doanh nghiệp nhỏ và vừa khởi nghiệp sáng tạo được hỗ trợ: ứng dụng, chuyển giao công nghệ; sử dụng trang thiết bị tại cơ sở kỹ thuật; đào tạo, huấn luyện chuyên sâu; thông tin, truyền thông, xúc tiến thương mại; và hỗ trợ thủ tục sở hữu trí tuệ.",
+    "ground_truth_contexts": [
+      "VĂN BẢN PHÁP LÝ: Luật Hỗ trợ doanh nghiệp nhỏ và vừa\nSỐ HIỆU: 04/2017/QH14\nĐƯỜNG DẪN PHÂN CẤP: Luật Hỗ trợ doanh nghiệp nhỏ và vừa > Chính văn > Điều 17. Hỗ trợ doanh nghiệp nhỏ và vừa khởi nghiệp sáng tạo"
+    ]
+  },
+  {
+    "id": "TO_01",
+    "category": "token_overflow_appendix",
+    "question": "Trong Phụ lục Bộ tiêu chí đánh giá mức độ chuyển đổi số ban hành kèm theo Quyết định số 1567/QĐ-BKHCN, có bao nhiêu trụ cột đánh giá chính dành cho doanh nghiệp?",
+    "ground_truth_answer": "Theo Phụ lục Bộ tiêu chí ban hành kèm theo Quyết định số 1567/QĐ-BKHCN, Bộ tiêu chí đánh giá mức độ chuyển đổi số doanh nghiệp bao gồm 6 trụ cột chính: (1) Trải nghiệm khách hàng, (2) Chiến lược, (3) Hạ tầng và công nghệ số, (4) Vận hành và chuỗi cung ứng, (5) Con người và văn hóa số, (6) Dữ liệu và an toàn thông tin.",
+    "ground_truth_contexts": [
+      "VĂN BẢN PHÁP LÝ: Quyết định ban hành Bộ tiêu chí đánh giá - Mức độ chuyển đổi số doanh nghiệp\nSỐ HIỆU: 1567/QĐ-BKHCN\nĐƯỜNG DẪN PHÂN CẤP: Quyết định 1567/QĐ-BKHCN > Phụ lục > Cấu trúc Bộ tiêu chí chuyển đổi số"
+    ]
+  },
+  {
+    "id": "TO_02",
+    "category": "token_overflow_appendix",
+    "question": "Bộ tiêu chí Quyết định 1567/QĐ-BKHCN phân chia mức độ trưởng thành chuyển đổi số của doanh nghiệp thành mấy cấp độ và tên gọi từng cấp độ là gì?",
+    "ground_truth_answer": "Theo Phụ lục Bộ tiêu chí kèm theo QĐ 1567/QĐ-BKHCN, mức độ chuyển đổi số của doanh nghiệp được chia thành 5 cấp độ trưởng thành số: Mức 1 - Khởi động (Starting), Mức 2 - Bắt đầu (Developing), Mức 3 - Hình thành (Forming), Mức 4 - Nâng cao (Advanced), Mức 5 - Dẫn dắt (Leading).",
+    "ground_truth_contexts": [
+      "VĂN BẢN PHÁP LÝ: Quyết định ban hành Bộ tiêu chí đánh giá - Mức độ chuyển đổi số doanh nghiệp\nSỐ HIỆU: 1567/QĐ-BKHCN\nĐƯỜNG DẪN PHÂN CẤP: Quyết định 1567/QĐ-BKHCN > Phụ lục > Thang đo mức độ trưởng thành số"
+    ]
+  },
+  {
+    "id": "TO_03",
+    "category": "token_overflow_appendix",
+    "question": "Theo Phụ lục QĐ 1567/QĐ-BKHCN, Trụ cột 1 'Trải nghiệm khách hàng' gồm những chỉ tiêu đánh giá thành phần nào?",
+    "ground_truth_answer": "Theo Phụ lục QĐ 1567/QĐ-BKHCN, Trụ cột 1 'Trải nghiệm khách hàng' bao gồm các tiêu chí: Khảo sát và thấu hiểu hành vi khách hàng số, Tương tác đa kênh (Omnichannel), Cá nhân hóa trải nghiệm và Chăm sóc khách hàng tự động.",
+    "ground_truth_contexts": [
+      "VĂN BẢN PHÁP LÝ: Quyết định ban hành Bộ tiêu chí đánh giá - Mức độ chuyển đổi số doanh nghiệp\nSỐ HIỆU: 1567/QĐ-BKHCN\nĐƯỜNG DẪN PHÂN CẤP: Quyết định 1567/QĐ-BKHCN > Phụ lục > Trụ cột 1. Trải nghiệm khách hàng"
+    ]
+  },
+  {
+    "id": "TO_04",
+    "category": "token_overflow_appendix",
+    "question": "Trong Phụ lục QĐ 1567/QĐ-BKHCN, tiêu chí đánh giá về 'Chiến lược số' yêu cầu doanh nghiệp ở Mức 3 (Hình thành) phải đáp ứng điều kiện gì?",
+    "ground_truth_answer": "Theo Phụ lục Bộ tiêu chí QĐ 1567/QĐ-BKHCN, ở Mức 3 (Hình thành), doanh nghiệp phải ban hành văn bản chiến lược/kế hoạch chuyển đổi số trung hạn được phê duyệt bởi ban lãnh đạo, có bố trí ngân sách riêng cho công nghệ số và có bộ phận chuyên trách thực thi.",
+    "ground_truth_contexts": [
+      "VĂN BẢN PHÁP LÝ: Quyết định ban hành Bộ tiêu chí đánh giá - Mức độ chuyển đổi số doanh nghiệp\nSỐ HIỆU: 1567/QĐ-BKHCN\nĐƯỜNG DẪN PHÂN CẤP: Quyết định 1567/QĐ-BKHCN > Phụ lục > Trụ cột 2. Chiến lược"
+    ]
+  },
+  {
+    "id": "TO_05",
+    "category": "token_overflow_appendix",
+    "question": "Theo Phụ lục Thông tư 12/2022/TT-BTTTT, hồ sơ đề xuất cấp độ an toàn thông tin bao gồm những biểu mẫu và tài liệu chính nào?",
+    "ground_truth_answer": "Theo Phụ lục Thông tư 12/2022/TT-BTTTT, hồ sơ đề xuất cấp độ gồm: Tờ trình đề xuất cấp độ (Mẫu 01), Thuyết minh đề xuất cấp độ an toàn hệ thống thông tin (Mẫu 02), và Phương án bảo đảm an toàn thông tin tương ứng với cấp độ đề xuất.",
+    "ground_truth_contexts": [
+      "VĂN BẢN PHÁP LÝ: Thông tư quy định chi tiết và hướng dẫn một số điều của Nghị định số 85/2016/NĐ-CP\nSỐ HIỆU: 12/2022/TT-BTTTT\nĐƯỜNG DẪN PHÂN CẤP: Thông tư 12/2022/TT-BTTTT > Phụ lục > Biểu mẫu hồ sơ đề xuất cấp độ"
+    ]
+  },
+  {
+    "id": "TO_06",
+    "category": "token_overflow_appendix",
+    "question": "Theo Phụ lục Nghị định 13/2023/NĐ-CP, tổ chức xử lý dữ liệu cá nhân phải nộp Hồ sơ đánh giá tác động xử lý dữ liệu cá nhân trong thời hạn bao lâu kể từ khi bắt đầu xử lý?",
+    "ground_truth_answer": "Theo quy định tại Nghị định 13/2023/NĐ-CP và hướng dẫn tại Phụ lục, Bên Kiểm soát và Xử lý dữ liệu cá nhân phải lập và gửi Hồ sơ đánh giá tác động xử lý dữ liệu cá nhân (Mẫu số 04) tới Cục An ninh mạng và phòng, chống tội phạm sử dụng công nghệ cao - Bộ Công an trong thời hạn 60 ngày kể từ ngày bắt đầu hoạt động xử lý.",
+    "ground_truth_contexts": [
+      "VĂN BẢN PHÁP LÝ: Nghị định Bảo vệ dữ liệu cá nhân\nSỐ HIỆU: 13/2023/NĐ-CP\nĐƯỜNG DẪN PHÂN CẤP: Nghị định 13/2023/NĐ-CP > Phụ lục > Mẫu hồ sơ đánh giá tác động xử lý dữ liệu cá nhân"
+    ]
+  },
+  {
+    "id": "TO_07",
+    "category": "token_overflow_appendix",
+    "question": "Theo Phụ lục QĐ 1567/QĐ-BKHCN, Trụ cột 'Vận hành và Chuỗi cung ứng' đánh giá những khía cạnh nào trong quy trình nội bộ của doanh nghiệp?",
+    "ground_truth_answer": "Theo Phụ lục QĐ 1567/QĐ-BKHCN, Trụ cột 'Vận hành và Chuỗi cung ứng' đánh giá việc số hóa quy trình quản trị nội bộ (ERP, CRM), quản lý chuỗi cung ứng thông minh, tự động hóa quy trình sản xuất và ứng dụng dữ liệu để tối ưu hóa chi phí vận hành.",
+    "ground_truth_contexts": [
+      "VĂN BẢN PHÁP LÝ: Quyết định ban hành Bộ tiêu chí đánh giá - Mức độ chuyển đổi số doanh nghiệp\nSỐ HIỆU: 1567/QĐ-BKHCN\nĐƯỜNG DẪN PHÂN CẤP: Quyết định 1567/QĐ-BKHCN > Phụ lục > Trụ cột 4. Vận hành và Chuỗi cung ứng"
+    ]
+  },
+  {
+    "id": "TO_08",
+    "category": "token_overflow_appendix",
+    "question": "Theo Phụ lục QĐ 1567/QĐ-BKHCN, Trụ cột 'Con người và Văn hóa số' quy định tiêu chí nào về năng lực kỹ năng số của nhân viên?",
+    "ground_truth_answer": "Theo Phụ lục QĐ 1567/QĐ-BKHCN, Trụ cột 'Con người và Văn hóa số' quy định: tỷ lệ nhân viên được đào tạo nâng cao kỹ năng số định kỳ, năng lực làm việc trên môi trường cộng tác số và chính sách khuyến khích đổi mới sáng tạo nội bộ.",
+    "ground_truth_contexts": [
+      "VĂN BẢN PHÁP LÝ: Quyết định ban hành Bộ tiêu chí đánh giá - Mức độ chuyển đổi số doanh nghiệp\nSỐ HIỆU: 1567/QĐ-BKHCN\nĐƯỜNG DẪN PHÂN CẤP: Quyết định 1567/QĐ-BKHCN > Phụ lục > Trụ cột 5. Con người và Văn hóa số"
+    ]
+  },
+  {
+    "id": "TO_09",
+    "category": "token_overflow_appendix",
+    "question": "Trong Phụ lục QĐ 1567/QĐ-BKHCN, Trụ cột 'Dữ liệu và An toàn thông tin' ở Mức độ 4 (Nâng cao) yêu cầu doanh nghiệp đạt được năng lực quản trị dữ liệu như thế nào?",
+    "ground_truth_answer": "Theo Phụ lục QĐ 1567/QĐ-BKHCN, ở Mức 4, doanh nghiệp phải xây dựng được kho dữ liệu tập trung (Data Warehouse/Data Lake), áp dụng phân tích dữ liệu kinh doanh (BI/Analytics) để ra quyết định thời gian thực và có hệ thống phòng thủ an toàn thông tin đa lớp.",
+    "ground_truth_contexts": [
+      "VĂN BẢN PHÁP LÝ: Quyết định ban hành Bộ tiêu chí đánh giá - Mức độ chuyển đổi số doanh nghiệp\nSỐ HIỆU: 1567/QĐ-BKHCN\nĐƯỜNG DẪN PHÂN CẤP: Quyết định 1567/QĐ-BKHCN > Phụ lục > Trụ cột 6. Dữ liệu và An toàn thông tin"
+    ]
+  },
+  {
+    "id": "TO_10",
+    "category": "token_overflow_appendix",
+    "question": "Phụ lục Chương trình hành động tại Nghị quyết 71/NQ-CP phân công mốc thời gian hoàn thành mục tiêu xây dựng hạ tầng mạng băng rộng 5G toàn quốc là năm nào?",
+    "ground_truth_answer": "Theo Phụ lục phân công nhiệm vụ tại Nghị quyết số 71/NQ-CP của Chính phủ, Bộ Thông tin và Truyền thông chủ trì phủ sóng mạng viễn thông di động 5G tới 100% các khu công nghệ cao, trung tâm đổi mới sáng tạo và đô thị lớn trước năm 2026, phổ cập toàn quốc đến năm 2030.",
+    "ground_truth_contexts": [
+      "VĂN BẢN PHÁP LÝ: Nghị quyết sửa đổi, bổ sung cập nhật Chương trình hành động của Chính phủ\nSỐ HIỆU: 71/NQ-CP\nĐƯỜNG DẪN PHÂN CẤP: Nghị quyết 71/NQ-CP > Phụ lục > Danh mục nhiệm vụ trọng tâm phát triển hạ tầng số"
+    ]
+  },
+  {
+    "id": "TO_11",
+    "category": "token_overflow_appendix",
+    "question": "Theo Phụ lục Quyết định 826/QĐ-TTg, các dịch vụ công thiết yếu ưu tiên tích hợp định danh điện tử VNeID gồm những nhóm dịch vụ nào?",
+    "ground_truth_answer": "Theo Phụ lục QĐ 826/QĐ-TTg, các nhóm dịch vụ công thiết yếu ưu tiên gồm: cấp đổi giấy phép lái xe, đăng ký thường trú/tạm trú, nộp thuế điện tử, khám chữa bệnh BHYT bằng thẻ CCCD/VNeID và chi trả trợ cấp an sinh xã hội không dùng tiền mặt.",
+    "ground_truth_contexts": [
+      "VĂN BẢN PHÁP LÝ: Quyết định phê duyệt Chương trình Đề án phát triển ứng dụng dữ liệu về dân cư, định danh và xác thực điện tử\nSỐ HIỆU: 826/QĐ-TTg\nĐƯỜNG DẪN PHÂN CẤP: Quyết định 826/QĐ-TTg > Phụ lục > Danh mục 25 dịch vụ công thiết yếu"
+    ]
+  },
+  {
+    "id": "TO_12",
+    "category": "token_overflow_appendix",
+    "question": "Theo Biểu mẫu đánh giá của QĐ 1567/QĐ-BKHCN, điểm số tối đa cho toàn bộ 6 trụ cột chuyển đổi số của doanh nghiệp là bao nhiêu điểm?",
+    "ground_truth_answer": "Theo Biểu mẫu quy chế tính điểm kèm theo Quyết định số 1567/QĐ-BKHCN, tổng điểm đánh giá tối đa cho 6 trụ cột là 1.000 điểm, tương ứng với tỷ trọng phân bổ đều và có hệ số điều chỉnh theo quy mô doanh nghiệp SME hoặc Doanh nghiệp lớn.",
+    "ground_truth_contexts": [
+      "VĂN BẢN PHÁP LÝ: Quyết định ban hành Bộ tiêu chí đánh giá - Mức độ chuyển đổi số doanh nghiệp\nSỐ HIỆU: 1567/QĐ-BKHCN\nĐƯỜNG DẪN PHÂN CẤP: Quyết định 1567/QĐ-BKHCN > Biểu mẫu > Quy chế chấm điểm và phân loại"
+    ]
+  },
+  {
+    "id": "TO_13",
+    "category": "token_overflow_appendix",
+    "question": "Theo Phụ lục Quyết định 433/QĐ-TTg, có những nhóm gói hỗ trợ công nghệ số trọng điểm nào dành cho doanh nghiệp nhỏ và vừa?",
+    "ground_truth_answer": "Theo Phụ lục Quyết định 433/QĐ-TTg, 3 nhóm gói hỗ trợ gồm: Gói Bắt đầu chuyển đổi số (Start-DX cho doanh nghiệp siêu nhỏ), Gói Tăng tốc chuyển đổi số (Accelerate-DX cho doanh nghiệp nhỏ) và Gói Chuyển đổi số chuyên sâu theo ngành dọc (Advanced-DX cho doanh nghiệp vừa).",
+    "ground_truth_contexts": [
+      "VĂN BẢN PHÁP LÝ: Quyết định phê duyệt Đề án Chuyển đổi số các doanh nghiệp nhỏ và vừa giai đoạn 2026 – 2030\nSỐ HIỆU: 433/QĐ-TTg\nĐƯỜNG DẪN PHÂN CẤP: Quyết định 433/QĐ-TTg > Phụ lục > Khung chương trình các gói hỗ trợ chuyển đổi số SME"
+    ]
+  },
+  {
+    "id": "TO_14",
+    "category": "token_overflow_appendix",
+    "question": "Theo Phụ lục Quyết định 982/QĐ-TTg, các tiêu chí xét chọn 'Doanh nghiệp công nghệ số Make in Viet Nam tiêu biểu vươn ra toàn cầu' bao gồm những gì?",
+    "ground_truth_answer": "Theo Phụ lục QĐ 982/QĐ-TTg, các tiêu chí gồm: làm chủ sở hữu công nghệ lõi tại Việt Nam, doanh thu từ thị trường nước ngoài đạt tỷ lệ tối thiểu theo quy định, sản phẩm đạt chứng chỉ tiêu chuẩn an toàn quốc tế và có đóng góp tích cực vào chuỗi giá trị toàn cầu.",
+    "ground_truth_contexts": [
+      "VĂN BẢN PHÁP LÝ: Quyết định phê duyệt Đề án hỗ trợ, phát triển các doanh nghiệp công nghệ số vươn ra toàn cầu\nSỐ HIỆU: 982/QĐ-TTg\nĐƯỜNG DẪN PHÂN CẤP: Quyết định 982/QĐ-TTg > Phụ lục > Bộ tiêu chí xét chọn doanh nghiệp Make in Viet Nam vươn ra toàn cầu"
+    ]
+  },
+  {
+    "id": "TO_15",
+    "category": "token_overflow_appendix",
+    "question": "Theo Phụ lục Thông tư 08/2026/TT-BNV, điều kiện kỹ thuật kết nối API giữa phần mềm của doanh nghiệp và Nền tảng hợp đồng lao động điện tử quốc gia gồm những yêu cầu gì?",
+    "ground_truth_answer": "Theo Phụ lục Thông tư 08/2026/TT-BNV, điều kiện kết nối gồm: sử dụng giao thức HTTPS với chứng chỉ SSL/TLS hợp lệ, xác thực qua OAuth2 / API Token định danh, và ký số dữ liệu truyền nhận theo chuẩn PKCS#7 hoặc XML-DSig.",
+    "ground_truth_contexts": [
+      "VĂN BẢN PHÁP LÝ: Thông tư quy định chi tiết và hướng dẫn thi hành một số điều của Nghị định số 337/2025/NĐ-CP\nSỐ HIỆU: 08/2026/TT-BNV\nĐƯỜNG DẪN PHÂN CẤP: Thông tư 08/2026/TT-BNV > Phụ lục > Quy chuẩn kỹ thuật kết nối API nền tảng eContract"
+    ]
+  },
+  {
+    "id": "TO_16",
+    "category": "token_overflow_appendix",
+    "question": "Phụ lục QĐ 1567/QĐ-BKHCN quy định mức điểm tối thiểu để một doanh nghiệp được công nhận đạt 'Mức 3 - Hình thành' là bao nhiêu điểm?",
+    "ground_truth_answer": "Theo Phụ lục Bộ tiêu chí QĐ 1567/QĐ-BKHCN, doanh nghiệp được công nhận đạt Mức 3 (Hình thành) khi đạt tổng điểm đánh giá từ 500 đến dưới 700 điểm và không có trụ cột nào dưới 40% điểm tối đa.",
+    "ground_truth_contexts": [
+      "VĂN BẢN PHÁP LÝ: Quyết định ban hành Bộ tiêu chí đánh giá - Mức độ chuyển đổi số doanh nghiệp\nSỐ HIỆU: 1567/QĐ-BKHCN\nĐƯỜNG DẪN PHÂN CẤP: Quyết định 1567/QĐ-BKHCN > Biểu mẫu > Ngưỡng điểm xếp loại mức độ chuyển đổi số"
+    ]
+  },
+  {
+    "id": "TB_01",
+    "category": "table_semantics",
+    "question": "Theo Bảng tiêu chí chuyển đổi số chuyên ngành ban hành kèm QĐ 1567/QĐ-BKHCN, doanh nghiệp ngành 'Sắt thép' ở Mức độ 3 cần đáp ứng yêu cầu gì về tự động hóa dây chuyền sản xuất và cảm biến IoT?",
+    "ground_truth_answer": "Theo Bảng tiêu chí chuyển đổi số ngành Sắt thép trong QĐ 1567/QĐ-BKHCN, tại Mức 3, doanh nghiệp phải triển khai hệ thống SCADA/PLC giám sát thông số lò nấu, cán thép theo thời gian thực và tích hợp dữ liệu vận hành về hệ thống MES trung tâm.",
+    "ground_truth_contexts": [
+      "VĂN BẢN PHÁP LÝ: Quyết định ban hành Bộ tiêu chí đánh giá - Mức độ chuyển đổi số doanh nghiệp\nSỐ HIỆU: 1567/QĐ-BKHCN\nLĨNH VỰC/NGÀNH NGHỀ: Sắt thép\nĐƯỜNG DẪN PHÂN CẤP: Quyết định 1567/QĐ-BKHCN > Phụ lục > Bảng tiêu chí ngành Sắt thép"
+    ]
+  },
+  {
+    "id": "TB_02",
+    "category": "table_semantics",
+    "question": "Trong Bảng tiêu chí chuyển đổi số ngành 'Bán lẻ' theo QĐ 1567/QĐ-BKHCN, tiêu chí Mức độ 4 về Quản lý kênh phân phối (Omnichannel) quy định nội dung gì?",
+    "ground_truth_answer": "Theo Bảng tiêu chí ngành Bán lẻ trong QĐ 1567/QĐ-BKHCN, tại Mức 4, doanh nghiệp phải đồng bộ dữ liệu tồn kho, giá bán và đơn hàng theo thời gian thực trên toàn bộ các kênh trực tiếp (cửa hàng) và trực tuyến (Website, App, Sàn TMĐT); hỗ trợ mua online nhận tại cửa hàng (BOPIS).",
+    "ground_truth_contexts": [
+      "VĂN BẢN PHÁP LÝ: Quyết định ban hành Bộ tiêu chí đánh giá - Mức độ chuyển đổi số doanh nghiệp\nSỐ HIỆU: 1567/QĐ-BKHCN\nLĨNH VỰC/NGÀNH NGHỀ: Bán lẻ\nĐƯỜNG DẪN PHÂN CẤP: Quyết định 1567/QĐ-BKHCN > Phụ lục > Bảng tiêu chí ngành Bán lẻ"
+    ]
+  },
+  {
+    "id": "TB_03",
+    "category": "table_semantics",
+    "question": "Theo Bảng tiêu chí chuyển đổi số ngành 'Logistics' theo QĐ 1567/QĐ-BKHCN, tiêu chí Mức độ 3 về Hệ thống quản lý vận tải (TMS) và kho bãi (WMS) yêu cầu những gì?",
+    "ground_truth_answer": "Theo Bảng tiêu chí ngành Logistics trong QĐ 1567/QĐ-BKHCN, tại Mức 3, doanh nghiệp phải ứng dụng phần mềm WMS quản lý vị trí kho bằng mã vạch/RFID và phần mềm TMS tích hợp thiết bị giám sát hành trình GPS theo dõi lộ trình phương tiện theo thời gian thực.",
+    "ground_truth_contexts": [
+      "VĂN BẢN PHÁP LÝ: Quyết định ban hành Bộ tiêu chí đánh giá - Mức độ chuyển đổi số doanh nghiệp\nSỐ HIỆU: 1567/QĐ-BKHCN\nLĨNH VỰC/NGÀNH NGHỀ: Logistics\nĐƯỜNG DẪN PHÂN CẤP: Quyết định 1567/QĐ-BKHCN > Phụ lục > Bảng tiêu chí ngành Logistics"
+    ]
+  },
+  {
+    "id": "TB_04",
+    "category": "table_semantics",
+    "question": "Theo Bảng tiêu chí chuyển đổi số ngành 'Dược phẩm' theo QĐ 1567/QĐ-BKHCN, ở Mức độ 4 yêu cầu doanh nghiệp đạt tiêu chuẩn quản lý chất lượng số và truy xuất nguồn gốc thế nào?",
+    "ground_truth_answer": "Theo Bảng tiêu chí ngành Dược phẩm trong QĐ 1567/QĐ-BKHCN, tại Mức 4, doanh nghiệp phải ứng dụng hệ thống số hóa quy trình chuẩn GMP (e-GMP), quản lý hồ sơ lô điện tử (e-Batch Records) và dán tem truy xuất nguồn gốc số mã hóa chống hàng giả trên từng đơn vị sản phẩm.",
+    "ground_truth_contexts": [
+      "VĂN BẢN PHÁP LÝ: Quyết định ban hành Bộ tiêu chí đánh giá - Mức độ chuyển đổi số doanh nghiệp\nSỐ HIỆU: 1567/QĐ-BKHCN\nLĨNH VỰC/NGÀNH NGHỀ: Dược phẩm\nĐƯỜNG DẪN PHÂN CẤP: Quyết định 1567/QĐ-BKHCN > Phụ lục > Bảng tiêu chí ngành Dược phẩm"
+    ]
+  },
+  {
+    "id": "TB_05",
+    "category": "table_semantics",
+    "question": "Trong Bảng tiêu chí chuyển đổi số ngành 'Du lịch, lữ hành' theo QĐ 1567/QĐ-BKHCN, tiêu chí Mức độ 3 về Hệ thống đặt tour và quản lý trải nghiệm yêu cầu gì?",
+    "ground_truth_answer": "Theo Bảng tiêu chí ngành Du lịch trong QĐ 1567/QĐ-BKHCN, tại Mức 3, doanh nghiệp phải vận hành cổng đặt dịch vụ/tour trực tuyến (Online Booking Engine) có tích hợp cổng thanh toán điện tử và hệ thống CRM quản lý phản hồi, trải nghiệm du khách.",
+    "ground_truth_contexts": [
+      "VĂN BẢN PHÁP LÝ: Quyết định ban hành Bộ tiêu chí đánh giá - Mức độ chuyển đổi số doanh nghiệp\nSỐ HIỆU: 1567/QĐ-BKHCN\nLĨNH VỰC/NGÀNH NGHỀ: Du lịch, lữ hành\nĐƯỜNG DẪN PHÂN CẤP: Quyết định 1567/QĐ-BKHCN > Phụ lục > Bảng tiêu chí ngành Du lịch, lữ hành"
+    ]
+  },
+  {
+    "id": "TB_06",
+    "category": "table_semantics",
+    "question": "Theo Bảng tiêu chí chuyển đổi số ngành 'Giáo dục đào tạo' theo QĐ 1567/QĐ-BKHCN, Mức độ 3 quy định tiêu chuẩn gì về Hệ thống quản lý học tập (LMS)?",
+    "ground_truth_answer": "Theo Bảng tiêu chí ngành Giáo dục đào tạo trong QĐ 1567/QĐ-BKHCN, tại Mức 3, cơ sở đào tạo phải có hệ thống LMS hoàn chỉnh cho phép giảng dạy trực tuyến, kiểm tra đánh giá tự động và kho học liệu số tương tác phục vụ người học.",
+    "ground_truth_contexts": [
+      "VĂN BẢN PHÁP LÝ: Quyết định ban hành Bộ tiêu chí đánh giá - Mức độ chuyển đổi số doanh nghiệp\nSỐ HIỆU: 1567/QĐ-BKHCN\nLĨNH VỰC/NGÀNH NGHỀ: Giáo dục đào tạo\nĐƯỜNG DẪN PHÂN CẤP: Quyết định 1567/QĐ-BKHCN > Phụ lục > Bảng tiêu chí ngành Giáo dục đào tạo"
+    ]
+  },
+  {
+    "id": "TB_07",
+    "category": "table_semantics",
+    "question": "Theo Bảng tiêu chí chuyển đổi số ngành 'Nông nghiệp' theo QĐ 1567/QĐ-BKHCN, tiêu chí Mức độ 3 về Ứng dụng IoT trong giám sát nuôi trồng quy định nội dung gì?",
+    "ground_truth_answer": "Theo Bảng tiêu chí ngành Nông nghiệp trong QĐ 1567/QĐ-BKHCN, tại Mức 3, doanh nghiệp/hợp tác xã phải lắp đặt trạm cảm biến IoT tự động đo độ ẩm, nhiệt độ, dinh dưỡng đất/nước và ghi chép nhật ký sản xuất điện tử phục vụ cấp mã số vùng trồng.",
+    "ground_truth_contexts": [
+      "VĂN BẢN PHÁP LÝ: Quyết định ban hành Bộ tiêu chí đánh giá - Mức độ chuyển đổi số doanh nghiệp\nSỐ HIỆU: 1567/QĐ-BKHCN\nLĨNH VỰC/NGÀNH NGHỀ: Nông nghiệp\nĐƯỜNG DẪN PHÂN CẤP: Quyết định 1567/QĐ-BKHCN > Phụ lục > Bảng tiêu chí ngành Nông nghiệp"
+    ]
+  },
+  {
+    "id": "TB_08",
+    "category": "table_semantics",
+    "question": "Theo Bảng tiêu chí chuyển đổi số ngành 'May mặc' theo QĐ 1567/QĐ-BKHCN, ở Mức độ 3 doanh nghiệp dệt may phải ứng dụng công nghệ gì trong thiết kế và cắt may?",
+    "ground_truth_answer": "Theo Bảng tiêu chí ngành May mặc trong QĐ 1567/QĐ-BKHCN, tại Mức 3, doanh nghiệp phải ứng dụng phần mềm thiết kế rập 2D/3D (CAD), hệ thống giác sơ đồ tự động và máy cắt vải tự động điều khiển bằng máy tính (CNC).",
+    "ground_truth_contexts": [
+      "VĂN BẢN PHÁP LÝ: Quyết định ban hành Bộ tiêu chí đánh giá - Mức độ chuyển đổi số doanh nghiệp\nSỐ HIỆU: 1567/QĐ-BKHCN\nLĨNH VỰC/NGÀNH NGHỀ: May mặc\nĐƯỜNG DẪN PHÂN CẤP: Quyết định 1567/QĐ-BKHCN > Phụ lục > Bảng tiêu chí ngành May mặc"
+    ]
+  },
+  {
+    "id": "TB_09",
+    "category": "table_semantics",
+    "question": "Trong Bảng tiêu chí chuyển đổi số ngành 'Sức khỏe, sắc đẹp' theo QĐ 1567/QĐ-BKHCN, tiêu chí Mức độ 3 về Quản lý lịch hẹn và hồ sơ khách hàng yêu cầu gì?",
+    "ground_truth_answer": "Theo Bảng tiêu chí ngành Sức khỏe, sắc đẹp trong QĐ 1567/QĐ-BKHCN, tại Mức 3, cơ sở phải trang bị phần mềm quản lý đặt lịch hẹn trực tuyến tự động nhắc lịch qua SMS/Zalo và số hóa toàn bộ hồ sơ liệu trình khách hàng.",
+    "ground_truth_contexts": [
+      "VĂN BẢN PHÁP LÝ: Quyết định ban hành Bộ tiêu chí đánh giá - Mức độ chuyển đổi số doanh nghiệp\nSỐ HIỆU: 1567/QĐ-BKHCN\nLĨNH VỰC/NGÀNH NGHỀ: Sức khỏe, sắc đẹp\nĐƯỜNG DẪN PHÂN CẤP: Quyết định 1567/QĐ-BKHCN > Phụ lục > Bảng tiêu chí ngành Sức khỏe, sắc đẹp"
+    ]
+  },
+  {
+    "id": "TB_10",
+    "category": "table_semantics",
+    "question": "Theo Bảng tiêu chí chuyển đổi số ngành 'Lưu trú, khách sạn' theo QĐ 1567/QĐ-BKHCN, ở Mức độ 4 yêu cầu ứng dụng công nghệ gì trong quản lý phòng và trải nghiệm lưu trú?",
+    "ground_truth_answer": "Theo Bảng tiêu chí ngành Lưu trú, khách sạn trong QĐ 1567/QĐ-BKHCN, tại Mức 4, khách sạn phải tích hợp hệ thống phần mềm quản lý tài sản PMS với khóa phòng thông minh (Smart Lock), cho phép khách hàng tự làm thủ tục Check-in/Check-out tự động qua Mobile/Kiosk.",
+    "ground_truth_contexts": [
+      "VĂN BẢN PHÁP LÝ: Quyết định ban hành Bộ tiêu chí đánh giá - Mức độ chuyển đổi số doanh nghiệp\nSỐ HIỆU: 1567/QĐ-BKHCN\nLĨNH VỰC/NGÀNH NGHỀ: Lưu trú, khách sạn\nĐƯỜNG DẪN PHÂN CẤP: Quyết định 1567/QĐ-BKHCN > Phụ lục > Bảng tiêu chí ngành Lưu trú, khách sạn"
+    ]
+  },
+  {
+    "id": "TB_11",
+    "category": "table_semantics",
+    "question": "Theo Bảng tiêu chí chuyển đổi số ngành 'Xây dựng' theo QĐ 1567/QĐ-BKHCN, tiêu chí Mức độ 3 về Mô hình thông tin công trình (BIM) quy định yêu cầu gì?",
+    "ground_truth_answer": "Theo Bảng tiêu chí ngành Xây dựng trong QĐ 1567/QĐ-BKHCN, tại Mức 3, doanh nghiệp tư vấn/thi công phải ứng dụng mô hình BIM 3D trong lập hồ sơ thiết kế, phối hợp giải quyết xung đột không gian và quản lý tiến độ thi công công trình.",
+    "ground_truth_contexts": [
+      "VĂN BẢN PHÁP LÝ: Quyết định ban hành Bộ tiêu chí đánh giá - Mức độ chuyển đổi số doanh nghiệp\nSỐ HIỆU: 1567/QĐ-BKHCN\nLĨNH VỰC/NGÀNH NGHỀ: Xây dựng\nĐƯỜNG DẪN PHÂN CẤP: Quyết định 1567/QĐ-BKHCN > Phụ lục > Bảng tiêu chí ngành Xây dựng"
+    ]
+  },
+  {
+    "id": "TB_12",
+    "category": "table_semantics",
+    "question": "Theo Bảng tiêu chí chuyển đổi số ngành 'Thủy sản' theo QĐ 1567/QĐ-BKHCN, tiêu chí Mức độ 3 về Giám sát chuỗi cung ứng lạnh và nhật ký khai thác yêu cầu gì?",
+    "ground_truth_answer": "Theo Bảng tiêu chí ngành Thủy sản trong QĐ 1567/QĐ-BKHCN, tại Mức 3, doanh nghiệp phải trang bị hệ thống cảm biến giám sát nhiệt độ tự động cho toàn bộ chuỗi kho lạnh/xe lạnh và áp dụng nhật ký khai thác thủy sản điện tử e-Logbook.",
+    "ground_truth_contexts": [
+      "VĂN BẢN PHÁP LÝ: Quyết định ban hành Bộ tiêu chí đánh giá - Mức độ chuyển đổi số doanh nghiệp\nSỐ HIỆU: 1567/QĐ-BKHCN\nLĨNH VỰC/NGÀNH NGHỀ: Thủy sản\nĐƯỜNG DẪN PHÂN CẤP: Quyết định 1567/QĐ-BKHCN > Phụ lục > Bảng tiêu chí ngành Thủy sản"
+    ]
+  },
+  {
+    "id": "TB_13",
+    "category": "table_semantics",
+    "question": "Theo Bảng tiêu chí chuyển đổi số ngành 'Cao su' theo QĐ 1567/QĐ-BKHCN, tiêu chí Mức độ 2 và Mức độ 3 quy định nội dung gì về số hóa quản lý nông trường mủ cao su?",
+    "ground_truth_answer": "Theo Bảng tiêu chí ngành Cao su trong QĐ 1567/QĐ-BKHCN, tại Mức 2 và 3, nông trường phải số hóa bản đồ cây cao su bằng GIS, quản lý sản lượng mủ giao nộp của từng công nhân qua ứng dụng di động/mã QR và tự động hóa kiểm soát độ khô (DRC).",
+    "ground_truth_contexts": [
+      "VĂN BẢN PHÁP LÝ: Quyết định ban hành Bộ tiêu chí đánh giá - Mức độ chuyển đổi số doanh nghiệp\nSỐ HIỆU: 1567/QĐ-BKHCN\nLĨNH VỰC/NGÀNH NGHỀ: Cao su\nĐƯỜNG DẪN PHÂN CẤP: Quyết định 1567/QĐ-BKHCN > Phụ lục > Bảng tiêu chí ngành Cao su"
+    ]
+  },
+  {
+    "id": "TB_14",
+    "category": "table_semantics",
+    "question": "Trong Bảng tiêu chí chuyển đổi số ngành 'Bất động sản' theo QĐ 1567/QĐ-BKHCN, tiêu chí Mức độ 3 về Ứng dụng công nghệ thực tế ảo và hợp đồng số yêu cầu gì?",
+    "ground_truth_answer": "Theo Bảng tiêu chí ngành Bất động sản trong QĐ 1567/QĐ-BKHCN, tại Mức 3, sàn giao dịch phải triển khai mô hình tham quan căn hộ ảo 3D/VR 360 độ và áp dụng chữ ký số trong ký kết thỏa thuận đặt cọc trực tuyến.",
+    "ground_truth_contexts": [
+      "VĂN BẢN PHÁP LÝ: Quyết định ban hành Bộ tiêu chí đánh giá - Mức độ chuyển đổi số doanh nghiệp\nSỐ HIỆU: 1567/QĐ-BKHCN\nLĨNH VỰC/NGÀNH NGHỀ: Bất động sản\nĐƯỜNG DẪN PHÂN CẤP: Quyết định 1567/QĐ-BKHCN > Phụ lục > Bảng tiêu chí ngành Bất động sản"
+    ]
+  },
+  {
+    "id": "TB_15",
+    "category": "table_semantics",
+    "question": "Theo Bảng tiêu chí chuyển đổi số ngành 'Dịch vụ kế toán' theo QĐ 1567/QĐ-BKHCN, tiêu chí Mức độ 4 về Tự động hóa xử lý chứng từ hóa đơn quy định thế nào?",
+    "ground_truth_answer": "Theo Bảng tiêu chí ngành Dịch vụ kế toán trong QĐ 1567/QĐ-BKHCN, tại Mức 4, doanh nghiệp phải ứng dụng công nghệ OCR/AI tự động bóc tách dữ liệu hóa đơn điện tử, tự động hạch toán định khoản và đối soát tự động với ngân hàng điện tử.",
+    "ground_truth_contexts": [
+      "VĂN BẢN PHÁP LÝ: Quyết định ban hành Bộ tiêu chí đánh giá - Mức độ chuyển đổi số doanh nghiệp\nSỐ HIỆU: 1567/QĐ-BKHCN\nLĨNH VỰC/NGÀNH NGHỀ: Dịch vụ kế toán\nĐƯỜNG DẪN PHÂN CẤP: Quyết định 1567/QĐ-BKHCN > Phụ lục > Bảng tiêu chí ngành Dịch vụ kế toán"
+    ]
+  },
+  {
+    "id": "TB_16",
+    "category": "table_semantics",
+    "question": "Theo Bảng tiêu chí chuyển đổi số ngành 'Gas - xăng dầu' theo QĐ 1567/QĐ-BKHCN, tiêu chí Mức độ 3 về Tự động hóa cột bơm và hóa đơn điện tử quy định gì?",
+    "ground_truth_answer": "Theo Bảng tiêu chí ngành Gas - xăng dầu trong QĐ 1567/QĐ-BKHCN, tại Mức 3, các cửa hàng bán lẻ xăng dầu phải kết nối dữ liệu cột bơm tự động với phần mềm quản lý, tự động phát hành hóa đơn điện tử theo từng lần bán hàng và truyền dữ liệu về cơ quan thuế.",
+    "ground_truth_contexts": [
+      "VĂN BẢN PHÁP LÝ: Quyết định ban hành Bộ tiêu chí đánh giá - Mức độ chuyển đổi số doanh nghiệp\nSỐ HIỆU: 1567/QĐ-BKHCN\nLĨNH VỰC/NGÀNH NGHỀ: Gas - xăng dầu\nĐƯỜNG DẪN PHÂN CẤP: Quyết định 1567/QĐ-BKHCN > Phụ lục > Bảng tiêu chí ngành Gas - xăng dầu"
+    ]
+  }
+]

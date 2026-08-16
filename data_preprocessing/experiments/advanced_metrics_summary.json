@@ -1,0 +1,36 @@
+{
+  "dataset_statistics": {
+    "total_questions": 120,
+    "pure_fragmented_questions_count": 33,
+    "table_semantics_questions_count": 28
+  },
+  "retrieved_context_metadata_rate_pct": {
+    "proposed": 100.0,
+    "baseline": 0.0,
+    "diff_pct": 100.0
+  },
+  "overall_legal_citation_in_answer_pct": {
+    "proposed": 80.0,
+    "baseline": 21.7,
+    "diff_pct": 58.3
+  },
+  "fragmented_question_citation_rate_pct": {
+    "proposed": 78.8,
+    "baseline": 9.1,
+    "diff_pct": 69.7
+  },
+  "anonymous_answers_rate_pct": {
+    "proposed": 16.7,
+    "baseline": 63.3,
+    "diff_pct": 46.7
+  },
+  "table_dependency_exact_accuracy_pct": {
+    "proposed": 96.4,
+    "baseline": 82.1,
+    "diff_pct": 14.3
+  },
+  "false_refusal_rate_pct": {
+    "proposed": 5.0,
+    "baseline": 10.0
+  }
+}

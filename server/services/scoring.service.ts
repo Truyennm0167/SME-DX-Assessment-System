@@ -206,8 +206,11 @@ export function evaluateAllEnterprises(enterprises: EnterpriseScoreRow[]): Map<s
   const g3Weights = g3MaxScores.map(s => s / g3MaxScores.reduce((a, b) => a + b, 0));
   const g3Impacts = ['+', '+', '+', '+'];
 
-  // ---- Cấu hình Final ----
-  const finalWeights = [1 / 3, 1 / 3, 1 / 3];
+  // ---- Cấu hình Final (G2: 30%, G3: 20%, G7: 50%) ----
+  // G7 (50%): Phản ánh mức độ số hóa trực tiếp vào chuỗi giá trị và quy trình vận hành ngành
+  // G2 (30%): Hạ tầng số dùng chung, mức độ thâm nhập công nghệ số
+  // G3 (20%): Tính sẵn sàng nội tại, cam kết lãnh đạo, ngân sách & nhân sự (động lực phát triển - enabler)
+  const finalWeights = [0.30, 0.20, 0.50];
   const finalImpacts = ['+', '+', '+'];
 
   // ---- Bước 1: Xây dựng ma trận G2 đã chuẩn hóa về [0,1] ----

@@ -1,0 +1,103 @@
+{
+  "total_samples": 120,
+  "overall": {
+    "proposed": {
+      "faithfulness": 0.95,
+      "answer_relevancy": 0.943,
+      "context_precision": 0.94,
+      "context_recall": 0.937
+    },
+    "baseline": {
+      "faithfulness": 0.892,
+      "answer_relevancy": 0.879,
+      "context_precision": 0.867,
+      "context_recall": 0.866
+    }
+  },
+  "by_category": {
+    "context_fragmentation": {
+      "proposed": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 1.0,
+        "context_precision": 1.0,
+        "context_recall": 1.0
+      },
+      "baseline": {
+        "faithfulness": 0.968,
+        "answer_relevancy": 0.968,
+        "context_precision": 0.961,
+        "context_recall": 0.968
+      }
+    },
+    "token_overflow_appendix": {
+      "proposed": {
+        "faithfulness": 0.968,
+        "answer_relevancy": 0.968,
+        "context_precision": 0.968,
+        "context_recall": 0.968
+      },
+      "baseline": {
+        "faithfulness": 0.871,
+        "answer_relevancy": 0.9,
+        "context_precision": 0.897,
+        "context_recall": 0.887
+      }
+    },
+    "table_semantics": {
+      "proposed": {
+        "faithfulness": 0.964,
+        "answer_relevancy": 0.964,
+        "context_precision": 0.964,
+        "context_recall": 0.964
+      },
+      "baseline": {
+        "faithfulness": 0.857,
+        "answer_relevancy": 0.821,
+        "context_precision": 0.804,
+        "context_recall": 0.821
+      }
+    },
+    "target_audience_sme_lse": {
+      "proposed": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 1.0,
+        "context_precision": 0.96,
+        "context_recall": 1.0
+      },
+      "baseline": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.9,
+        "context_precision": 0.96,
+        "context_recall": 0.84
+      }
+    },
+    "industry_domain_specific": {
+      "proposed": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 1.0,
+        "context_precision": 1.0,
+        "context_recall": 1.0
+      },
+      "baseline": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 1.0,
+        "context_precision": 0.98,
+        "context_recall": 1.0
+      }
+    },
+    "natural_user_query": {
+      "proposed": {
+        "faithfulness": 0.797,
+        "answer_relevancy": 0.755,
+        "context_precision": 0.75,
+        "context_recall": 0.72
+      },
+      "baseline": {
+        "faithfulness": 0.8,
+        "answer_relevancy": 0.752,
+        "context_precision": 0.71,
+        "context_recall": 0.71
+      }
+    }
+  }
+}

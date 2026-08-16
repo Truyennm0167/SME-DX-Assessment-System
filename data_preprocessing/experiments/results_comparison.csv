@@ -1,0 +1,788 @@
+﻿"id","category","question","ground_truth","baseline_contexts_count","baseline_answer","proposed_contexts_count","proposed_answer"
+1,"context_fragmentation","Theo quy định tại Khoản 4 Điều 6, trong trường hợp văn bản sửa đổi, bổ sung có hiệu lực sau 15 ngày kể từ ngày ký ban hành thì văn bản hợp nhất phải được ký xác thực trong thời hạn bao lâu?","Văn bản hợp nhất phải được ký xác thực trong thời hạn 15 ngày kể từ ngày văn bản sửa đổi, bổ sung được ký ban hành.",5,"Dựa trên tài liệu được cung cấp, tài liệu không chứa quy định cụ thể về ""Khoản 4 Điều 6"" (tài liệu chỉ đề cập đến Khoản 4 của Điều 8 về thời hạn ký xác thực văn bản hợp nhất là 15 ngày kể từ ngày văn bản sửa đổi, bổ sung được ký ban hành). 
+
+Do đó, tài liệu được cung cấp không đủ thông tin để trả lời câu hỏi này theo đúng định danh ""Khoản 4 Điều 6"".",5,"Theo quy định tại Khoản 4 Điều 6 (được sửa đổi, bổ sung tại Điều 1 của Pháp lệnh số 01/2026/UBTVQH16), trong trường hợp văn bản sửa đổi, bổ sung có hiệu lực sau 15 ngày kể từ ngày ký ban hành thì văn bản hợp nhất phải được ký xác thực trong thời hạn **15 ngày** kể từ ngày văn bản sửa đổi, bổ sung được ký ban hành."
+2,"context_fragmentation","Theo Khoản 10 Điều 7, nếu văn bản sửa đổi, bổ sung do các cơ quan ở địa phương ban hành có hiệu lực sau 07 ngày kể từ ngày thông qua hoặc ký ban hành, thì thời hạn hoàn thành hợp nhất và ký xác thực là bao lâu?","Người có thẩm quyền quy định tại các khoản 5, 6, 7 và 8 Điều 7 phải hoàn thành việc hợp nhất văn bản và ký xác thực văn bản hợp nhất trong thời hạn 07 ngày kể từ ngày văn bản sửa đổi, bổ sung được thông qua hoặc ký ban hành.",5,"Dựa vào tài liệu được cung cấp, trường hợp văn bản sửa đổi, bổ sung có hiệu lực sau 07 ngày kể từ ngày thông qua hoặc ký ban hành, người có thẩm quyền quy định tại các khoản 5, 6, 7 và 8 Điều này hoàn thành việc hợp nhất văn bản và ký xác thực văn bản hợp nhất trong thời hạn **07 ngày** kể từ ngày văn bản sửa đổi, bổ sung được thông qua hoặc ký ban hành.",5,"Theo Khoản 10 Điều 7, nếu văn bản sửa đổi, bổ sung có hiệu lực sau 07 ngày kể từ ngày thông qua hoặc ký ban hành, người có thẩm quyền quy định tại các khoản 5, 6, 7 và 8 Điều này hoàn thành việc hợp nhất văn bản và ký xác thực văn bản hợp nhất **trong thời hạn 07 ngày kể từ ngày văn bản sửa đổi, bổ sung được thông qua hoặc ký ban hành**."
+3,"context_fragmentation","Theo quy định tại Điểm a Khoản 1 Điều 8, loại văn bản hợp nhất nào bắt buộc phải đăng tải trên Cổng thông tin điện tử của Quốc hội?","Văn bản hợp nhất quy định tại khoản 1 Điều 5 của Pháp lệnh này (văn bản do Quốc hội, Ủy ban Thường vụ Quốc hội ban hành và văn bản do Ủy ban Thường vụ Quốc hội liên tịch ban hành) được đăng tải trên Cổng thông tin điện tử của Quốc hội.",5,"Theo quy định tại Điểm a Khoản 1 Điều 8, loại văn bản hợp nhất bắt buộc phải đăng tải trên Cổng thông tin điện tử của Quốc hội là:
+
+Văn bản hợp nhất quy định tại khoản 1 Điều 5 của Pháp lệnh này (văn bản hợp nhất đối với văn bản do Quốc hội, Ủy ban Thường vụ Quốc hội ban hành và văn bản do Ủy ban Thường vụ Quốc hội liên tịch ban hành).",5,"Theo quy định tại Điểm a Khoản 1 Điều 8 của Pháp lệnh Sửa đổi, bổ sung một số điều của Pháp lệnh Hợp nhất văn bản quy phạm pháp luật (Số hiệu: 01/2026/UBTVQH16), loại văn bản hợp nhất bắt buộc phải đăng tải trên Cổng thông tin điện tử của Quốc hội là:
+
+* Văn bản hợp nhất quy định tại khoản 1 Điều 5 của Pháp lệnh này (văn bản hợp nhất đối với văn bản do Quốc hội, Ủy ban Thường vụ Quốc hội ban hành và văn bản do Ủy ban Thường vụ Quốc hội liên tịch ban hành)."
+4,"context_fragmentation","Theo Khoản 2 Điều 10, doanh nghiệp siêu nhỏ được hưởng những ưu đãi đơn giản hóa nào về thuế và kế toán?","Doanh nghiệp siêu nhỏ được áp dụng các thủ tục hành chính thuế và chế độ kế toán đơn giản theo quy định của pháp luật về thuế, kế toán.",5,"Theo Khoản 2 Điều 10 của tài liệu, doanh nghiệp siêu nhỏ được áp dụng các thủ tục hành chính thuế và chế độ kế toán đơn giản theo quy định của pháp luật về thuế, kế toán.",5,"Theo Khoản 2 Điều 10 của Luật Hỗ trợ doanh nghiệp nhỏ và vừa số 04/2017/QH14, doanh nghiệp siêu nhỏ được áp dụng các thủ tục hành chính thuế và chế độ kế toán đơn giản theo quy định của pháp luật về thuế, kế toán."
+5,"context_fragmentation","Theo Khoản 3 Điều 13, những nhóm đối tượng doanh nghiệp nào được hưởng ưu đãi trong lựa chọn nhà thầu?","Doanh nghiệp siêu nhỏ, doanh nghiệp nhỏ được hưởng ưu đãi trong lựa chọn nhà thầu theo quy định của pháp luật về đấu thầu.",5,"Theo Khoản 3 Điều 13 của tài liệu được cung cấp, nhóm đối tượng doanh nghiệp được hưởng ưu đãi trong lựa chọn nhà thầu là: **Doanh nghiệp siêu nhỏ, doanh nghiệp nhỏ**.",5,"Theo Khoản 3 Điều 13 của Luật Hỗ trợ doanh nghiệp nhỏ và vừa số 04/2017/QH14, những nhóm đối tượng doanh nghiệp được hưởng ưu đãi trong lựa chọn nhà thầu gồm:
+
+* Doanh nghiệp siêu nhỏ
+* Doanh nghiệp nhỏ"
+6,"context_fragmentation","Theo quy định tại Khoản 2 Điều 4, mã ID của hợp đồng lao động điện tử có thay đổi khi hợp đồng bị tạm hoãn hay chấm dứt không và các phụ lục phát sinh sẽ xử lý thế nào?","ID được cấp một lần, không thay đổi cả trong trường hợp hợp đồng lao động điện tử được sửa đổi, bổ sung, tạm hoãn hoặc chấm dứt. Phụ lục, thông báo tạm hoãn, thông báo chấm dứt hợp đồng lao động điện tử được gắn ID của hợp đồng lao động điện tử đó.",5,"Dựa trên tài liệu ngữ cảnh được cung cấp (Khoản 2 Điều 4), câu trả lời chi tiết cho câu hỏi của bạn như sau:
+
+- **Về mã ID:** Mã ID được cấp một lần và **không thay đổi** ngay cả trong trường hợp hợp đồng lao động điện tử được sửa đổi, bổ sung, tạm hoãn hoặc chấm dứt.
+- **Về các phụ lục phát sinh:** Các phụ lục (cùng với thông báo tạm hoãn, thông báo chấm dứt hợp đồng lao động điện tử) sẽ được **gắn ID** của hợp đồng lao động điện tử đó.",5,"Theo quy định tại Khoản 2 Điều 4 của Thông tư số 08/2026/TT-BNV:
+
+- **Về việc thay đổi mã ID:** Mã định danh (ID) được cấp một lần và **không thay đổi** ngay cả trong trường hợp hợp đồng lao động điện tử được sửa đổi, bổ sung, tạm hoãn hoặc chấm dứt.
+- **Đối với các phụ lục, thông báo phát sinh:** Phụ lục, thông báo tạm hoãn, thông báo chấm dứt hợp đồng lao động điện tử sẽ được **gắn ID** của hợp đồng lao động điện tử đó."
+7,"context_fragmentation","Theo quy định tại Điểm a Khoản 1 Điều 6, khi gửi hợp đồng lao động điện tử giao kết từ ngày 01/7/2026 về Nền tảng, nhà cung cấp eContract phải gửi kèm những dữ liệu nào và có bao gồm thông tin về ID không?","Nhà cung cấp eContract gửi hợp đồng lao động điện tử cùng với các dữ liệu quy định tại các điểm a, c và đ khoản 1 Điều 14 Nghị định số 337/2025/NĐ-CP và không bao gồm thông tin về ID.",5,"Theo quy định tại Điểm a Khoản 1 Điều 6, khi gửi hợp đồng lao động điện tử giao kết từ ngày 01 tháng 7 năm 2026 thông qua eContract về Nền tảng hợp đồng lao động điện tử, Nhà cung cấp eContract phải gửi hợp đồng lao động điện tử cùng với **các dữ liệu quy định tại các điểm a, c và đ khoản 1 Điều 14 Nghị định số 337/2025/NĐ-CP** và **không bao gồm thông tin về ID**.",5,"Theo quy định tại Điểm a Khoản 1 Điều 6 Thông tư số 08/2026/TT-BNV, khi gửi hợp đồng lao động điện tử giao kết từ ngày 01 tháng 7 năm 2026 thông qua eContract về Nền tảng hợp đồng lao động điện tử, Nhà cung cấp eContract phải gửi kèm:
+
+- Các dữ liệu quy định tại các điểm a, c và đ khoản 1 Điều 14 Nghị định số 337/2025/NĐ-CP.
+- **Không bao gồm** thông tin về ID."
+8,"context_fragmentation","Theo quy định tại Điểm đ Khoản 1 Điều 10, tỷ lệ hợp đồng lao động điện tử cộng dồn trong 01 tháng không được cấp ID ở mức bao nhiêu sẽ khiến nhà cung cấp eContract bị tạm dừng kết nối?","Nhà cung cấp eContract bị tạm dừng kết nối nếu có từ 5% số hợp đồng lao động điện tử trở lên cộng dồn trong 01 tháng không được Nền tảng hợp đồng lao động điện tử cấp ID.",5,"Theo quy định tại Điểm đ Khoản 1 Điều 10, nhà cung cấp eContract sẽ bị tạm dừng kết nối khi có **từ 5% số hợp đồng lao động điện tử trở lên** cộng dồn trong 01 tháng không được Nền tảng hợp đồng lao động điện tử cấp ID theo quy định tại khoản 5 Điều 6 Thông tư này.",5,"Theo Điểm đ Khoản 1 Điều 10 của Thông tư số 08/2026/TT-BNV, Nhà cung cấp eContract sẽ bị Bộ Nội vụ tạm dừng kết nối eContract với Nền tảng hợp đồng lao động điện tử trong trường hợp:
+
+Có từ **5%** số hợp đồng lao động điện tử trở lên cộng dồn trong 01 tháng không được Nền tảng hợp đồng lao động điện tử cấp ID theo quy định tại khoản 5 Điều 6 của Thông tư này."
+9,"context_fragmentation","Theo quy định tại Điểm c Khoản 3 Điều 10, nhà cung cấp eContract bị chấm dứt kết nối trong trường hợp nào liên quan đến thời hạn bắt đầu triển khai dịch vụ?","Nhà cung cấp eContract bị chấm dứt kết nối nếu trong vòng 01 năm kể từ ngày được cấp tài khoản kết nối với Nền tảng hợp đồng lao động điện tử mà không triển khai dịch vụ eContract và gửi hợp đồng lao động điện tử đã giao kết về Nền tảng.",5,"Theo quy định tại Điểm c Khoản 3 Điều 10, nhà cung cấp eContract bị chấm dứt kết nối trong trường hợp: 
+
+Trong vòng 01 năm kể từ ngày được cấp tài khoản kết nối với Nền tảng hợp đồng lao động điện tử mà Nhà cung cấp eContract không triển khai dịch vụ eContract và gửi hợp đồng lao động điện tử đã giao kết thông qua eContract do đơn vị cung cấp tới Nền tảng hợp đồng lao động điện tử.",5,"Theo Điểm c Khoản 3 Điều 10 Thông tư số 08/2026/TT-BNV, nhà cung cấp eContract bị chấm dứt kết nối trong trường hợp: 
+
+Trong vòng 01 năm kể từ ngày được cấp tài khoản kết nối với Nền tảng hợp đồng lao động điện tử mà Nhà cung cấp eContract không triển khai dịch vụ eContract và gửi hợp đồng lao động điện tử đã giao kết thông qua eContract do đơn vị cung cấp tới Nền tảng hợp đồng lao động điện tử."
+10,"context_fragmentation","Theo quy định tại Điểm b Khoản 1 Điều 4, đối với các Bộ, cơ quan ngang bộ, cơ quan thuộc Chính phủ, UBND các tỉnh, thành phố trực thuộc Trung ương, chủ quản hệ thống thông tin có thể là đối tượng nào?","Chủ quản hệ thống thông tin có thể là Ủy ban nhân dân các tỉnh, thành phố trực thuộc Trung ương.",5,"Dựa trên tài liệu được cung cấp, tại Điểm b Khoản 1 Điều 4, đối với các Bộ, cơ quan ngang bộ, cơ quan thuộc Chính phủ, Ủy ban nhân dân các tỉnh, thành phố trực thuộc Trung ương, chủ quản hệ thống thông tin có thể là:
+
+* **Ủy ban nhân dân các tỉnh, thành phố trực thuộc Trung ương** (ngoài ra, theo Điểm a Khoản 1 Điều 4, chủ quản hệ thống thông tin trong trường hợp này còn có thể là Bộ, cơ quan ngang bộ, cơ quan thuộc Chính phủ).",5,"Theo Điểm b Khoản 1 Điều 4 của Thông tư số 12/2022/TT-BTTTT, đối với các Bộ, cơ quan ngang bộ, cơ quan thuộc Chính phủ, Ủy ban nhân dân các tỉnh, thành phố trực thuộc Trung ương, chủ quản hệ thống thông tin có thể là:
+
+* **Ủy ban nhân dân các tỉnh, thành phố trực thuộc Trung ương.**"
+11,"context_fragmentation","Theo quy định tại Điểm c Khoản 9 Điều 9, trường hợp hệ thống thông tin cấp độ 3 được triển khai dưới hình thức thuê dịch vụ công nghệ thông tin tại Trung tâm dữ liệu hoặc Điện toán đám mây thì phân vùng lưu trữ cần đáp ứng yêu cầu thiết kế như thế nào?","Phân vùng lưu trữ phải được thiết kế phân tách độc lập về lô-gic.",5,"Theo quy định tại Điểm c Khoản 9 của tài liệu, trường hợp hệ thống thông tin cấp độ 3 được triển khai dưới hình thức thuê dịch vụ công nghệ thông tin tại Trung tâm dữ liệu hoặc Điện toán đám mây, thiết kế hệ thống phải đáp ứng yêu cầu: **Có phân vùng lưu trữ được phân tách độc lập về lô-gic.**",5,"Theo Điểm c Khoản 9 Điều 9 của Thông tư số 12/2022/TT-BTTTT, trường hợp hệ thống thông tin cấp độ 3 được triển khai dưới hình thức thuê dịch vụ công nghệ thông tin tại Trung tâm dữ liệu hoặc Điện toán đám mây, thiết kế hệ thống phải có phân vùng lưu trữ được phân tách độc lập về lô-gic."
+12,"context_fragmentation","Theo quy định tại Điểm d Khoản 10 Điều 9, đối với hệ thống thông tin cấp độ 4 hoặc cấp độ 5 được triển khai dưới hình thức thuê dịch vụ công nghệ thông tin tại Trung tâm dữ liệu hoặc Điện toán đám mây, các thiết bị mạng chính phải thiết kế ra sao?","Các thiết bị mạng chính phải được thiết kế phân tách độc lập về vật lý.",5,"Dựa trên tài liệu được cung cấp, đối với hệ thống thông tin cấp độ 4 hoặc cấp độ 5 được triển khai dưới hình thức thuê dịch vụ công nghệ thông tin tại Trung tâm dữ liệu hoặc Điện toán đám mây, các thiết bị mạng chính phải được **phân tách độc lập về vật lý** (theo Điểm d Khoản 10).",5,"Theo quy định tại Điểm d Khoản 10 Điều 9 của Thông tư 12/2022/TT-BTTTT, đối với hệ thống thông tin cấp độ 4 hoặc cấp độ 5 được triển khai dưới hình thức thuê dịch vụ công nghệ thông tin tại Trung tâm dữ liệu hoặc Điện toán đám mây, các thiết bị mạng chính phải được **phân tách độc lập về vật lý**."
+13,"context_fragmentation","Theo quy định tại Điểm b Khoản 1 Điều 13, một trong những phương thức gửi, nhận báo cáo định kỳ hàng năm về an toàn hệ thống thông tin theo cấp độ là gì?","Gửi qua hệ thống phần mềm báo cáo do Bộ Thông tin và Truyền thông triển khai.",5,"Dựa theo Điểm b Khoản 1 Điều 13 của tài liệu được cung cấp, một trong những phương thức gửi, nhận báo cáo là:
+
+**Gửi qua hệ thống phần mềm báo cáo do Bộ Thông tin và Truyền thông triển khai.**",5,"Theo Điểm b Khoản 1 Điều 13 của Thông tư quy định chi tiết và hướng dẫn một số điều của Nghị định số 85/2016/NĐ-CP, một trong những phương thức gửi, nhận báo cáo là:
+
+**Gửi qua hệ thống phần mềm báo cáo do Bộ Thông tin và Truyền thông triển khai.**"
+14,"context_fragmentation","Theo quy định tại Điểm a Khoản 4 Điều 13, thời hạn đơn vị chuyên trách về an toàn thông tin, đơn vị vận hành hệ thống thông tin gửi báo cáo định kỳ hàng năm tới chủ quản hệ thống thông tin là ngày nào?","Đơn vị chuyên trách về an toàn thông tin, đơn vị vận hành hệ thống thông tin gửi báo cáo tới chủ quản hệ thống thông tin trước ngày 20 tháng 12 hàng năm.",5,"Theo quy định tại Điểm a Khoản 4 Điều 13 của tài liệu, thời hạn đơn vị chuyên trách về an toàn thông tin, đơn vị vận hành hệ thống thông tin gửi báo cáo định kỳ hàng năm tới chủ quản hệ thống thông tin là **trước ngày 20 tháng 12 hàng năm**.",5,"Theo quy định tại Điểm a Khoản 4 Điều 13 Thông tư 12/2022/TT-BTTTT, thời hạn đơn vị chuyên trách về an toàn thông tin, đơn vị vận hành hệ thống thông tin gửi báo cáo tới chủ quản hệ thống thông tin là **trước ngày 20 tháng 12 hàng năm**."
+15,"context_fragmentation","Theo quy định tại Điểm b Khoản 6 Điều 9, khi chủ thể dữ liệu yêu cầu hạn chế xử lý dữ liệu cá nhân của mình thì yêu cầu này phải được thực hiện trong thời hạn tối đa bao lâu?","Việc hạn chế xử lý dữ liệu phải được thực hiện trong vòng 72 giờ sau khi có yêu cầu của chủ thể dữ liệu, với toàn bộ dữ liệu cá nhân mà chủ thể dữ liệu yêu cầu hạn chế, trừ trường hợp luật có quy định khác.",5,"Dựa trên tài liệu được cung cấp, tại Điểm b Khoản 6 quy định về quyền hạn chế xử lý dữ liệu: 
+
+Việc hạn chế xử lý dữ liệu được thực hiện trong **72 giờ** sau khi có yêu cầu của chủ thể dữ liệu, với toàn bộ dữ liệu cá nhân mà chủ thể dữ liệu yêu cầu hạn chế, trừ trường hợp luật có quy định khác.",5,"Theo quy định tại Điểm b Khoản 6 Điều 9 Nghị định 13/2023/NĐ-CP về Bảo vệ dữ liệu cá nhân, việc hạn chế xử lý dữ liệu phải được thực hiện trong **72 giờ** sau khi có yêu cầu của chủ thể dữ liệu (với toàn bộ dữ liệu cá nhân mà chủ thể dữ liệu yêu cầu hạn chế), trừ trường hợp luật có quy định khác."
+16,"context_fragmentation","Theo quy định tại Điểm b Khoản 8 Điều 9, khi chủ thể dữ liệu phản đối việc xử lý dữ liệu nhằm ngăn chặn hoặc hạn chế tiết lộ dữ liệu cá nhân hoặc sử dụng cho mục đích quảng cáo, tiếp thị thì Bên kiểm soát/Bên xử lý dữ liệu phải thực hiện yêu cầu này trong vòng bao lâu?","Bên Kiểm soát dữ liệu cá nhân, Bên Kiểm soát và xử lý dữ liệu cá nhân phải thực hiện yêu cầu của chủ thể dữ liệu trong vòng 72 giờ sau khi nhận được yêu cầu, trừ trường hợp luật có quy định khác.",5,"Theo tài liệu được cung cấp, khi chủ thể dữ liệu phản đối việc xử lý dữ liệu nhằm ngăn chặn hoặc hạn chế tiết lộ dữ liệu cá nhân hoặc sử dụng cho mục đích quảng cáo, tiếp thị, Bên Kiểm soát dữ liệu cá nhân, Bên Kiểm soát và xử lý dữ liệu cá nhân phải thực hiện yêu cầu của chủ thể dữ liệu **trong 72 giờ** sau khi nhận được yêu cầu, trừ trường hợp luật có quy định khác.",5,"Theo quy định tại Điểm b Khoản 8 Điều 9 Nghị định 13/2023/NĐ-CP, Bên Kiểm soát dữ liệu cá nhân, Bên Kiểm soát và xử lý dữ liệu cá nhân phải thực hiện yêu cầu của chủ thể dữ liệu trong vòng **72 giờ** sau khi nhận được yêu cầu, trừ trường hợp luật có quy định khác."
+17,"context_fragmentation","Theo quy định tại Khoản 6 Điều 11, sự im lặng hoặc không phản hồi của chủ thể dữ liệu có được coi là sự đồng ý cho phép xử lý dữ liệu cá nhân không?","Sự im lặng hoặc không phản hồi của chủ thể dữ liệu không được coi là sự đồng ý.",5,"Theo quy định tại tài liệu, sự im lặng hoặc không phản hồi của chủ thể dữ liệu **không** được coi là sự đồng ý.",5,"Theo Khoản 6 Điều 11 Nghị định Bảo vệ dữ liệu cá nhân (13/2023/NĐ-CP), sự im lặng hoặc không phản hồi của chủ thể dữ liệu **không** được coi là sự đồng ý."
+18,"context_fragmentation","Theo quy định tại Khoản 3 Điều 14, khi chủ thể dữ liệu yêu cầu cung cấp dữ liệu cá nhân của chính mình, Bên Kiểm soát dữ liệu cá nhân, Bên Kiểm soát và xử lý dữ liệu cá nhân phải thực hiện trong thời hạn bao lâu?","Việc cung cấp dữ liệu cá nhân của chủ thể dữ liệu được thực hiện trong vòng 72 giờ sau khi có yêu cầu của chủ thể dữ liệu, trừ trường hợp luật có quy định khác.",5,"Theo quy định tại Khoản 3 Điều 14, việc cung cấp dữ liệu cá nhân của chủ thể dữ liệu được Bên Kiểm soát dữ liệu cá nhân, Bên Kiểm soát và xử lý dữ liệu cá nhân thực hiện trong **72 giờ** sau khi có yêu cầu của chủ thể dữ liệu, trừ trường hợp luật có quy định khác.",5,"Theo quy định tại Khoản 3 Điều 14 Nghị định 13/2023/NĐ-CP về Bảo vệ dữ liệu cá nhân, Bên Kiểm soát dữ liệu cá nhân, Bên Kiểm soát và xử lý dữ liệu cá nhân phải thực hiện việc cung cấp dữ liệu cá nhân cho chủ thể dữ liệu trong thời hạn **72 giờ** sau khi có yêu cầu của chủ thể dữ liệu, trừ trường hợp luật có quy định khác."
+19,"context_fragmentation","Theo quy định tại Khoản 5 Điều 16, khi chủ thể dữ liệu có yêu cầu hợp lệ về việc xóa dữ liệu cá nhân của mình, Bên Kiểm soát dữ liệu cá nhân, Bên Kiểm soát và xử lý dữ liệu cá nhân phải hoàn thành việc xóa dữ liệu trong vòng bao lâu?","Việc xóa dữ liệu phải được thực hiện trong vòng 72 giờ sau khi có yêu cầu của chủ thể dữ liệu với toàn bộ dữ liệu cá nhân mà Bên Kiểm soát dữ liệu cá nhân, Bên Kiểm soát và xử lý dữ liệu cá nhân thu thập được, trừ trường hợp pháp luật có quy định khác.",5,"Theo quy định tại Khoản 5 Điều 16 trong tài liệu, việc xóa dữ liệu được thực hiện trong **72 giờ** sau khi có yêu cầu của chủ thể dữ liệu với toàn bộ dữ liệu cá nhân mà Bên Kiểm soát dữ liệu cá nhân, Bên Kiểm soát và xử lý dữ liệu cá nhân thu thập được, trừ trường hợp pháp luật có quy định khác.",5,"Theo quy định tại Khoản 5 Điều 16 của Nghị định Bảo vệ dữ liệu cá nhân (13/2023/NĐ-CP), việc xóa dữ liệu được thực hiện trong **72 giờ** sau khi có yêu cầu của chủ thể dữ liệu với toàn bộ dữ liệu cá nhân mà Bên Kiểm soát dữ liệu cá nhân, Bên Kiểm soát và xử lý dữ liệu cá nhân thu thập được, trừ trường hợp pháp luật có quy định khác."
+20,"context_fragmentation","Theo quy định tại Khoản 1 Điều 23, trong trường hợp phát hiện xảy ra vi phạm quy định bảo vệ dữ liệu cá nhân, Bên Kiểm soát dữ liệu cá nhân, Bên Kiểm soát và xử lý dữ liệu cá nhân phải thông báo cho Bộ Công an trong thời hạn tối đa bao lâu kể từ khi xảy ra hành vi vi phạm?","Bên Kiểm soát dữ liệu cá nhân, Bên Kiểm soát và xử lý dữ liệu cá nhân phải thông báo cho Bộ Công an (Cục An ninh mạng và phòng, chống tội phạm sử dụng công nghệ cao) chậm nhất 72 giờ sau khi xảy ra hành vi vi phạm theo Mẫu số 03 tại Phụ lục của Nghị định này. Trường hợp thông báo sau 72 giờ thì phải kèm theo lý do thông báo chậm, muộn.",5,"Theo quy định tại Khoản 1 Điều 23, trong trường hợp phát hiện xảy ra vi phạm quy định bảo vệ dữ liệu cá nhân, Bên Kiểm soát dữ liệu cá nhân, Bên Kiểm soát và xử lý dữ liệu cá nhân phải thông báo cho Bộ Công an (Cục An ninh mạng và phòng, chống tội phạm sử dụng công nghệ cao) chậm nhất **72 giờ** sau khi xảy ra hành vi vi phạm (trường hợp thông báo sau 72 giờ thì phải kèm theo lý do thông báo chậm, muộn).",5,"Theo quy định tại Khoản 1 Điều 23 Nghị định số 13/2023/NĐ-CP về Bảo vệ dữ liệu cá nhân, Bên Kiểm soát dữ liệu cá nhân, Bên Kiểm soát và xử lý dữ liệu cá nhân phải thông báo cho Bộ Công an (Cục An ninh mạng và phòng, chống tội phạm sử dụng công nghệ cao) chậm nhất **72 giờ** sau khi xảy ra hành vi vi phạm. 
+
+Trường hợp thông báo sau 72 giờ thì bắt buộc phải kèm theo lý do thông báo chậm, muộn."
+21,"context_fragmentation","Theo quy định tại Khoản 2 Điều 43, các doanh nghiệp siêu nhỏ, doanh nghiệp nhỏ, doanh nghiệp vừa, doanh nghiệp khởi nghiệp được miễn trừ nghĩa vụ chỉ định cá nhân và bộ phận bảo vệ dữ liệu cá nhân trong thời gian bao lâu kể từ khi thành lập?","Các doanh nghiệp siêu nhỏ, doanh nghiệp nhỏ, doanh nghiệp vừa, doanh nghiệp khởi nghiệp được quyền lựa chọn miễn trừ quy định về chỉ định cá nhân và bộ phận bảo vệ dữ liệu cá nhân trong thời gian 02 năm đầu kể từ khi thành lập doanh nghiệp.",5,"Theo quy định tại Khoản 2 Điều 43, các doanh nghiệp siêu nhỏ, doanh nghiệp nhỏ, doanh nghiệp vừa, doanh nghiệp khởi nghiệp được quyền lựa chọn miễn trừ quy định về chỉ định cá nhân và bộ phận bảo vệ dữ liệu cá nhân trong thời gian **02 năm đầu** kể từ khi thành lập doanh nghiệp.",5,"Theo quy định tại Khoản 2 Điều 43 Nghị định Bảo vệ dữ liệu cá nhân (Số 13/2023/NĐ-CP), các doanh nghiệp siêu nhỏ, doanh nghiệp nhỏ, doanh nghiệp vừa, doanh nghiệp khởi nghiệp được quyền lựa chọn miễn trừ quy định về chỉ định cá nhân và bộ phận bảo vệ dữ liệu cá nhân trong thời gian **02 năm đầu** kể từ khi thành lập doanh nghiệp."
+22,"token_overflow_appendix","Theo Phụ lục II ban hành kèm theo Thông tư 08/2026/TT-BNV, các trường thông tin nào bắt buộc có trong nhóm 'Thông tin chủ yếu của hợp đồng lao động điện tử'?","Theo danh mục dữ liệu Phụ lục II, nhóm III (Thông tin chủ yếu của hợp đồng lao động điện tử) gồm: (1) Mã định danh hợp đồng lao động điện tử; (2) Mã số hợp đồng lao động điện tử; (3) Thời hạn hợp đồng lao động điện tử; (4) Thời điểm bắt đầu thực hiện hợp đồng lao động điện tử; (5) Thời điểm chấm dứt thực hiện hợp đồng lao động điện tử; (6) Bảo hiểm xã hội/bảo hiểm y tế/bảo hiểm thất nghiệp; (7) Công việc (vị trí việc làm); (8) Mức lương; (9) Phụ cấp lương; (10) Các khoản bổ sung; (11) Chế độ nâng bậc/ nâng lương; (12) Kỳ hạn trả lương; (13) Hình thức trả lương; (14) Chế độ và phúc lợi khác.",5,"Dựa trên Phụ lục II (Kèm theo Thông tư số 08/2026/TT-BNV ngày 15 tháng 5 năm 2026 của Bộ trưởng Bộ Nội vụ) về ""Danh mục dữ liệu trên Nền tảng hợp đồng lao động điện tử"", nhóm **""Thông tin chủ yếu của hợp đồng lao động điện tử""** bao gồm các trường thông tin sau:
+
+1. Mã định danh hợp đồng lao động điện tử
+2. Mã số hợp đồng lao động điện tử
+3. Thời hạn hợp đồng lao động điện tử
+4. Thời điểm bắt đầu thực hiện hợp đồng lao động điện tử
+5. Thời điểm chấm dứt thực hiện hợp đồng lao động điện tử
+6. Bảo hiểm xã hội/bảo hiểm y tế/bảo hiểm thất nghiệp
+7. Công việc (vị trí việc làm)
+8. Mức lương
+9. Phụ cấp lương
+10. Các khoản bổ sung
+11. Chế độ nâng bậc/ nâng lương
+12. Kỳ hạn trả lương
+13. Hình thức trả lương
+14. Chế độ và phúc lợi khác",5,"Dựa theo Phụ lục 2 của Thông tư số 08/2026/TT-BNV (trong danh mục dữ liệu trên Nền tảng hợp đồng lao động điện tử thuộc mục ""Thông tin chủ yếu của hợp đồng lao động điện tử""), các trường thông tin bao gồm:
+
+1. Mã định danh hợp đồng lao động điện tử
+2. Mã số hợp đồng lao động điện tử
+3. Thời hạn hợp đồng lao động điện tử
+4. Thời điểm bắt đầu thực hiện hợp đồng lao động điện tử
+5. Thời điểm chấm dứt thực hiện hợp đồng lao động điện tử
+6. Bảo hiểm xã hội/bảo hiểm y tế/bảo hiểm thất nghiệp
+7. Công việc (vị trí việc làm)
+8. Mức lương
+9. Phụ cấp lương
+10. Các khoản bổ sung
+11. Chế độ nâng bậc/ nâng lương
+12. Kỳ hạn trả lương
+13. Hình thức trả lương
+14. Chế độ và phúc lợi khác"
+23,"token_overflow_appendix","Theo Phụ lục II của Thông tư 08/2026/TT-BNV, nhóm IV 'Thông tin tổng hợp (theo thời kỳ, thời điểm)' bao gồm những trường số liệu thống kê cụ thể nào về cơ cấu giới tính và độ tuổi của lao động?","Bao gồm trường số liệu 'Số lao động nữ' (STT 8) và 'Số lao động trên 35 tuổi' (STT 9).",5,"Dựa trên Phụ lục II (Kèm theo Thông tư số 08/2026/TT-BNV ngày 15 tháng 5 năm 2026 của Bộ trưởng Bộ Nội vụ), nhóm IV ""Thông tin tổng hợp (theo thời kỳ, thời điểm)"" bao gồm các trường số liệu thống kê cụ thể về cơ cấu giới tính và độ tuổi của lao động sau đây:
+
+- Số lao động nữ (Mục 8)
+- Số lao động trên 35 tuổi (Mục 9)",5,"Dựa trên tài liệu ngữ cảnh thuộc Phụ lục 2 của Thông tư 08/2026/TT-BNV (Bảng dữ liệu Khối 3), nhóm IV ""Thông tin tổng hợp (theo thời kỳ, thời điểm)"" bao gồm các trường số liệu thống kê cụ thể về cơ cấu giới tính và độ tuổi của lao động như sau:
+
+* Số lao động nữ (STT 8)
+* Số lao động trên 35 tuổi (STT 9)"
+24,"token_overflow_appendix","Theo Phụ lục IV của Thông tư 08/2026/TT-BNV, biểu mẫu báo cáo tình hình cung cấp dịch vụ giao kết hợp đồng lao động điện tử định kỳ hằng quý có các chỉ tiêu cụ thể nào đối với hợp đồng lao động chuyển đổi từ bản giấy?","Báo cáo có chỉ tiêu số 5: 'Số hợp đồng lao động điện tử được chuyển đổi từ văn bản giấy'.",5,"Dựa trên Phụ lục IV (Kèm theo Thông tư số 08/2026/TT-BNV) trong tài liệu ngữ cảnh, chỉ tiêu cụ thể trong biểu mẫu báo cáo tình hình cung cấp dịch vụ giao kết hợp đồng lao động điện tử liên quan đến hợp đồng lao động chuyển đổi từ bản giấy là:
+
+- **Số hợp đồng lao động điện tử được chuyển đổi từ văn bản giấy** (thuộc chỉ tiêu số 5 trong bảng báo cáo).",5,"Theo Phụ lục IV của Thông tư số 08/2026/TT-BNV, chỉ tiêu cụ thể đối với hợp đồng lao động điện tử được chuyển đổi từ văn bản giấy trong biểu mẫu báo cáo tình hình cung cấp dịch vụ giao kết hợp đồng lao động điện tử định kỳ hằng quý là:
+
+* **Chỉ tiêu số 5:** Số hợp đồng lao động điện tử được chuyển đổi từ văn bản giấy."
+25,"token_overflow_appendix","Theo biểu mẫu báo cáo Phụ lục IV của Thông tư 08/2026/TT-BNV, chỉ tiêu số 7 yêu cầu nhà cung cấp báo cáo thông tin thống kê gì?","Chỉ tiêu số 7 yêu cầu báo cáo: 'Số hợp đồng lao động điện tử gửi tới Nền tảng hợp đồng lao động điện tử không được cấp ID do không bảo đảm quy định'.",5,"Dựa vào tài liệu ngữ cảnh được cung cấp, theo biểu mẫu báo cáo Phụ lục IV (Kèm theo Thông tư số 08/2026/TT-BNV ngày 15 tháng 5 năm 2026 của Bộ trưởng Bộ Nội vụ), chỉ tiêu số 7 yêu cầu nhà cung cấp báo cáo thông tin thống kê về: **""Tổng số lao động làm việc trong các doanh nghiệp, hợp tác xã, cơ quan, tổ chức""**.",5,"Theo biểu mẫu báo cáo Phụ lục IV của Thông tư 08/2026/TT-BNV, chỉ tiêu số 7 yêu cầu nhà cung cấp báo cáo thông tin thống kê về: 
+
+**Số hợp đồng lao động điện tử gửi tới Nền tảng hợp đồng lao động điện tử không được cấp ID do không bảo đảm quy định.**"
+26,"token_overflow_appendix","Theo Phụ lục ban hành kèm theo Nghị định 13/2023/NĐ-CP, Mẫu số 04 là mẫu văn bản có tên gọi là gì và dùng cho hoạt động nào?","Mẫu số 04 là 'Thông báo gửi hồ sơ đánh giá tác động xử lý dữ liệu cá nhân' dùng để gửi hồ sơ đánh giá tác động xử lý dữ liệu cá nhân tới Bộ Công an.",5,"Dựa theo tài liệu ngữ cảnh được cung cấp, theo Phụ lục ban hành kèm theo Nghị định số 13/2023/NĐ-CP, Mẫu số 04 là mẫu văn bản có tên gọi là: **THÔNG BÁO GỬI HỒ SƠ ĐÁNH GIÁ TÁC ĐỘNG XỬ LÝ DỮ LIỆU CÁ NHÂN**.
+
+Mẫu văn bản này được dùng cho tổ chức, doanh nghiệp để gửi Hồ sơ đánh giá tác động xử lý dữ liệu cá nhân cho Bộ Công an (Cục An ninh mạng và phòng, chống tội phạm sử dụng công nghệ cao, Bộ Công an).",5,"Theo tài liệu được cung cấp, Mẫu số 04 thuộc Nghị định 13/2023/NĐ-CP có tên gọi là **""THÔNG BÁO GỬI HỒ SƠ ĐÁNH GIÁ TÁC ĐỘNG XỬ LÝ DỮ LIỆU CÁ NHÂN""** và được sử dụng để tổ chức, doanh nghiệp gửi **Hồ sơ đánh giá tác động xử lý dữ liệu cá nhân** đến Bộ Công an (Cục An ninh mạng và phòng, chống tội phạm sử dụng công nghệ cao)."
+27,"token_overflow_appendix","Theo Phụ lục ban hành kèm theo Nghị định 13/2023/NĐ-CP, Mẫu số 06 là mẫu văn bản dùng cho hoạt động cụ thể nào?","Mẫu số 06 là 'Hồ sơ đánh giá tác động chuyển dữ liệu cá nhân ra nước ngoài'.",5,"Dựa theo tài liệu ngữ cảnh được cung cấp, theo Phụ lục ban hành kèm theo Nghị định số 13/2023/NĐ-CP, Mẫu số 06 là mẫu văn bản dùng cho hoạt động: **Hồ sơ đánh giá tác động chuyển dữ liệu cá nhân ra nước ngoài**.",5,"Theo tài liệu được cung cấp, Mẫu số 6 (Biểu mẫu 6) là mẫu văn bản dùng cho hoạt động: **HỒ SƠ ĐÁNH GIÁ TÁC ĐỘNG CHUYỂN DỮ LIỆU CÁ NHÂN RA NƯỚC NGOÀI**."
+28,"token_overflow_appendix","Theo Phụ lục của Quyết định 146/QĐ-TTg, cơ quan chủ trì thực hiện nhiệm vụ 'Xây dựng và ban hành cơ chế, chính sách thu hút các giảng viên giỏi tham gia giảng dạy về chuyển đổi số, công nghệ số tại các cơ sở giáo dục' là bộ ngành nào và thời gian thực hiện trong giai đoạn nào?","Cơ quan chủ trì là Bộ Giáo dục và Đào tạo, thời gian thực hiện là từ năm 2022 - 2025.",5,"Dựa trên tài liệu được cung cấp, cơ quan chủ trì thực hiện nhiệm vụ ""Xây dựng và ban hành cơ chế, chính sách thu hút các giảng viên giỏi tham gia giảng dạy về chuyển đổi số, công nghệ số tại các cơ sở giáo dục"" là **Bộ Giáo dục và Đào tạo** và thời gian thực hiện trong giai đoạn **2022 - 2025**.",5,"Theo Phụ lục của Quyết định 146/QĐ-TTg, cơ quan chủ trì thực hiện nhiệm vụ ""Xây dựng và ban hành cơ chế, chính sách thu hút các giảng viên giỏi tham gia giảng dạy về chuyển đổi số, công nghệ số tại các cơ sở giáo dục"" là **Bộ Giáo dục và Đào tạo** và thời gian thực hiện trong giai đoạn **2022 - 2025**."
+29,"token_overflow_appendix","Theo Phụ lục ban hành kèm theo Quyết định 146/QĐ-TTg, đơn vị nào chủ trì nhiệm vụ 'Xây dựng Cổng thông tin điện tử chính thức về Chương trình chuyển đổi số quốc gia tích hợp trợ lý ảo tự động trả lời...' và thời gian hoàn thành theo kế hoạch là năm nào?","Đơn vị chủ trì là Bộ Thông tin và Truyền thông, thời gian thực hiện từ 2022 - 2023.",5,"Dựa trên tài liệu được cung cấp, đơn vị chủ trì nhiệm vụ ""Xây dựng Cổng thông tin điện tử chính thức về Chương trình chuyển đổi số quốc gia tích hợp trợ lý ảo tự động trả lời cơ quan, tổ chức, người dân, doanh nghiệp các nội dung liên quan đến chuyển đổi số; sử dụng công nghệ trí tuệ (AI), hệ thống tương tác tự động (chatbot) để thực hiện tuyên truyền tự động"" là **Bộ Thông tin và Truyền thông**. 
+
+Thời gian thực hiện theo kế hoạch là **2022 - 2023**.",5,"Dựa theo các đoạn tài liệu ngữ cảnh được cung cấp, đơn vị chủ trì nhiệm vụ ""Xây dựng Cổng thông tin điện tử chính thức về Chương trình chuyển đổi số quốc gia tích hợp trợ lý ảo tự động trả lời cơ quan, tổ chức, người dân, doanh nghiệp các nội dung liên quan đến chuyển đổi số; sử dụng công nghệ trí tuệ (AI), hệ thống tương tác tự động (chatbot) để thực hiện tuyên truyền tự động"" là:
+
+* **Cơ quan chủ trì:** Bộ Thông tin và Truyền thông
+* **Thời gian thực hiện (theo kế hoạch):** 2022 - 2023"
+30,"token_overflow_appendix","Theo Phụ lục ban hành kèm theo Quyết định số 146/QĐ-TTg, cơ quan nào chủ trì thực hiện nhiệm vụ 'Xây dựng Cổng thông tin điện tử chính thức về Chương trình chuyển đổi số quốc gia tích hợp trợ lý ảo tự động trả lời...' và thời gian thực hiện theo kế hoạch là giai đoạn nào?","Cơ quan chủ trì là Bộ Thông tin và Truyền thông, thời gian thực hiện theo kế hoạch là giai đoạn 2022 - 2023.",5,"Dựa trên các tài liệu ngữ cảnh được cung cấp, cơ quan chủ trì thực hiện nhiệm vụ ""Xây dựng Cổng thông tin điện tử chính thức về Chương trình chuyển đổi số quốc gia tích hợp trợ lý ảo tự động trả lời cơ quan, tổ chức, người dân, doanh nghiệp các nội dung liên quan đến chuyển đổi số; sử dụng công nghệ trí tuệ (AI), hệ thống tương tác tự động (chatbot) để thực hiện tuyên truyền tự động"" là **Bộ Thông tin và Truyền thông**. 
+
+Thời gian thực hiện theo kế hoạch là giai đoạn **2022 - 2023**.",5,"Dựa trên các đoạn tài liệu ngữ cảnh được cung cấp, thông tin về nhiệm vụ ""Xây dựng Cổng thông tin điện tử chính thức về Chương trình chuyển đổi số quốc gia tích hợp trợ lý ảo tự động trả lời cơ quan, tổ chức, người dân, doanh nghiệp các nội dung liên quan đến chuyển đổi số; sử dụng công nghệ trí tuệ (AI), hệ thống tương tác tự động (chatbot) để thực hiện tuyên truyền tự động"" là:
+
+* **Cơ quan chủ trì:** Bộ Thông tin và Truyền thông
+* **Thời gian thực hiện:** 2022 - 2023"
+31,"token_overflow_appendix","Theo Phụ lục II ban hành kèm theo Nghị quyết số 71/NQ-CP, đối với nhiệm vụ 'Xây dựng, ban hành Đề án đánh giá mức độ hoàn thành nhiệm vụ chuyển đổi số của cơ quan nhà nước, người đứng đầu...', bộ ngành nào chịu trách nhiệm chủ trì thực hiện và thời hạn hoàn thành là khi nào?","Cơ quan chủ trì thực hiện nhiệm vụ này là Bộ Nội vụ, và thời hạn hoàn thành theo kế hoạch là Tháng 5/2025.",5,"Dựa trên tài liệu được cung cấp, đối với nhiệm vụ ""Xây dựng, ban hành Đề án đánh giá mức độ hoàn thành nhiệm vụ chuyển đổi số của cơ quan nhà nước, người đứng đầu và cán bộ, công chức, viên chức trong cơ quan nhà nước"":
+
+- **Bộ ngành chịu trách nhiệm chủ trì thực hiện:** Bộ Nội vụ
+- **Thời hạn hoàn thành:** Tháng 5/2025",5,"Tài liệu được cung cấp không đủ thông tin để trả lời câu hỏi này"
+32,"token_overflow_appendix","Theo Phụ lục II ban hành kèm theo Nghị quyết số 71/NQ-CP, đối với nhiệm vụ 'Chỉ đạo tập trung nghiên cứu và phát triển công nghệ lõi, sản phẩm chip chuyên dụng đột phá thế hệ mới...', cơ quan nào chịu trách nhiệm chủ trì thực hiện và thời hạn hoàn thành là khi nào?","Cơ quan chủ trì thực hiện nhiệm vụ này là Bộ Khoa học và Công nghệ, và thời hạn hoàn thành theo kế hoạch là Tháng 12/2025.",5,"Dựa trên tài liệu được cung cấp, đối với nhiệm vụ tập trung nghiên cứu và phát triển công nghệ lõi, sản phẩm chip chuyên dụng đột phá thế hệ mới:
+
+* **Cơ quan chủ trì:** Bộ Khoa học và Công nghệ
+* **Thời gian hoàn thành:** Tháng 12/2025",5,"Dựa trên tài liệu được cung cấp, đối với nhiệm vụ ""Chỉ đạo tập trung nghiên cứu và phát triển công nghệ lõi, sản phẩm chip chuyên dụng đột phá thế hệ mới thông qua đầu tư vào các trung tâm nghiên cứu công nghệ lõi về bán dẫn, tập trung vào các lĩnh vực như chip AI, chip IoT; có cơ chế hỗ trợ cùng chia sẻ, dùng chung một số cơ sở hạ tầng phòng thí nghiệm, cơ sở nghiên cứu"" (Số thứ tự 122):
+
+- **Cơ quan chủ trì:** Bộ Khoa học và Công nghệ
+- **Thời gian hoàn thành:** Tháng 12/2025"
+33,"token_overflow_appendix","Theo Phụ lục II của Nghị quyết số 71/NQ-CP, đơn vị nào chủ trì nhiệm vụ 'Xây dựng, ban hành Đề án đánh giá mức độ hoàn thành nhiệm vụ chuyển đổi số của cơ quan nhà nước, người đứng đầu và cán bộ, công chức, viên chức trong cơ quan nhà nước' và thời hạn hoàn thành là khi nào?","Cơ quan chủ trì là Bộ Nội vụ, thời gian hoàn thành là Tháng 5/2025.",5,"Dựa trên tài liệu được cung cấp, đơn vị chủ trì nhiệm vụ ""Xây dựng, ban hành Đề án đánh giá mức độ hoàn thành nhiệm vụ chuyển đổi số của cơ quan nhà nước, người đứng đầu và cán bộ, công chức, viên chức trong cơ quan nhà nước"" là **Bộ Nội vụ**, và thời hạn hoàn thành là **Tháng 5/2025**.",5,"Theo Phụ lục II của Nghị quyết số 71/NQ-CP, đơn vị chủ trì nhiệm vụ ""Xây dựng, ban hành Đề án đánh giá mức độ hoàn thành nhiệm vụ chuyển đổi số của cơ quan nhà nước, người đứng đầu và cán bộ, công chức, viên chức trong cơ quan nhà nước"" là **Bộ Nội vụ** (phối hợp với các bộ, ngành, địa phương). 
+
+Thời hạn hoàn thành là: **Tháng 5/2025**."
+34,"token_overflow_appendix","Theo Phụ lục II của Nghị quyết số 71/NQ-CP, cơ quan nào chủ trì và phối hợp để 'Chỉ đạo tập trung nghiên cứu và phát triển công nghệ lõi, sản phẩm chip chuyên dụng đột phá thế hệ mới thông qua đầu tư vào các trung tâm nghiên cứu công nghệ lõi về bán dẫn...'?","Cơ quan chủ trì là Bộ Khoa học và Công nghệ, cơ quan phối hợp là các bộ, ngành liên quan.",5,"Tài liệu được cung cấp không đủ thông tin để trả lời câu hỏi này (tài liệu không đề cập đến ""Phụ lục II của Nghị quyết số 71/NQ-CP"").",5,"Dựa theo Phụ lục II của Nghị quyết số 71/NQ-CP (nội dung chi tiết tại mục nhiệm vụ số 122), thông tin về cơ quan chủ trì và cơ quan phối hợp như sau:
+
+* **Cơ quan chủ trì:** Bộ Khoa học và Công nghệ
+* **Cơ quan phối hợp:** Các bộ, ngành liên quan"
+35,"token_overflow_appendix","Theo Phụ lục của Quyết định 433/QĐ-TTg, cơ quan nào được phân công chủ trì thực hiện nhiệm vụ 'Nghiên cứu, sửa đổi, bổ sung các quy định của Luật Hỗ trợ doanh nghiệp nhỏ và vừa năm 2017 và các văn bản hướng dẫn' và thời hạn hoàn thành việc trình Quốc hội dự thảo Luật là khi nào?","Cơ quan chủ trì là Bộ Tài chính, thời hạn hoàn thành việc trình Quốc hội dự thảo Luật Hỗ trợ doanh nghiệp nhỏ và vừa sửa đổi là Tháng 10/2026.",5,"Dựa trên các tài liệu ngữ cảnh được cung cấp, cơ quan được phân công chủ trì thực hiện nhiệm vụ ""Nghiên cứu, sửa đổi, bổ sung các quy định của Luật Hỗ trợ doanh nghiệp nhỏ và vừa năm 2017 và các văn bản hướng dẫn"" là **Bộ Tài chính**. 
+
+Thời hạn hoàn thành việc trình Quốc hội dự thảo Luật Hỗ trợ doanh nghiệp nhỏ và vừa sửa đổi là **Tháng 10/2026**.",5,"Dựa trên tài liệu ngữ cảnh được cung cấp, thông tin chi tiết về nhiệm vụ ""Nghiên cứu, sửa đổi, bổ sung các quy định của Luật Hỗ trợ doanh nghiệp nhỏ và vừa năm 2017 và các văn bản hướng dẫn"" như sau:
+
+* **Cơ quan chủ trì:** Bộ Tài chính
+* **Thời hạn hoàn thành việc trình Quốc hội dự thảo Luật Hỗ trợ doanh nghiệp nhỏ và vừa sửa đổi:** Tháng 10/2026."
+36,"token_overflow_appendix","Theo Phụ lục của Quyết định 433/QĐ-TTg, chỉ tiêu '100% các khu công nghiệp, khu công nghệ cao, khu công nghệ số tập trung, trung tâm nghiên cứu phát triển, khu đổi mới sáng tạo có dịch vụ di động 5G' thuộc nhóm nhiệm vụ nào và thời gian thực hiện cụ thể là bao lâu?","Thuộc nhóm nhiệm vụ II (Phát triển hạ tầng hỗ trợ chuyển đổi số doanh nghiệp nhỏ và vừa), nhiệm vụ số 1. Thời gian thực hiện là năm 2026-2030.",5,"Dựa trên các tài liệu ngữ cảnh được cung cấp, chỉ tiêu ""100% các khu công nghiệp, khu công nghệ cao, khu công nghệ số tập trung, trung tâm nghiên cứu phát triển, khu đổi mới sáng tạo có dịch vụ di động 5G đáp ứng yêu cầu sản xuất thông minh, tự động hóa, Internet vạn vật vật công nghiệp (IIoT), rô-bốt, trí tuệ nhân tạo và hệ thống điều khiển thời gian thực bảo đảm độ trễ thấp, độ tin cậy cao"" thuộc nhóm nhiệm vụ:
+
+* **Nội dung nhiệm vụ:** Chỉ đạo việc phát triển hạ tầng băng rộng, 5G tại khu công nghiệp, khu công nghệ cao, khu công nghệ số tập trung, trung tâm nghiên cứu phát triển, khu đổi mới sáng tạo; Đẩy mạnh triển khai dịch vụ viễn thông công ích, thu hẹp khoảng cách số giữa các vùng, miền (do Bộ Khoa học và Công nghệ chủ trì, phối hợp với các bộ, ngành, địa phương và các cơ quan, doanh nghiệp có liên quan).
+* **Thời gian thực hiện cụ thể:** Năm 2026-2030.",5,"Dựa trên Phụ lục 1 của Quyết định số 433/QĐ-TTg, chỉ tiêu ""100% các khu công nghiệp, khu công nghệ cao, khu công nghệ số tập trung, trung tâm nghiên cứu phát triển, khu đổi mới sáng tạo có dịch vụ di động 5G..."" thuộc các nội dung sau:
+
+- **Nhóm nhiệm vụ:** Phát triển hạ tầng hỗ trợ chuyển đổi số doanh nghiệp nhỏ và vừa (Cụ thể là nhiệm vụ số 1: *""Chỉ đạo việc phát triển hạ tầng băng rộng, 5G tại khu công nghiệp, khu công nghệ cao, khu công nghệ số tập trung, trung tâm nghiên cứu phát triển, khu đổi mới sáng tạo; Đẩy mạnh triển khai dịch vụ viễn thông công ích, thu hẹp khoảng cách số giữa các vùng, miền""* do Bộ Khoa học và Công nghệ chủ trì).
+- **Thời hạn hoàn thành:** Năm 2026-2030."
+37,"token_overflow_appendix","Theo Phụ lục của Quyết định 433/QĐ-TTg, cơ quan nào chủ trì và phối hợp xây dựng 'Bộ tiêu chí đánh giá mức độ chuyển đổi số cơ bản, gắn với chuyển đổi xanh và công cụ đánh giá' cho doanh nghiệp nhỏ và vừa, và thời hạn hoàn thành là khi nào?","Cơ quan chủ trì là Bộ Tài chính, cơ quan phối hợp là Bộ Khoa học và Công nghệ. Thời hạn hoàn thành là Tháng 12/2026.",5,"Dựa trên tài liệu được cung cấp, việc xây dựng và triển khai các công cụ hỗ trợ doanh nghiệp nhỏ và vừa đánh giá mức độ chuyển đổi số theo Bộ tiêu chí đánh giá mức độ chuyển đổi số cơ bản, gắn với chuyển đổi xanh có thông tin phân công như sau:
+
+* **Cơ quan chủ trì:** Bộ Tài chính
+* **Cơ quan phối hợp:** Bộ Khoa học và Công nghệ
+* **Thời hạn hoàn thành (có sản phẩm):** Tháng 12/2026.",5,"Dựa theo Phụ lục của Quyết định 433/QĐ-TTg, thông tin chi tiết về việc xây dựng ""Bộ tiêu chí đánh giá mức độ chuyển đổi số cơ bản, gắn với chuyển đổi xanh và công cụ đánh giá"" cho doanh nghiệp nhỏ và vừa như sau:
+
+- **Cơ quan chủ trì:** Bộ Tài chính
+- **Cơ quan phối hợp:** Bộ Khoa học và Công nghệ
+- **Thời hạn hoàn thành:** 
+  - Tháng 12/2026 (đối với việc có Bộ tiêu chí và công cụ đánh giá).
+  - Năm 2027-2030 (đối với việc cập nhật, sửa đổi Bộ Tiêu chí nếu cần; duy trì vận hành công cụ đánh giá và tổ chức hướng dẫn đánh giá)."
+38,"token_overflow_appendix","Theo Phụ lục I của Chương trình Đề án 06 giai đoạn 2026-2030 ban hành kèm theo Quyết định số 826/QĐ-TTg, mục tiêu về thứ hạng chỉ số phát triển Chính phủ điện tử cụ thể cho năm 2026 và năm 2030 so với năm 2025 là bao nhiêu?","Mục tiêu năm 2026 là tăng 10 bậc, đứng thứ 65/193; mục tiêu năm 2030 là tăng 21 bậc, đứng thứ 50/193.",5,"Dựa trên tài liệu được cung cấp, mục tiêu về thứ hạng chỉ số phát triển Chính phủ điện tử so với năm 2025 cụ thể cho năm 2026 và năm 2030 như sau:
+
+* **Năm 2026:** Tăng 10 bậc (Đứng thứ 65/193).
+* **Năm 2030:** Tăng 21 bậc (Đứng thứ 50/193).",5,"Theo Phụ lục I của Chương trình Đề án 06 giai đoạn 2026-2030 (ban hành kèm theo Quyết định số 826/QĐ-TTg), mục tiêu về thứ hạng chỉ số phát triển Chính phủ điện tử so với năm 2025 cụ thể như sau:
+
+* **Năm 2026:** Tăng 10 bậc, đứng thứ 65/193.
+* **Năm 2030:** Tăng 21 bậc, đứng thứ 50/193."
+39,"token_overflow_appendix","Theo Phụ lục I của Chương trình Đề án 06 giai đoạn 2026-2030 ban hành kèm theo Quyết định số 826/QĐ-TTg, chỉ tiêu 'Cấp tài khoản định danh điện tử cho người nước ngoài' vào năm 2026 và năm 2030 đặt mục tiêu là bao nhiêu tài khoản?","Mục tiêu năm 2026 là đạt từ 80.000 tài khoản trở lên; mục tiêu năm 2030 là đạt từ 100.000 tài khoản trở lên.",5,"Tài liệu được cung cấp không đủ thông tin để trả lời câu hỏi này.",5,"Dựa trên Phụ lục I của Chương trình Đề án 06 giai đoạn 2026 - 2030 (ban hành kèm theo Quyết định số 826/QĐ-TTg), chỉ tiêu ""Cấp tài khoản định danh điện tử cho người nước ngoài"" đặt mục tiêu như sau:
+
+* **Năm 2026:** $\geq 80.000$ tài khoản
+* **Năm 2030:** $\geq 100.000$ tài khoản"
+40,"token_overflow_appendix","Theo Phụ lục II của Chương trình Đề án 06 giai đoạn 2026-2030 ban hành kèm theo Quyết định số 826/QĐ-TTg, cơ quan nào chủ trì thực hiện nhiệm vụ 'Trình cấp có thẩm quyền ban hành luật sửa đổi Luật Xử lý vi phạm hành chính' và thời gian thực hiện dự kiến là khi nào?","Cơ quan chủ trì là Bộ Công an, thời gian thực hiện dự kiến là Tháng 12/2026.",5,"Dựa trên tài liệu được cung cấp, cơ quan chủ trì và thời gian thực hiện nhiệm vụ ""Trình cấp có thẩm quyền ban hành luật sửa đổi Luật Xử lý vi phạm hành chính"" là:
+
+* **Cơ quan chủ trì:** Bộ Công an (cơ quan phối hợp là Văn phòng Chính phủ, Bộ Tư pháp).
+* **Thời gian thực hiện:** Tháng 12/2026.",5,"Theo Phụ lục II của Chương trình Đề án 06 giai đoạn 2026-2030 ban hành kèm theo Quyết định số 826/QĐ-TTg, thông tin chi tiết về nhiệm vụ 'Trình cấp có thẩm quyền ban hành luật sửa đổi Luật Xử lý vi phạm hành chính' như sau:
+
+- **Cơ quan chủ trì:** Bộ Công an
+- **Thời gian thực hiện dự kiến:** Tháng 12/2026"
+41,"token_overflow_appendix","Theo Phụ lục của Quyết định 982/QĐ-TTg, cơ quan nào chủ trì đề xuất chính sách ưu đãi thuế thu nhập doanh nghiệp cho phép tính chi phí mở rộng thị trường bằng 200% chi phí thực tế (tối đa 3 tỷ đồng/năm/doanh nghiệp) và thời gian thực hiện theo kế hoạch là khi nào?","Cơ quan chủ trì là Bộ Tài chính, thời gian thực hiện là Quý III/2026.",5,"Dựa trên tài liệu được cung cấp, đối với nhiệm vụ nghiên cứu, đề xuất cấp có thẩm quyền ban hành chính sách ưu đãi thuế thu nhập doanh nghiệp (cho phép tính vào chi phí được trừ khi xác định thu nhập chịu thuế đối với các khoản chi phục vụ nghiên cứu thị trường, xúc tiến thương mại, phát triển khách hàng và mở rộng thị trường quốc tế theo hướng chi phí cho hoạt động tiếp cận và mở rộng thị trường quốc tế bằng 200% chi phí thực tế của hoạt động, tối đa 3 tỷ đồng/năm/doanh nghiệp):
+
+- **Cơ quan chủ trì:** Bộ Tài chính.
+- **Thời gian thực hiện:** Quý III/2026.",5,"Dựa trên Phụ lục của Quyết định 982/QĐ-TTg, thông tin chi tiết về nhiệm vụ trên là:
+
+* **Cơ quan chủ trì:** Bộ Tài chính (phối hợp với Bộ Khoa học và Công nghệ, Cơ quan, tổ chức và doanh nghiệp liên quan).
+* **Thời gian thực hiện:** Quý III/2026."
+42,"token_overflow_appendix","Theo Phụ lục của Quyết định 982/QĐ-TTg, cơ quan nào chủ trì xây dựng đề xuất chính sách hỗ trợ doanh nghiệp công nghệ số Việt Nam 50% chi phí hợp lý khi mở rộng thị trường mới ra nước ngoài (tối đa 2 tỷ đồng/doanh nghiệp/thị trường mới) và thời hạn hoàn thành theo kế hoạch là khi nào?","Cơ quan chủ trì là Bộ Tài chính, thời gian thực hiện là Quý IV/2026.",5,"Dựa trên tài liệu được cung cấp, cơ quan chủ trì và thời hạn hoàn thành theo kế hoạch đối với nhiệm vụ này là:
+
+* **Cơ quan chủ trì:** Bộ Tài chính (phối hợp với Bộ Khoa học và Công nghệ, cùng các cơ quan, tổ chức và doanh nghiệp liên quan).
+* **Thời gian thực hiện (Thời hạn hoàn thành):** Quý IV/2026.",5,"Dựa vào các tài liệu được cung cấp trong Quyết định số 982/QĐ-TTg (cụ thể tại Phụ lục 1, nhiệm vụ 1.7), thông tin chi tiết về cơ quan chủ trì và thời hạn thực hiện là:
+
+* **Cơ quan chủ trì:** Bộ Tài chính (phối hợp với Bộ Khoa học và Công nghệ cùng các cơ quan, tổ chức, doanh nghiệp liên quan).
+* **Thời gian thực hiện:** Quý IV/2026."
+43,"table_semantics","Theo bảng quan hệ phụ thuộc các giải pháp của ngành 'Logistics' trong Phụ lục 3 của Quyết định 1567/QĐ-BKHCN, giải pháp 'Cảnh báo chậm trễ giao hàng (ETA Alerts)' phụ thuộc vào giải pháp nào và lý do phụ thuộc cụ thể là gì?","Giải pháp 'Cảnh báo chậm trễ giao hàng (ETA Alerts)' phụ thuộc vào giải pháp 'Theo dõi trạng thái lô hàng bằng GPS, RFID' vì lý do: Cảnh báo giao hàng ETA dựa trên dữ liệu vị trí thực tế của lô hàng.",5,"Dựa trên các tài liệu ngữ cảnh được cung cấp, giải pháp ""Cảnh báo chậm trễ giao hàng (ETA Alerts)"" phụ thuộc vào giải pháp và có lý do cụ thể như sau:
+
+* **Phụ thuộc vào:** Theo dõi trạng thái lô hàng bằng GPS, RFID
+* **Lý do phụ thuộc cụ thể:** Cảnh báo giao hàng ETA dựa trên dữ liệu vị trí thực tế của lô hàng.",5,"Dựa trên Phụ lục 3 của Quyết định 1567/QĐ-BKHCN đối với ngành 'Logistics', giải pháp **'Cảnh báo chậm trễ giao hàng (ETA Alerts)'** có các thông tin về phụ thuộc như sau:
+
+- **Phụ thuộc vào giải pháp:** Theo dõi trạng thái lô hàng bằng GPS, RFID
+- **Lý do phụ thuộc:** Cảnh báo giao hàng ETA dựa trên dữ liệu vị trí thực tế của lô hàng."
+44,"table_semantics","Theo bảng quan hệ phụ thuộc các giải pháp của ngành 'Dược phẩm' trong Phụ lục 3 của Quyết định 1567/QĐ-BKHCN, giải pháp 'Hệ thống cảnh báo hạn dùng thuốc' phụ thuộc vào giải pháp nào và lý do phụ thuộc cụ thể là gì?","Giải pháp 'Hệ thống cảnh báo hạn dùng thuốc' phụ thuộc vào giải pháp 'Quản lý, dự báo tồn kho theo AI' vì lý do: Cảnh báo hạn dùng thuốc cần thông tin lô hàng và tồn kho.",5,"Dựa trên tài liệu được cung cấp, đối với ngành Dược phẩm:
+
+- **Giải pháp phụ thuộc:** Hệ thống cảnh báo hạn dùng thuốc
+- **Phụ thuộc vào giải pháp:** Quản lý, dự báo tồn kho theo AI
+- **Lý do phụ thuộc:** Cảnh báo hạn dùng thuốc cần thông tin lô hàng và tồn kho.",5,"Dựa trên tài liệu được cung cấp, đối với ngành **Dược phẩm**, giải pháp **""Hệ thống cảnh báo hạn dùng thuốc""**:
+
+* **Phụ thuộc vào giải pháp:** Quản lý, dự báo tồn kho theo AI
+* **Lý do phụ thuộc cụ thể:** Cảnh báo hạn dùng thuốc cần thông tin lô hàng và tồn kho."
+45,"table_semantics","Theo bảng quan hệ phụ thuộc các giải pháp của ngành 'Ăn uống, nhà hàng' trong Phụ lục 3 của Quyết định 1567/QĐ-BKHCN, giải pháp 'Hệ thống quản lý chi phí nguyên liệu và định - Mức món ăn' phụ thuộc vào giải pháp nào và lý do phụ thuộc cụ thể là gì?","Giải pháp 'Hệ thống quản lý chi phí nguyên liệu và định - Mức món ăn' phụ thuộc vào giải pháp 'Quản lý kho nguyên liệu' vì lý do: Định - Mức món ăn phụ thuộc dữ liệu tồn kho và nguyên liệu.",5,"Dựa trên tài liệu được cung cấp, đối với giải pháp ""Hệ thống quản lý chi phí nguyên liệu và định - Mức món ăn"":
+
+- **Phụ thuộc vào giải pháp:** Quản lý kho nguyên liệu.
+- **Lý do phụ thuộc:** Định - Mức món ăn phụ thuộc dữ liệu tồn kho và nguyên liệu.",5,"Dựa vào tài liệu ngữ cảnh được cung cấp (thuộc Quyết định 1567/QĐ-BKHCN), giải pháp **'Hệ thống quản lý chi phí nguyên liệu và định - Mức món ăn'** có thông tin phụ thuộc như sau:
+
+* **Phụ thuộc vào giải pháp:** Quản lý kho nguyên liệu
+* **Lý do phụ thuộc cụ thể:** Định - Mức món ăn phụ thuộc dữ liệu tồn kho và nguyên liệu."
+46,"table_semantics","Theo bảng quan hệ phụ thuộc các giải pháp của ngành 'Nông nghiệp và Chế biến nông sản' trong Phụ lục 3 của Quyết định 1567/QĐ-BKHCN, giải pháp 'Hệ thống quản lý truy xuất nguồn gốc' phụ thuộc vào giải pháp nào và lý do phụ thuộc cụ thể là gì?","Giải pháp 'Hệ thống quản lý truy xuất nguồn gốc' phụ thuộc vào giải pháp 'Phần mềm quản lý trang trại/ vùng trồng/ vật nuôi' vì lý do: Truy xuất nguồn gốc cần dữ liệu vùng trồng/vật nuôi.",5,"Dựa trên các tài liệu ngữ cảnh được cung cấp, giải pháp **'Hệ thống quản lý truy xuất nguồn gốc'** phụ thuộc vào giải pháp và có lý do cụ thể như sau:
+
+* **Giải pháp phụ thuộc vào:** Phần mềm quản lý trang trại/ vùng trồng/ vật nuôi
+* **Lý do phụ thuộc cụ thể:** Truy xuất nguồn gốc cần dữ liệu vùng trồng/vật nuôi.",5,"Dựa trên tài liệu được cung cấp (thuộc lĩnh vực Nông nghiệp), giải pháp **'Hệ thống quản lý truy xuất nguồn gốc'** (STT 5, nhóm Quản lý vận hành) có các thông tin phụ thuộc như sau:
+
+* **Phụ thuộc vào giải pháp:** Phần mềm quản lý trang trại/ vùng trồng/ vật nuôi
+* **Lý do phụ thuộc cụ thể:** Truy xuất nguồn gốc cần dữ liệu vùng trồng/vật nuôi."
+47,"table_semantics","Theo bảng quan hệ phụ thuộc các giải pháp của ngành 'Bất động sản' trong Phụ lục 3 của Quyết định 1567/QĐ-BKHCN, giải pháp 'Phân tích hành vi, nhu cầu từ dữ liệu (data-driven insights)' phụ thuộc vào giải pháp nào và lý do phụ thuộc cụ thể là gì?","Giải pháp 'Phân tích hành vi, nhu cầu từ dữ liệu (data-driven insights)' phụ thuộc vào giải pháp 'Quản lý khách hàng CRM (tracking - chăm sóc - phân loại)' vì lý do: Cần dữ liệu từ CRM để phân tích.",5,"Dựa vào tài liệu ngữ cảnh được cung cấp, đối với ngành Bất động sản, giải pháp **'Phân tích hành vi, nhu cầu từ dữ liệu (data-driven insights)'** thuộc nhóm giải pháp *Quản trị điều hành* có thông tin phụ thuộc cụ thể như sau:
+
+* **Phụ thuộc vào:** Quản lý khách hàng CRM (tracking - chăm sóc - phân loại).
+* **Lý do phụ thuộc:** Cần dữ liệu từ CRM để phân tích.",5,"Theo bảng quan hệ phụ thuộc các giải pháp của ngành 'Bất động sản' trong Phụ lục 3 của Quyết định 1567/QĐ-BKHCN, giải pháp **'Phân tích hành vi, nhu cầu từ dữ liệu (data-driven insights)'**:
+
+* **Phụ thuộc vào giải pháp:** Quản lý khách hàng CRM (tracking - chăm sóc - phân loại)
+* **Lý do phụ thuộc cụ thể:** Cần dữ liệu từ CRM để phân tích"
+48,"table_semantics","Theo bảng quan hệ phụ thuộc các giải pháp của ngành 'Sắt thép' trong Phụ lục 3 của Quyết định 1567/QĐ-BKHCN, giải pháp 'Quản lý kho bằng mã vạch' phụ thuộc vào giải pháp nào?","Giải pháp 'Quản lý kho bằng mã vạch' phụ thuộc vào giải pháp 'Sử dụng thiết bị handheld/mobile apps' vì thiết bị handheld được dùng để quét mã vạch trong kho.",5,"Dựa trên tài liệu được cung cấp, đối với ngành ""Sắt thép"":
+
+Giải pháp ""Quản lý kho bằng mã vạch"" phụ thuộc vào: **Sử dụng thiết bị handheld/mobile apps**. 
+Lý do phụ thuộc: Thiết bị handheld được dùng để quét mã vạch trong kho.",5,"Dựa vào bảng quan hệ phụ thuộc các giải pháp của ngành 'Sắt thép' trong Phụ lục 3 của Quyết định 1567/QĐ-BKHCN, giải pháp **'Quản lý kho bằng mã vạch'** phụ thuộc vào giải pháp:
+
+* **Sử dụng thiết bị handheld/mobile apps**
+
+*Lý do phụ thuộc:* Thiết bị handheld được dùng để quét mã vạch trong kho."
+49,"table_semantics","Theo bảng quan hệ phụ thuộc giải pháp ngành 'Sắt thép' trong Phụ lục 3 của Quyết định 1567/QĐ-BKHCN, giải pháp 'Kết nối trạm cân, cân treo' phụ thuộc vào giải pháp nào?","Phụ thuộc vào giải pháp 'Quản lý kho bằng mã vạch' vì dữ liệu cân phải đồng bộ với quản lý kho để cập nhật tồn kho chính xác.",5,"Dựa trên tài liệu được cung cấp, giải pháp 'Kết nối trạm cân, cân treo' (thuộc ngành Sắt thép) phụ thuộc vào giải pháp **Quản lý kho bằng mã vạch**. 
+
+Lý do phụ thuộc: Dữ liệu cân phải đồng bộ với quản lý kho để cập nhật tồn kho chính xác.",5,"Dựa trên tài liệu ngữ cảnh được cung cấp về ngành 'Sắt thép' trong Phụ lục 3 của Quyết định 1567/QĐ-BKHCN, giải pháp **'Kết nối trạm cân, cân treo'** (thuộc nhóm giải pháp Quản lý vận hành) phụ thuộc vào giải pháp:
+
+* **Quản lý kho bằng mã vạch**
+
+*Lý do phụ thuộc:* Dữ liệu cân phải đồng bộ với quản lý kho để cập nhật tồn kho chính xác."
+50,"table_semantics","Theo bảng quan hệ phụ thuộc giải pháp ngành 'Sắt thép' trong Phụ lục 3 của Quyết định 1567/QĐ-BKHCN, giải pháp 'Tra cứu, xác thực nguồn gốc sản phẩm' phụ thuộc vào giải pháp nào?","Phụ thuộc vào giải pháp 'Quản lý kho bằng mã vạch' vì thông tin nguồn gốc sản phẩm được gắn với mã vạch trong kho.",5,"Dựa trên các tài liệu ngữ cảnh được cung cấp, không có thông tin nào nhắc đến giải pháp 'Tra cứu, xác thực nguồn gốc sản phẩm' hoặc bảng quan hệ phụ thuộc của giải pháp này trong ngành 'Sắt thép'. 
+
+Do đó, tài liệu được cung cấp không đủ thông tin để trả lời câu hỏi này.",5,"Theo bảng quan hệ phụ thuộc giải pháp ngành 'Sắt thép' trong Phụ lục 3 của Quyết định 1567/QĐ-BKHCN, giải pháp 'Tra cứu, xác thực nguồn gốc sản phẩm' phụ thuộc vào giải pháp **Quản lý kho bằng mã vạch**."
+51,"table_semantics","Theo bảng quan hệ phụ thuộc giải pháp ngành 'Sắt thép' trong Phụ lục 3 của Quyết định 1567/QĐ-BKHCN, giải pháp 'Phần mềm kế toán' phụ thuộc vào giải pháp nào?","Phụ thuộc vào giải pháp 'Đặt hàng qua website hoặc ứng dụng' vì phần mềm kế toán cần dữ liệu giao dịch từ hệ thống đặt hàng để ghi sổ.",5,"Dựa trên tài liệu được cung cấp, không có thông tin về việc giải pháp 'Phần mềm kế toán' trong ngành 'Sắt thép' phụ thuộc vào giải pháp nào (tài liệu chỉ đề cập đến các giải pháp: Quản lý kho bằng mã vạch, Đặt hàng qua website hoặc ứng dụng, và Thanh toán không dùng tiền mặt cho ngành Sắt thép). 
+
+Do đó, tài liệu được cung cấp không đủ thông tin để trả lời câu hỏi này.",5,"Theo bảng quan hệ phụ thuộc giải pháp ngành 'Sắt thép' trong Phụ lục 3 của Quyết định 1567/QĐ-BKHCN, giải pháp 'Phần mềm kế toán' phụ thuộc vào giải pháp **Đặt hàng qua website hoặc ứng dụng**. 
+
+*Lý do phụ thuộc:* Phần mềm kế toán cần dữ liệu giao dịch từ hệ thống đặt hàng để ghi sổ."
+52,"table_semantics","Theo bảng quan hệ phụ thuộc giải pháp ngành 'Sắt thép' trong Phụ lục 3 của Quyết định 1567/QĐ-BKHCN, giải pháp 'Dự báo kinh doanh tự động' phụ thuộc vào giải pháp nào?","Phụ thuộc vào giải pháp 'CRM - Quản lý khách hàng' vì dự báo kinh doanh cần dữ liệu hành vi và lịch sử từ CRM để phân tích xu hướng.",5,"Tài liệu được cung cấp không đủ thông tin để trả lời câu hỏi này",5,"Dựa trên tài liệu được cung cấp, đối với ngành 'Sắt thép', giải pháp 'Dự báo kinh doanh tự động' phụ thuộc vào giải pháp: **CRM - Quản lý khách hàng**. 
+
+Lý do phụ thuộc: Dự báo kinh doanh cần dữ liệu hành vi và lịch sử từ CRM để phân tích xu hướng."
+53,"table_semantics","Theo bảng quan hệ phụ thuộc các giải pháp của ngành 'Du lịch – lữ hành' trong Phụ lục 3 của Quyết định 1567/QĐ-BKHCN, giải pháp 'Ứng dụng OTA (Online Travel Agency)' phụ thuộc vào giải pháp nào?","Giải pháp 'Ứng dụng OTA (Online Travel Agency)' phụ thuộc vào 'Hệ thống booking đặt tour trực tuyến' vì ứng dụng OTA thường kết nối với hệ thống booking để hiển thị tour và cập nhật chỗ trống.",5,"Dựa vào tài liệu được cung cấp, giải pháp 'Ứng dụng OTA (Online Travel Agency)' thuộc ngành Du lịch – lữ hành phụ thuộc vào giải pháp:
+
+- **Hệ thống booking đặt tour trực tuyến**
+
+Lý do phụ thuộc: Ứng dụng OTA thường kết nối với hệ thống booking để hiển thị tour và cập nhật chỗ trống.",5,"Theo bảng quan hệ phụ thuộc các giải pháp của ngành 'Du lịch, lữ hành' trong Phụ lục 3 của Quyết định 1567/QĐ-BKHCN, giải pháp **'Ứng dụng OTA (Online Travel Agency)'** phụ thuộc vào giải pháp:
+
+* **Hệ thống booking đặt tour trực tuyến**
+
+*Lý do phụ thuộc:* Ứng dụng OTA thường kết nối với hệ thống booking để hiển thị tour và cập nhật chỗ trống."
+54,"table_semantics","Theo bảng quan hệ phụ thuộc giải pháp ngành 'Du lịch – lữ hành' trong Phụ lục 3 của Quyết định 1567/QĐ-BKHCN, giải pháp 'Hệ thống quản lý vé điện tử' phụ thuộc vào giải pháp nào?","Phụ thuộc vào giải pháp 'Phần mềm quản lý lịch trình tour' vì vé điện tử phải tương ứng với hành trình và thời điểm tour đã được lập kế hoạch.",5,"Dựa trên tài liệu được cung cấp, trong ngành ""Du lịch – lữ hành"", giải pháp **'Hệ thống quản lý vé điện tử'** phụ thuộc vào giải pháp:
+
+* **Phần mềm quản lý lịch trình tour**
+* **Lý do phụ thuộc:** Vé điện tử phải tương ứng với hành trình và thời điểm tour đã được lập kế hoạch.",5,"Theo tài liệu được cung cấp, đối với ngành 'Du lịch, lữ hành' trong Phụ lục 3 của Quyết định 1567/QĐ-BKHCN, giải pháp **'Hệ thống quản lý vé điện tử'** phụ thuộc vào giải pháp:
+
+* **Phần mềm quản lý lịch trình tour** *(Lý do phụ thuộc: Vé điện tử phải tương ứng với hành trình và thời điểm tour đã được lập kế hoạch).*"
+55,"table_semantics","Theo bảng quan hệ phụ thuộc giải pháp ngành 'Du lịch – lữ hành' trong Phụ lục 3 của Quyết định 1567/QĐ-BKHCN, giải pháp 'Ứng dụng mobile app hỗ trợ khách tour' phụ thuộc vào giải pháp nào?","Phụ thuộc vào giải pháp 'Phần mềm quản lý lịch trình tour' vì mobile app hỗ trợ khách cần cung cấp lịch trình tour theo thời gian thực.",5,"Dựa trên tài liệu được cung cấp, giải pháp ""Ứng dụng mobile app hỗ trợ khách tour"" (trong ngành Du lịch – lữ hành) phụ thuộc vào giải pháp: **Phần mềm quản lý lịch trình tour**. 
+
+Lý do phụ thuộc: Mobile app hỗ trợ khách cần cung cấp lịch trình tour theo thời gian thực.",5,"Theo bảng quan hệ phụ thuộc giải pháp ngành 'Du lịch – lữ hành' trong Phụ lục 3 của Quyết định 1567/QĐ-BKHCN, giải pháp **'Ứng dụng mobile app hỗ trợ khách tour'** phụ thuộc vào giải pháp: **Phần mềm quản lý lịch trình tour**. 
+
+*Lý do phụ thuộc:* Mobile app hỗ trợ khách cần cung cấp lịch trình tour theo thời gian thực."
+56,"table_semantics","Theo bảng quan hệ phụ thuộc giải pháp ngành 'Du lịch – lữ hành' trong Phụ lục 3 của Quyết định 1567/QĐ-BKHCN, giải pháp 'Công cụ báo cáo doanh thu, chi phí, hiệu quả tour' phụ thuộc vào giải pháp nào?","Phụ thuộc vào giải pháp 'Hệ thống thanh toán điện tử' vì báo cáo doanh thu, chi phí cần dữ liệu từ các giao dịch thanh toán.",5,"Dựa trên tài liệu ngữ cảnh được cung cấp, giải pháp **'Công cụ báo cáo doanh thu, chi phí, hiệu quả tour'** (thuộc ngành Du lịch – lữ hành) phụ thuộc vào **'Hệ thống thanh toán điện tử'**, với lý do phụ thuộc là: *""Báo cáo doanh thu, chi phí cần dữ liệu từ các giao dịch thanh toán.""*",5,"Theo tài liệu ngữ cảnh thuộc Phụ lục 3 của Quyết định 1567/QĐ-BKHCN đối với ngành ""Du lịch, lữ hành"", giải pháp **'Công cụ báo cáo doanh thu, chi phí, hiệu quả tour'** phụ thuộc vào giải pháp **'Hệ thống thanh toán điện tử'**."
+57,"table_semantics","Theo bảng quan hệ phụ thuộc giải pháp ngành 'Du lịch – lữ hành' trong Phụ lục 3 của Quyết định 1567/QĐ-BKHCN, giải pháp 'Email marketing tự động hóa' phụ thuộc vào giải pháp nào?","Phụ thuộc vào giải pháp 'Hệ thống CRM chăm sóc khách hàng du lịch' vì email marketing lấy danh sách và hành vi khách từ CRM để cá nhân hóa nội dung.",5,"Dựa vào tài liệu được cung cấp, giải pháp 'Email marketing tự động hóa' (thuộc ngành Du lịch – lữ hành) phụ thuộc vào giải pháp: **Hệ thống CRM chăm sóc khách hàng du lịch**. 
+
+Lý do phụ thuộc: Email marketing lấy danh sách và hành vi khách từ CRM để cá nhân hóa nội dung.",5,"Dựa trên tài liệu được cung cấp, đối với ngành ""Du lịch, lữ hành"" trong Phụ lục 3 của Quyết định 1567/QĐ-BKHCN, giải pháp **'Email marketing tự động hóa'** (thuộc nhóm Marketing/ Bán hàng/ Phân tích) phụ thuộc vào giải pháp:
+
+* **Hệ thống CRM chăm sóc khách hàng du lịch**
+
+**Lý do phụ thuộc:** Email marketing lấy danh sách và hành vi khách từ CRM để cá nhân hóa nội dung."
+58,"table_semantics","Theo bảng quan hệ phụ thuộc các giải pháp của ngành 'Ô tô - Xe máy' trong Phụ lục 3 của Quyết định 1567/QĐ-BKHCN, giải pháp 'Hệ thống xử lý quy trình bán hàng' phụ thuộc vào giải pháp nào?","Giải pháp 'Hệ thống xử lý quy trình bán hàng' phụ thuộc vào 'Quản lý bán hàng & dịch vụ cơ bản' vì hệ thống xử lý quy trình cần tích hợp nghiệp vụ bán hàng cơ bản.",5,"Dựa trên tài liệu được cung cấp, giải pháp 'Hệ thống xử lý quy trình bán hàng' thuộc ngành 'Ô tô - Xe máy' phụ thuộc vào giải pháp **Quản lý bán hàng & dịch vụ cơ bản**.",5,"Theo tài liệu ngữ cảnh thuộc Quyết định 1567/QĐ-BKHCN (đối với lĩnh vực Ô tô – xe máy), giải pháp **'Hệ thống xử lý quy trình bán hàng'** phụ thuộc vào giải pháp: **Quản lý bán hàng & dịch vụ cơ bản**. 
+
+*Lý do phụ thuộc:* Hệ thống xử lý quy trình cần tích hợp nghiệp vụ bán hàng cơ bản."
+59,"table_semantics","Theo bảng quan hệ phụ thuộc giải pháp ngành 'Ô tô - Xe máy' trong Phụ lục 3 của Quyết định 1567/QĐ-BKHCN, giải pháp 'Quản lý dịch vụ bảo hành, sửa chữa' phụ thuộc vào giải pháp nào?","Phụ thuộc vào giải pháp 'Quản lý kho phụ tùng, sản phẩm, nhà cung cấp' vì dịch vụ bảo hành, sửa chữa cần phụ tùng từ kho để xử lý yêu cầu khách hàng.",5,"Theo tài liệu được cung cấp, đối với ngành 'Ô tô - Xe máy', giải pháp **'Quản lý dịch vụ bảo hành, sửa chữa'** phụ thuộc vào giải pháp: **'Quản lý kho phụ tùng, sản phẩm, nhà cung cấp'**. 
+
+Lý do phụ thuộc: Dịch vụ bảo hành, sửa chữa cần phụ tùng từ kho để xử lý yêu cầu khách hàng.",5,"Theo bảng quan hệ phụ thuộc giải pháp ngành 'Ô tô - Xe máy' trong Phụ lục 3 của Quyết định 1567/QĐ-BKHCN, giải pháp 'Quản lý dịch vụ bảo hành, sửa chữa' phụ thuộc vào giải pháp: **Quản lý kho phụ tùng, sản phẩm, nhà cung cấp** (với lý do phụ thuộc: *Dịch vụ bảo hành, sửa chữa cần phụ tùng từ kho để xử lý yêu cầu khách hàng*)."
+60,"table_semantics","Theo bảng quan hệ phụ thuộc giải pháp ngành 'Ô tô - Xe máy' trong Phụ lục 3 của Quyết định 1567/QĐ-BKHCN, giải pháp 'Dự đoán thị trường tiêu thụ xe/phụ tùng' phụ thuộc vào giải pháp nào?","Phụ thuộc vào giải pháp 'Phân tích dữ liệu bằng AI' vì dự đoán thị trường sử dụng phân tích dữ liệu để xác định xu hướng tiêu thụ.",5,"Dựa trên tài liệu được cung cấp, đối với ngành ""Ô tô - Xe máy"", giải pháp **""Dự đoán thị trường tiêu thụ xe/phụ tùng""** phụ thuộc vào giải pháp: **Phân tích dữ liệu bằng AI**.
+
+Lý do phụ thuộc: Dự đoán thị trường sử dụng phân tích dữ liệu để xác định xu hướng tiêu thụ.",5,"Theo tài liệu ngữ cảnh thuộc lĩnh vực/ngành nghề Ô tô – xe máy trong Quyết định 1567/QĐ-BKHCN, giải pháp **'Dự đoán thị trường tiêu thụ xe/phụ tùng'** phụ thuộc vào giải pháp:
+
+* **Phân tích dữ liệu bằng AI** 
+*(Với lý do phụ thuộc: Dự đoán thị trường sử dụng phân tích dữ liệu để xác định xu hướng tiêu thụ).*"
+61,"context_fragmentation","Theo Điểm a Khoản 2 Điều 4 của Pháp lệnh số 01/2026/UBTVQH16, khi thực hiện việc viện dẫn văn bản hợp nhất của luật, pháp lệnh thì phải ghi tên, số, ký hiệu của luật, pháp lệnh được sửa đổi, bổ sung và cụm từ nào đặt trong dấu ngoặc đơn?","Phải ghi cụm từ 'hợp nhất tại Văn bản hợp nhất số' kèm theo số, ký hiệu của văn bản hợp nhất.",5,"Theo Điểm a Khoản 2 Điều 4 (được sửa đổi, bổ sung tại Điều 1 của Pháp lệnh số 01/2026/UBTVQH16), khi thực hiện việc viện dẫn văn bản hợp nhất của luật, pháp lệnh thì phải ghi tên, số, ký hiệu của luật, pháp lệnh được sửa đổi, bổ sung và cụm từ được đặt trong dấu ngoặc đơn bao gồm:
+
+**“hợp nhất tại Văn bản hợp nhất số”** kèm theo số, ký hiệu của văn bản hợp nhất.",5,"Theo Điểm a Khoản 2 Điều 4 của Pháp lệnh số 01/2026/UBTVQH16, khi thực hiện việc viện dẫn văn bản hợp nhất của luật, pháp lệnh thì phải ghi tên, số, ký hiệu của luật, pháp lệnh được sửa đổi, bổ sung và cụm từ được đặt trong dấu ngoặc đơn bao gồm **“hợp nhất tại Văn bản hợp nhất số” kèm theo số, ký hiệu của văn bản hợp nhất**."
+62,"context_fragmentation","Theo Điểm g Khoản 2 Điều 10 của Pháp lệnh số 01/2026/UBTVQH16, Bộ Tư pháp có trách nhiệm định kỳ hằng năm tổng hợp, báo cáo cơ quan nào về công tác hợp nhất văn bản?","Bộ Tư pháp có trách nhiệm định kỳ hằng năm tổng hợp, báo cáo Thủ tướng Chính phủ về công tác hợp nhất văn bản hoặc báo cáo khi có yêu cầu của cơ quan nhà nước có thẩm quyền.",5,"Dựa trên tài liệu được cung cấp, Bộ Tư pháp có trách nhiệm định kỳ hằng năm tổng hợp, báo cáo **Thủ tướng Chính phủ** về công tác hợp nhất văn bản hoặc báo cáo khi có yêu cầu của cơ quan nhà nước có thẩm quyền.",5,"Theo Điểm g Khoản 2 Điều 10 của Pháp lệnh số 01/2026/UBTVQH16, Bộ Tư pháp có trách nhiệm định kỳ hằng năm tổng hợp, báo cáo **Thủ tướng Chính phủ** về công tác hợp nhất văn bản hoặc báo cáo khi có yêu cầu của cơ quan nhà nước có thẩm quyền."
+63,"context_fragmentation","Theo Khoản 2 Điều 11 của Luật Hỗ trợ doanh nghiệp nhỏ và vừa số 04/2017/QH14, giá thuê mặt bằng cho doanh nghiệp nhỏ và vừa tại các khu công nghiệp, cụm công nghiệp được hỗ trợ với thời gian tối đa là bao nhiêu năm kể từ ngày ký hợp đồng?","Thời gian hỗ trợ tối đa là 05 năm kể từ ngày ký hợp đồng thuê mặt bằng.",5,"Dựa trên tài liệu được cung cấp, thời gian hỗ trợ giá thuê mặt bằng cho doanh nghiệp nhỏ và vừa tại các khu công nghiệp, khu công nghệ cao, cụm công nghiệp là tối đa **05 năm** kể từ ngày ký hợp đồng thuê mặt bằng.",5,"Theo Khoản 2 Điều 11 của Luật Hỗ trợ doanh nghiệp nhỏ và vừa số 04/2017/QH14, thời gian hỗ trợ giá thuê mặt bằng cho doanh nghiệp nhỏ và vừa tại các khu công nghiệp, khu công nghệ cao, cụm công nghiệp là tối đa **05 năm** kể từ ngày ký hợp đồng thuê mặt bằng."
+64,"context_fragmentation","Theo quy định tại Điểm c Khoản 4 Điều 18 của Luật số 04/2017/QH14, vốn đầu tư từ ngân sách địa phương vào doanh nghiệp khởi nghiệp sáng tạo phải được tiến hành chuyển nhượng cho nhà đầu tư tư nhân trong thời hạn tối đa bao nhiêu năm kể từ thời điểm góp vốn?","Tiến hành chuyển nhượng vốn đầu tư cho nhà đầu tư tư nhân trong thời hạn 05 năm kể từ thời điểm góp vốn đầu tư.",5,"Dựa trên tài liệu được cung cấp, vốn đầu tư từ ngân sách địa phương vào doanh nghiệp khởi nghiệp sáng tạo phải được tiến hành chuyển nhượng cho nhà đầu tư tư nhân trong thời hạn **05 năm** kể từ thời điểm góp vốn.",5,"Theo quy định tại Điểm c Khoản 4 Điều 18 của Luật số 04/2017/QH14 (Luật Hỗ trợ doanh nghiệp nhỏ và vừa), vốn đầu tư từ ngân sách địa phương vào doanh nghiệp khởi nghiệp sáng tạo phải được tiến hành chuyển nhượng cho nhà đầu tư tư nhân trong thời hạn **05 năm** kể từ thời điểm góp vốn đầu tư."
+65,"context_fragmentation","Theo quy định tại Điểm b Khoản 1 Điều 6 của Thông tư số 08/2026/TT-BNV, khi gửi hợp đồng lao động điện tử chuyển đổi từ văn bản giấy về Nền tảng, nhật ký chuyển đổi phải có các thông tin bắt buộc nào để đảm bảo tính xác thực?","Thông tin về nhật ký chuyển đổi gồm: tên của hệ thống hoặc phần mềm thực hiện việc chuyển đổi; họ tên, chức vụ của cá nhân hoặc tên tổ chức thực hiện việc chuyển đổi; ngày, tháng, năm và giờ hoàn thành việc chuyển đổi tài liệu; định dạng tệp tin, dung lượng và số trang tài liệu được chuyển đổi; chữ ký số chuyên dùng hoặc chữ ký số công cộng của cơ quan, tổ chức thực hiện chuyển đổi kèm theo dấu thời gian đính kèm vào tệp tin tài liệu chuyển đổi; trạng thái hệ thống xác nhận nội dung bản chuyển đổi đã được kiểm tra, đối chiếu khớp hoàn toàn với bản giấy gốc.",5,"Dựa trên các tài liệu ngữ cảnh được cung cấp, thông tin về nhật ký chuyển đổi từ hợp đồng lao động bằng văn bản giấy sang hợp đồng lao động điện tử bao gồm các nội dung sau:
+
+- Tên của hệ thống hoặc phần mềm thực hiện việc chuyển đổi;
+- Họ tên, chức vụ của cá nhân hoặc tên tổ chức thực hiện việc chuyển đổi;
+- Ngày, tháng, năm và giờ hoàn thành việc chuyển đổi tài liệu hợp đồng lao động;
+- Định dạng tệp tin, dung lượng và số trang tài liệu được chuyển đổi;
+- Chữ ký số chuyên dùng hoặc chữ ký số công cộng của cơ quan, tổ chức thực hiện chuyển đổi kèm theo dấu thời gian đính kèm vào tệp tin tài liệu chuyển đổi nhằm niêm phong, xác nhận tính toàn vẹn của tệp tin kể từ thời điểm chuyển đổi xong;
+- Trạng thái hệ thống xác nhận nội dung bản chuyển đổi đã được kiểm tra, đối chiếu khớp hoàn toàn với bản giấy gốc.",5,"Theo Điểm b Khoản 1 Điều 6 của Thông tư số 08/2026/TT-BNV, thông tin về nhật ký chuyển đổi từ hợp đồng lao động bằng văn bản giấy sang hợp đồng lao động điện tử bao gồm các nội dung bắt buộc sau:
+
+- Tên của hệ thống hoặc phần mềm thực hiện việc chuyển đổi;
+- Họ tên, chức vụ của cá nhân hoặc tên tổ chức thực hiện việc chuyển đổi;
+- Ngày, tháng, năm và giờ hoàn thành việc chuyển đổi tài liệu hợp đồng lao động;
+- Định dạng tệp tin, dung lượng và số trang tài liệu được chuyển đổi;
+- Chữ ký số chuyên dùng hoặc chữ ký số công cộng của cơ quan, tổ chức thực hiện chuyển đổi kèm theo dấu thời gian đính kèm vào tệp tin tài liệu chuyển đổi nhằm niêm phong, xác nhận tính toàn vẹn của tệp tin kể từ thời điểm chuyển đổi xong;
+- Trạng thái hệ thống xác nhận nội dung bản chuyển đổi đã được kiểm tra, đối chiếu khớp hoàn toàn với bản giấy gốc."
+66,"context_fragmentation","Theo quy định tại Khoản 2 Điều 10 của Thông tư số 08/2026/TT-BNV, thời hạn tạm dừng kết nối eContract tối đa là bao nhiêu tháng (trừ trường hợp pháp luật có quy định khác hoặc sự kiện bất khả kháng)?","Thời hạn tạm dừng kết nối eContract không quá 06 tháng, trừ trường hợp pháp luật có quy định khác hoặc sự kiện bất khả kháng được cơ quan có thẩm quyền chấp nhận.",5,"Theo quy định tại Khoản 2 Điều 10, thời hạn tạm dừng kết nối eContract không quá **06 tháng** (trừ trường hợp pháp luật có quy định khác hoặc sự kiện bất khả kháng được cơ quan có thẩm quyền chấp nhận).",5,"Theo Khoản 2 Điều 10 của Thông tư số 08/2026/TT-BNV, thời hạn tạm dừng kết nối eContract tối đa là **06 tháng** (trừ trường hợp pháp luật có quy định khác hoặc sự kiện bất khả kháng được cơ quan có thẩm quyền chấp nhận)."
+67,"context_fragmentation","Theo quy định tại Khoản 2 Điều 3 của Thông tư số 12/2022/TT-BTTTT, thành phần thiết bị mạng chính trong hệ thống thông tin được xác định bao gồm các loại thiết bị tối thiểu nào?","Thành phần thiết bị mạng chính bao gồm tối thiểu: thiết bị chuyển mạch trung tâm hoặc tương đương, thiết bị tường lửa trung tâm, tường lửa ứng dụng web, hệ thống lưu trữ tập trung, tường lửa cơ sở dữ liệu.",5,"Dựa trên tài liệu được cung cấp, thành phần thiết bị mạng chính được xác định theo cấp độ của hệ thống thông tin, bao gồm tối thiểu:
+- Thiết bị chuyển mạch trung tâm hoặc tương đương
+- Thiết bị tường lửa trung tâm
+- Tường lửa ứng dụng web
+- Hệ thống lưu trữ tập trung
+- Tường lửa cơ sở dữ liệu",5,"Theo Khoản 2 Điều 3 của Thông tư số 12/2022/TT-BTTTT, thành phần thiết bị mạng chính được xác định theo cấp độ của hệ thống thông tin, bao gồm tối thiểu các loại thiết bị sau:
+
+- Thiết bị chuyển mạch trung tâm hoặc tương đương
+- Thiết bị tường lửa trung tâm
+- Tường lửa ứng dụng web
+- Hệ thống lưu trữ tập trung
+- Tường lửa cơ sở dữ liệu"
+68,"context_fragmentation","Theo quy định tại Khoản 3 Điều 13 của Thông tư số 12/2022/TT-BTTTT, thời gian chốt số liệu báo cáo định kỳ hằng năm về an toàn hệ thống thông tin theo cấp độ được tính từ ngày nào đến ngày nào?","Tính từ ngày 15 tháng 12 năm trước kỳ báo cáo đến ngày 14 tháng 12 của kỳ báo cáo.",5,"Theo quy định tại Khoản 3 Điều 13 của Thông tư số 12/2022/TT-BTTTT, thời gian chốt số liệu báo cáo định kỳ hằng năm được tính từ ngày 15 tháng 12 năm trước kỳ báo cáo đến ngày 14 tháng 12 của kỳ báo cáo.",5,"Theo Khoản 3 Điều 13 của Thông tư số 12/2022/TT-BTTTT, thời gian chốt số liệu báo cáo định kỳ hàng năm được tính từ ngày 15 tháng 12 năm trước kỳ báo cáo đến ngày 14 tháng 12 của kỳ báo cáo."
+69,"context_fragmentation","Theo quy định tại Điểm b Khoản 6 Điều 9 của Nghị định số 13/2023/NĐ-CP, khi chủ thể dữ liệu có yêu cầu hạn chế xử lý dữ liệu cá nhân của mình thì Bên Kiểm soát/Bên Xử lý dữ liệu phải hoàn thành yêu cầu này trong thời hạn tối đa bao lâu?","Việc hạn chế xử lý dữ liệu được thực hiện trong 72 giờ sau khi có yêu cầu của chủ thể dữ liệu, với toàn bộ dữ liệu cá nhân mà chủ thể dữ liệu yêu cầu hạn chế, trừ trường hợp luật có quy định khác.",5,"Dựa trên tài liệu ngữ cảnh được cung cấp, việc hạn chế xử lý dữ liệu được thực hiện trong **72 giờ** sau khi có yêu cầu của chủ thể dữ liệu (trừ trường hợp luật có quy định khác).",5,"Theo quy định tại Điểm b Khoản 6 Điều 9 của Nghị định số 13/2023/NĐ-CP, việc hạn chế xử lý dữ liệu được thực hiện trong **72 giờ** sau khi có yêu cầu của chủ thể dữ liệu, với toàn bộ dữ liệu cá nhân mà chủ thể dữ liệu yêu cầu hạn chế (trừ trường hợp luật có quy định khác)."
+70,"context_fragmentation","Theo quy định tại Khoản 4 Điều 12 của Nghị định số 13/2023/NĐ-CP, sau khi nhận được yêu cầu rút lại sự đồng ý của chủ thể dữ liệu, Bên Kiểm soát và các bên xử lý liên quan phải thực hiện nghĩa vụ gì?","Bên Kiểm soát dữ liệu, Bên Xử lý dữ liệu, Bên Kiểm soát và xử lý dữ liệu, Bên thứ ba phải ngừng và yêu cầu các tổ chức, cá nhân có liên quan ngừng xử lý dữ liệu của chủ thể dữ liệu đã rút lại sự đồng ý.",5,"Dựa trên tài liệu được cung cấp, tại Khoản 4 Điều 12 quy định rằng sau khi thực hiện việc rút lại sự đồng ý (được thể hiện ở một định dạng có thể được in, sao chép bằng văn bản, bao gồm cả dưới dạng điện tử hoặc định dạng kiểm chứng được), Bên Kiểm soát dữ liệu, Bên Xử lý dữ liệu, Bên Kiểm soát và xử lý dữ liệu, Bên thứ ba phải **ngừng và yêu cầu các tổ chức, cá nhân có liên quan ngừng xử lý dữ liệu của chủ thể dữ liệu đã rút lại sự đồng ý**.",5,"Theo Khoản 4 Điều 12 của Nghị định số 13/2023/NĐ-CP, sau khi chủ thể dữ liệu thực hiện việc rút lại sự đồng ý (theo định dạng có thể in, sao chép bằng văn bản, bao gồm cả dưới dạng điện tử hoặc định dạng kiểm chứng được), Bên Kiểm soát dữ liệu, Bên Xử lý dữ liệu, Bên Kiểm soát và xử lý dữ liệu, và Bên thứ ba phải thực hiện nghĩa vụ:
+
+* **Ngừng xử lý** dữ liệu cá nhân của chủ thể dữ liệu đã rút lại sự đồng ý.
+* **Yêu cầu các tổ chức, cá nhân có liên quan ngừng xử lý** dữ liệu của chủ thể dữ liệu đó."
+71,"token_overflow_appendix","Theo Đề án ban hành kèm theo Quyết định số 146/QĐ-TTg, mục tiêu đến năm 2025 về tỷ lệ người dân trong độ tuổi lao động có kỹ năng sử dụng dịch vụ công trực tuyến và các dịch vụ số thiết yếu khác là bao nhiêu phần trăm?","Mục tiêu đạt 70% số người dân trong độ tuổi lao động biết đến và có kỹ năng sử dụng các loại hình dịch vụ công trực tuyến và các dịch vụ số thiết yếu khác trong các lĩnh vực y tế, giáo dục, giao thông, du lịch, ngân hàng; cơ bản nắm được cách thức sử dụng dịch vụ khi có nhu cầu.",5,"Dựa trên tài liệu được cung cấp, mục tiêu đến năm 2025 là **70%** số người dân trong độ tuổi lao động biết đến và có kỹ năng sử dụng các loại hình dịch vụ công trực tuyến và các dịch vụ số thiết yếu khác trong các lĩnh vực y tế, giáo dục, giao thông, du lịch, ngân hàng; cơ bản nắm được cách thức sử dụng dịch vụ khi có nhu cầu.",5,"Theo Đề án ban hành kèm theo Quyết định số 146/QĐ-TTg, mục tiêu đến năm 2025 là **70%** số người dân trong độ tuổi lao động biết đến và có kỹ năng sử dụng các loại hình dịch vụ công trực tuyến và các dịch vụ số thiết yếu khác trong các lĩnh vực y tế, giáo dục, giao thông, du lịch, ngân hàng; cơ bản nắm được cách thức sử dụng dịch vụ khi có nhu cầu."
+72,"token_overflow_appendix","Theo Đề án ban hành kèm theo Quyết định số 146/QĐ-TTg, mục tiêu đến năm 2030 đặt ra yêu cầu hoàn thiện và mở rộng triển khai mô hình 'Giáo dục đại học số' đạt tối thiểu bao nhiêu phần trăm các trường đại học công lập trên toàn quốc?","Hoàn thiện và mở rộng triển khai mô hình 'Giáo dục đại học số' tới tối thiểu 50% các trường đại học công lập trong toàn quốc.",5,"Theo Đề án ban hành kèm theo Quyết định số 146/QĐ-TTg, mục tiêu đến năm 2030 đặt ra yêu cầu hoàn thiện và mở rộng triển khai mô hình ""Giáo dục đại học số"" tới tối thiểu **50%** các trường đại học công lập trong toàn quốc.",5,"Theo Đề án ban hành kèm theo Quyết định số 146/QĐ-TTg, mục tiêu đến năm 2030 đặt ra yêu cầu hoàn thiện và mở rộng triển khai mô hình ""Giáo dục đại học số"" tới tối thiểu **50%** các trường đại học công lập trong toàn quốc."
+73,"token_overflow_appendix","Theo Phụ lục ban hành kèm theo Quyết định số 146/QĐ-TTg, thời gian thực hiện của nhiệm vụ 'Áp dụng hình thức khen thưởng đột xuất và kịp thời cho các cơ quan, tổ chức, cá nhân có ý tưởng, sáng kiến, cách làm đột phá, sáng tạo trong chuyển đổi số' là giai đoạn nào?","Thời gian thực hiện là giai đoạn 2022 - 2025.",5,"Theo tài liệu được cung cấp, thời gian thực hiện của nhiệm vụ ""Áp dụng hình thức khen thưởng đột xuất và kịp thời cho các cơ quan, tổ chức, cá nhân có ý tưởng, sáng kiến, cách làm đột phá, sáng tạo trong chuyển đổi số, giúp mang lại hiệu quả cao trong hoạt động của cơ quan, tổ chức và lợi ích cho cộng đồng"" là giai đoạn **2022 - 2025**.",5,"Theo Phụ lục ban hành kèm theo Quyết định số 146/QĐ-TTg, thời gian thực hiện của nhiệm vụ 'Áp dụng hình thức khen thưởng đột xuất và kịp thời cho các cơ quan, tổ chức, cá nhân có ý tưởng, sáng kiến, cách làm đột phá, sáng tạo trong chuyển đổi số, giúp mang lại hiệu quả cao trong hoạt động của cơ quan, tổ chức và lợi ích cho cộng đồng' là giai đoạn **2022 - 2025**."
+74,"token_overflow_appendix","Theo Phụ lục II ban hành kèm theo Quyết định số 826/QĐ-TTg, đối với nhiệm vụ 'Trình cấp có thẩm quyền đề xuất xây dựng Luật Định danh và xác thực điện tử', cơ quan nào chịu trách nhiệm chủ trì thực hiện và thời gian hoàn thành dự kiến là khi nào?","Cơ quan chủ trì là Bộ Công an, thời gian thực hiện dự kiến là Tháng 10/2026.",5,"Dựa trên tài liệu được cung cấp, đối với nhiệm vụ ""Trình cấp có thẩm quyền đề xuất xây dựng Luật Định danh và xác thực điện tử"" (STT 3):
+
+- **Cơ quan chủ trì:** Bộ Công an
+- **Thời gian thực hiện dự kiến:** Tháng 10/2026",5,"Dựa trên tài liệu được cung cấp, đối với nhiệm vụ ""Trình cấp có thẩm quyền đề xuất xây dựng Luật Định danh và xác thực điện tử"" (STT 3, Khối 1), thông tin chi tiết như sau:
+
+- **Cơ quan chủ trì:** Bộ Công an
+- **Thời gian thực hiện:** Tháng 10/2026"
+75,"token_overflow_appendix","Theo Phụ lục ban hành kèm theo Quyết định số 982/QĐ-TTg, đối với nhiệm vụ nghiên cứu, đề xuất cấp có thẩm quyền ban hành cơ chế hỗ trợ tài chính đối với doanh nghiệp công nghệ số Việt Nam khi mở rộng hoạt động sản xuất, kinh doanh ra thị trường nước ngoài, chính sách ưu đãi hỗ trợ cụ thể theo định hướng là bao nhiêu và thời gian thực hiện là khi nào?","Chính sách ưu đãi hỗ trợ theo định hướng cụ thể là hỗ trợ doanh nghiệp công nghệ số Việt Nam 50% chi phí hợp lý khi mở rộng thị trường ra nước ngoài, với mức tối đa 2 tỷ đồng/doanh nghiệp/thị trường quốc tế mới. Thời gian thực hiện theo kế hoạch là Quý IV/2026.",5,"Dựa trên tài liệu được cung cấp, đối với nhiệm vụ nghiên cứu, đề xuất cấp có thẩm quyền ban hành cơ chế hỗ trợ tài chính đối với doanh nghiệp công nghệ số Việt Nam khi mở rộng hoạt động sản xuất, kinh doanh ra thị trường nước ngoài (mục 1.7), chính sách ưu đãi hỗ trợ cụ thể theo định hướng và thời gian thực hiện như sau:
+
+- **Chính sách ưu đãi hỗ trợ cụ thể:** Hỗ trợ doanh nghiệp công nghệ số Việt Nam 50% chi phí hợp lý khi mở rộng thị trường ra nước ngoài, với mức tối đa 2 tỷ đồng/doanh nghiệp/thị trường quốc tế mới.
+- **Thời gian thực hiện:** Quý IV/2026.",5,"Dựa trên Phụ lục 1 ban hành kèm theo Quyết định số 982/QĐ-TTg, đối với nhiệm vụ nghiên cứu, đề xuất cấp có thẩm quyền ban hành cơ chế hỗ trợ tài chính đối với doanh nghiệp công nghệ số Việt Nam khi mở rộng hoạt động sản xuất, kinh doanh ra thị trường nước ngoài:
+
+- **Chính sách ưu đãi hỗ trợ cụ thể theo định hướng:** Hỗ trợ doanh nghiệp công nghệ số Việt Nam 50% chi phí hợp lý khi mở rộng thị trường ra nước ngoài, với mức tối đa 2 tỷ đồng/doanh nghiệp/thị trường quốc tế mới.
+- **Thời gian thực hiện:** Quý IV/2026."
+76,"token_overflow_appendix","Theo Phụ lục ban hành kèm theo Quyết định số 982/QĐ-TTg, đối với nhiệm vụ 'Nghiên cứu, xây dựng và triển khai cơ chế hỗ trợ đăng ký, bảo hộ quyền sở hữu trí tuệ tại thị trường nước ngoài (đăng ký theo hệ thống PCT/Madrid/Hague...)', cơ quan nào chịu trách nhiệm chủ trì thực hiện và thời gian hoàn thành theo kế hoạch là khi nào?","Cơ quan chủ trì thực hiện nhiệm vụ này là Bộ Khoa học và Công nghệ, và thời gian thực hiện theo kế hoạch là Quý III/2026.",5,"Dựa trên tài liệu được cung cấp, đối với nhiệm vụ ""Nghiên cứu, xây dựng và triển khai cơ chế hỗ trợ đăng ký, bảo hộ quyền sở hữu trí tuệ tại thị trường nước ngoài (đăng ký theo hệ thống PCT/Madrid/Hague...)"", thông tin chi tiết như sau:
+
+* **Cơ quan chủ trì:** Bộ Khoa học và Công nghệ
+* **Thời gian thực hiện:** Quý III/2026",5,"Dựa theo Phụ lục 1 (Bảng dữ liệu Khối 1) của Quyết định số 982/QĐ-TTg, thông tin chi tiết về nhiệm vụ yêu cầu như sau:
+
+* **Cơ quan chủ trì:** Bộ Khoa học và Công nghệ
+* **Thời gian thực hiện (hoàn thành):** Quý III/2026"
+77,"token_overflow_appendix","Theo Phụ lục I ban hành kèm theo Quyết định số 826/QĐ-TTg, mục tiêu về 'Tỷ lệ hồ sơ dịch vụ công trực tuyến trên tổng số hồ sơ dịch vụ công' cho năm 2026 và năm 2030 được quy định lần lượt là bao nhiêu phần trăm?","Mục tiêu năm 2026 đạt 80%, mục tiêu năm 2030 đạt 90%.",5,"Tài liệu được cung cấp không đủ thông tin để trả lời câu hỏi này",5,"Theo Phụ lục I của Quyết định số 826/QĐ-TTg, mục tiêu về ""Tỷ lệ hồ sơ dịch vụ công trực tuyến trên tổng số hồ sơ dịch vụ công"" được quy định như sau:
+- Năm 2026: **80%**
+- Năm 2030: **90%**"
+78,"token_overflow_appendix","Theo Phụ lục I ban hành kèm theo Quyết định số 826/QĐ-TTg, Đề án 06 đặt mục tiêu cụ thể về 'Phân cấp giải quyết TTHC để bảo đảm cấp Bộ chỉ thực hiện không quá bao nhiêu phần trăm tổng số TTHC thuộc lĩnh vực quản lý'?","Bảo đảm cấp Bộ chỉ thực hiện không quá 30% tổng số TTHC thuộc lĩnh vực quản lý vào năm 2026.",5,"Dựa theo tài liệu ngữ cảnh được cung cấp (cụ thể tại phần Phụ lục I), mục tiêu cụ thể đối với việc phân cấp giải quyết TTHC là bảo đảm cấp Bộ chỉ thực hiện không quá **30%** tổng số TTHC thuộc lĩnh vực quản lý.",5,"Theo Phụ lục I ban hành kèm theo Quyết định số 826/QĐ-TTg, mục tiêu cụ thể về phân cấp giải quyết thủ tục hành chính (TTHC) là bảo đảm cấp Bộ chỉ thực hiện **không quá 30%** tổng số TTHC thuộc lĩnh vực quản lý (tính đến năm 2026)."
+79,"token_overflow_appendix","Theo Phụ lục II ban hành kèm theo Quyết định số 826/QĐ-TTg, cơ quan nào chủ trì thực hiện nhiệm vụ xây dựng phương án bố trí kinh phí triển khai và duy trì nền tảng 'Bình dân học vụ số'?","Cơ quan chủ trì là Bộ Tài chính, phối hợp với các bộ, cơ quan ngang bộ, UBND các tỉnh, thành phố.",5,"Dựa trên tài liệu được cung cấp, cơ quan chủ trì thực hiện nhiệm vụ xây dựng phương án bố trí kinh phí triển khai và duy trì nền tảng ""Bình dân học vụ số"" là **Bộ Tài chính** (phối hợp với các bộ, cơ quan ngang bộ, UBND các tỉnh, thành phố).",5,"Dựa trên tài liệu được cung cấp, cơ quan chủ trì thực hiện nhiệm vụ xây dựng phương án bố trí kinh phí triển khai và duy trì nền tảng ""Bình dân học vụ số"" (thuộc Phụ lục II ban hành kèm theo Quyết định số 826/QĐ-TTg) là **Bộ Tài chính**."
+80,"token_overflow_appendix","Theo Phụ lục của Quyết định số 982/QĐ-TTg, chỉ tiêu đặt ra là tối thiểu đạt bao nhiêu thương vụ mua bán và sáp nhập (M&A)/liên doanh/hợp tác chiến lược trị giá từ 01 triệu USD trở lên giữa doanh nghiệp công nghệ số Việt Nam và đối tác quốc tế tính đến năm 2030?","Mục tiêu đạt tối thiểu 25 thương vụ mua bán và sáp nhập (M&A)/liên doanh/hợp tác chiến lược giữa doanh nghiệp công nghệ số Việt Nam và đối tác quốc tế, với giá trị mỗi thương vụ từ 01 triệu USD trở lên.",5,"Dựa trên tài liệu được cung cấp, đến năm 2030, chỉ tiêu đặt ra là phấn đấu thực hiện thành công tối thiểu **25** thương vụ mua bán và sáp nhập (M&A)/liên doanh/hợp tác chiến lược giữa doanh nghiệp công nghệ số Việt Nam và đối tác quốc tế, với giá trị mỗi thương vụ từ 01 triệu USD trở lên.",5,"Theo nội dung tài liệu được cung cấp (phần Mục tiêu cụ thể, đến năm 2030), chỉ tiêu đặt ra là phấn đấu thực hiện thành công tối thiểu **25 thương vụ** mua bán và sáp nhập (M&A)/liên doanh/hợp tác chiến lược giữa doanh nghiệp công nghệ số Việt Nam và đối tác quốc tế, với giá trị mỗi thương vụ từ 01 triệu USD trở lên."
+81,"table_semantics","Theo bảng quan hệ phụ thuộc các giải pháp của ngành 'May mặc' trong Phụ lục 3 của Quyết định 1567/QĐ-BKHCN, giải pháp 'Phân tích dữ liệu năng suất chuyền/ tổ/ người' phụ thuộc vào giải pháp nào và lý do phụ thuộc cụ thể là gì?","Giải pháp 'Phân tích dữ liệu năng suất chuyền/ tổ/ người' phụ thuộc vào giải pháp 'Quản lý sản xuất (MES)' vì lý do: Cần dữ liệu từ MES để phân tích năng suất.",5,"Dựa trên tài liệu được cung cấp, đối với ngành 'May mặc' trong Phụ lục 3:
+
+- **Giải pháp phụ thuộc:** Phân tích dữ liệu năng suất chuyền/ tổ/ người
+- **Phụ thuộc vào giải pháp:** Quản lý sản xuất (MES)
+- **Lý do phụ thuộc cụ thể:** Cần dữ liệu từ MES để phân tích năng suất.",5,"Theo bảng quan hệ phụ thuộc các giải pháp của ngành ""May mặc"" trong Phụ lục 3 của Quyết định 1567/QĐ-BKHCN, giải pháp **'Phân tích dữ liệu năng suất chuyền/ tổ/ người'** phụ thuộc vào giải pháp và lý do cụ thể như sau:
+
+* **Giải pháp phụ thuộc vào:** Quản lý sản xuất (MES)
+* **Lý do phụ thuộc:** Cần dữ liệu từ MES để phân tích năng suất."
+82,"table_semantics","Theo bảng quan hệ phụ thuộc các giải pháp của ngành 'Sức khỏe, sắc đẹp' trong Phụ lục 3 của Quyết định 1567/QĐ-BKHCN, giải pháp 'Ứng dụng loyalty thông minh (thẻ thành viên điện tử)' phụ thuộc vào giải pháp nào và lý do phụ thuộc cụ thể là gì?","Giải pháp 'Ứng dụng loyalty thông minh (thẻ thành viên điện tử)' phụ thuộc vào giải pháp 'Phần mềm quản lý khách hàng (CRM)' vì lý do: Loyalty cần theo dõi lịch sử mua hàng để tích điểm và ưu đãi.",5,"Dựa trên tài liệu được cung cấp, đối với ngành ""Sức khỏe - Sắc đẹp"":
+
+* **Giải pháp phụ thuộc:** Phần mềm quản lý khách hàng (CRM).
+* **Lý do phụ thuộc:** Loyalty cần theo dõi lịch sử mua hàng để tích điểm và ưu đãi.",5,"Tài liệu được cung cấp không đủ thông tin để trả lời câu hỏi này"
+83,"table_semantics","Theo bảng quan hệ phụ thuộc các giải pháp của ngành 'Sắt thép' trong Phụ lục 3 của Quyết định 1567/QĐ-BKHCN, giải pháp 'Thanh toán không dùng tiền mặt' phụ thuộc vào giải pháp nào và vì lý do gì?","Phụ thuộc vào 'Đặt hàng qua website hoặc ứng dụng' vì việc thanh toán được thực hiện sau khi khách hàng đặt hàng online.",5,"Theo tài liệu được cung cấp, đối với ngành 'Sắt thép':
+
+* **Giải pháp phụ thuộc:** Đặt hàng qua website hoặc ứng dụng
+* **Lý do phụ thuộc:** Thanh toán được thực hiện sau khi khách hàng đặt hàng online.",5,"Dựa trên Phụ lục 3 của Quyết định số 1567/QĐ-BKHCN đối với ngành ""Sắt thép"", giải pháp **""Thanh toán không dùng tiền mặt""** thuộc nhóm giải pháp *Quản lý vận hành* có thông tin phụ thuộc như sau:
+
+* **Phụ thuộc vào:** Đặt hàng qua website hoặc ứng dụng
+* **Lý do phụ thuộc:** Thanh toán được thực hiện sau khi khách hàng đặt hàng online."
+84,"table_semantics","Theo bảng quan hệ phụ thuộc các giải pháp của ngành 'Sắt thép' trong Phụ lục 3 của Quyết định 1567/QĐ-BKHCN, giải pháp 'Trợ lý ảo/chatbot' phụ thuộc vào giải pháp nào?","Phụ thuộc vào giải pháp 'Website' vì chatbot thường được triển khai trên nền tảng website hoặc app để hỗ trợ khách hàng.",5,"Dựa trên các đoạn tài liệu ngữ cảnh được cung cấp, tài liệu không chứa đủ thông tin để trả lời câu hỏi này về giải pháp 'Trợ lý ảo/chatbot' trong ngành 'Sắt thép' phụ thuộc vào giải pháp nào.",5,"Theo tài liệu được cung cấp, đối với ngành **Sắt thép**, giải pháp **'Trợ lý ảo/chatbot'** thuộc nhóm giải pháp *Marketing/ Bán hàng/ Phân tích* phụ thuộc vào giải pháp **Website** với lý do: Chatbot thường được triển khai trên nền tảng website hoặc app để hỗ trợ khách."
+85,"table_semantics","Theo bảng quan hệ phụ thuộc các giải pháp của ngành 'Sắt thép' trong Phụ lục 3 của Quyết định 1567/QĐ-BKHCN, giải pháp 'Quảng cáo số' phụ thuộc vào giải pháp nào và lý do cụ thể là gì?","Phụ thuộc vào giải pháp 'Website' vì quảng cáo số thường dẫn về website để tăng lượt tiếp cận và chuyển đổi.",5,"Dựa trên tài liệu được cung cấp, đối với ngành ""Sắt thép"":
+- **Giải pháp phụ thuộc:** Quảng cáo số
+- **Phụ thuộc vào:** Website
+- **Lý do cụ thể:** Quảng cáo số thường dẫn về website để tăng lượt tiếp cận và chuyển đổi.",5,"Theo Quyết định số 1567/QĐ-BKHCN, giải pháp **'Quảng cáo số'** (thuộc ngành Sắt thép) phụ thuộc vào giải pháp:
+* **Phụ thuộc vào:** Website
+* **Lý do phụ thuộc:** Quảng cáo số thường dẫn về website để tăng lượt tiếp cận và chuyển đổi."
+86,"table_semantics","Theo bảng quan hệ phụ thuộc giải pháp ngành 'Du lịch – lữ hành' trong Phụ lục 3 của Quyết định 1567/QĐ-BKHCN, giải pháp 'Hệ thống quản lý đặt dịch vụ' phụ thuộc vào giải pháp nào?","Phụ thuộc vào giải pháp 'Phần mềm quản lý doanh nghiệp du lịch tổng thể' vì quản lý đặt dịch vụ là một phần của hệ thống tổng thể.",5,"Tài liệu được cung cấp không đủ thông tin để trả lời câu hỏi này.",5,"Theo bảng quan hệ phụ thuộc giải pháp ngành 'Du lịch – lữ hành' trong Phụ lục 3 của Quyết định 1567/QĐ-BKHCN, giải pháp 'Hệ thống quản lý đặt dịch vụ' phụ thuộc vào giải pháp: **Phần mềm quản lý doanh nghiệp du lịch tổng thể**. 
+
+*(Lý do phụ thuộc: Quản lý đặt dịch vụ là một phần của hệ thống tổng thể).*"
+87,"table_semantics","Theo bảng quan hệ phụ thuộc giải pháp ngành 'Du lịch – lữ hành' trong Phụ lục 3 của Quyết định 1567/QĐ-BKHCN, giải pháp 'Hệ thống loyalty program (khách hàng thân thiết)' phụ thuộc vào giải pháp nào?","Phụ thuộc vào giải pháp 'Hệ thống CRM chăm sóc khách hàng du lịch' vì chương trình khách hàng thân thiết dựa trên lịch sử và hành vi mua tour lưu trong CRM.",5,"Dựa vào tài liệu được cung cấp, giải pháp ""Hệ thống loyalty program (khách hàng thân thiết)"" (STT 18 ngành Du lịch – lữ hành) phụ thuộc vào:
+
+* **Giải pháp:** Hệ thống CRM chăm sóc khách hàng du lịch
+* **Lý do phụ thuộc:** Chương trình khách hàng thân thiết dựa trên lịch sử và hành vi mua tour.",5,"Theo bảng quan hệ phụ thuộc giải pháp ngành ""Du lịch, lữ hành"" trong Phụ lục 3 của Quyết định 1567/QĐ-BKHCN, giải pháp **'Hệ thống loyalty program (khách hàng thân thiết)'** phụ thuộc vào giải pháp:
+
+* **Hệ thống CRM chăm sóc khách hàng du lịch** 
+*(Với lý do phụ thuộc: Chương trình khách hàng thân thiết dựa trên lịch sử và hành vi mua tour).*"
+88,"table_semantics","Theo bảng quan hệ phụ thuộc giải pháp ngành 'Ô tô - Xe máy' trong Phụ lục 3 của Quyết định 1567/QĐ-BKHCN, giải pháp 'Quản lý kho phụ tùng, sản phẩm, nhà cung cấp' phụ thuộc vào giải pháp nào?","Phụ thuộc vào giải pháp 'Hệ thống xử lý quy trình bán hàng' vì quản lý kho cần đồng bộ theo quy trình bán hàng để cập nhật tồn kho.",5,"Dựa vào tài liệu được cung cấp, trong ngành ""Ô tô - Xe máy"", giải pháp **'Quản lý kho phụ tùng, sản phẩm, nhà cung cấp'** (thuộc nhóm giải pháp Quản lý vận hành) phụ thuộc vào giải pháp: **Hệ thống xử lý quy trình bán hàng**. 
+
+Lý do phụ thuộc: Quản lý kho cần đồng bộ theo quy trình bán hàng để cập nhật tồn kho.",5,"Dựa trên tài liệu được cung cấp, đối với ngành 'Ô tô – xe máy', giải pháp **'Quản lý kho phụ tùng, sản phẩm, nhà cung cấp'** phụ thuộc vào giải pháp: **Hệ thống xử lý quy trình bán hàng**. 
+
+Lý do phụ thuộc: Quản lý kho cần đồng bộ theo quy trình bán hàng để cập nhật tồn kho."
+89,"table_semantics","Theo bảng quan hệ phụ thuộc giải pháp ngành 'Ô tô - Xe máy' trong Phụ lục 3 của Quyết định 1567/QĐ-BKHCN, giải pháp 'Quản lý dịch vụ cho thuê xe' phụ thuộc vào giải pháp nào và lý do cụ thể là gì?","Phụ thuộc vào giải pháp 'Hệ thống xử lý quy trình bán hàng' vì dịch vụ cho thuê xe là một phần mở rộng của quy trình bán hàng.",5,"Dựa trên tài liệu được cung cấp, đối với ngành 'Ô tô - Xe máy', giải pháp **'Quản lý dịch vụ cho thuê xe'**:
+
+* **Phụ thuộc vào:** Hệ thống xử lý quy trình bán hàng
+* **Lý do phụ thuộc:** Dịch vụ cho thuê xe là một phần mở rộng của quy trình bán hàng.",5,"Dựa theo tài liệu ngữ cảnh được cung cấp, đối với ngành 'Ô tô – xe máy', giải pháp **'Quản lý dịch vụ cho thuê xe'** có thông tin phụ thuộc như sau:
+
+* **Phụ thuộc vào:** Hệ thống xử lý quy trình bán hàng
+* **Lý do cụ thể:** Dịch vụ cho thuê xe là một phần mở rộng của quy trình bán hàng."
+90,"table_semantics","Theo bảng quan hệ phụ thuộc giải pháp ngành 'Ô tô - Xe máy' trong Phụ lục 3 của Quyết định 1567/QĐ-BKHCN, giải pháp 'Omnichannel loyalty (chăm sóc khách hàng đa nền tảng)' phụ thuộc vào giải pháp nào và lý do là gì?","Phụ thuộc vào giải pháp 'Phần mềm CRM (quản lý khách hàng, nhà cung cấp)' vì việc chăm sóc khách hàng đa nền tảng yêu cầu dữ liệu từ CRM để cá nhân hóa dịch vụ.",5,"Dựa trên tài liệu được cung cấp, giải pháp ""Omnichannel loyalty (chăm sóc khách hàng đa nền tảng)"" thuộc ngành Ô tô - Xe máy phụ thuộc và có lý do như sau:
+
+* **Phụ thuộc vào:** Phần mềm CRM (quản lý khách hàng, nhà cung cấp)
+* **Lý do phụ thuộc:** Chăm sóc khách hàng đa nền tảng yêu cầu dữ liệu từ CRM để cá nhân hóa dịch vụ.",5,"Theo bảng quan hệ phụ thuộc giải pháp ngành 'Ô tô - Xe máy' trong Phụ lục 3 của Quyết định 1567/QĐ-BKHCN, giải pháp **'Omnichannel loyalty (chăm sóc khách hàng đa nền tảng)'**:
+
+* **Phụ thuộc vào:** Phần mềm CRM (quản lý khách hàng, nhà cung cấp)
+* **Lý do phụ thuộc:** Chăm sóc khách hàng đa nền tảng yêu cầu dữ liệu từ CRM để cá nhân hóa dịch vụ."
+91,"target_audience_sme_lse","Theo Phụ lục 2 của Quyết định 1567/QĐ-BKHCN, Bộ chỉ số đánh giá mức độ chuyển đổi số này áp dụng cho đối tượng doanh nghiệp nào và đối tượng nào được khuyến khích sử dụng?","Bộ chỉ số trong Phụ lục 2 áp dụng cho các doanh nghiệp lớn; đồng thời khuyến khích các doanh nghiệp quy mô vừa muốn hướng đến các hoạt động chuyển đổi một cách toàn diện, chuyên nghiệp có thể sử dụng.",5,"Dựa trên tài liệu được cung cấp (Phụ lục II của Quyết định số 1567/QĐ-BKHCN), thông tin về đối tượng áp dụng và đối tượng được khuyến khích sử dụng Bộ chỉ số đánh giá mức độ chuyển đổi số doanh nghiệp lớn như sau:
+
+- **Đối tượng áp dụng:** Các doanh nghiệp lớn.
+- **Đối tượng được khuyến khích sử dụng:** Khuyến khích các doanh nghiệp quy mô vừa muốn hướng đến các hoạt động chuyển đổi một cách toàn diện, chuyên nghiệp có thể sử dụng Bộ chỉ số này để đánh giá nhằm tăng năng lực cạnh tranh cũng như phát triển bền vững.",5,"Dựa trên tài liệu ngữ cảnh được cung cấp (Quyết định 1567/QĐ-BKHCN), việc áp dụng và khuyến khích sử dụng Bộ chỉ số đánh giá mức độ chuyển đổi số doanh nghiệp lớn (quy định tại Phụ lục 2) như sau:
+
+* **Đối tượng áp dụng chính:** Doanh nghiệp lớn.
+* **Đối tượng được khuyến khích sử dụng:** Các doanh nghiệp quy mô vừa muốn hướng đến các hoạt động chuyển đổi một cách toàn diện, chuyên nghiệp có thể sử dụng Bộ chỉ số này để đánh giá nhằm tăng năng lực cạnh tranh cũng như phát triển bền vững. 
+* Ngoài ra, các cơ quan, đơn vị, tổ chức khác cũng có thể tham khảo sử dụng Bộ chỉ số DBI để đánh giá xác định mức độ chuyển đổi số của mình và tự điều chỉnh hệ số đánh giá cho phù hợp với đặc thù của đơn vị."
+92,"target_audience_sme_lse","Trong Bộ chỉ số chuyển đổi số dành riêng cho doanh nghiệp lớn (Phụ lục 2 QĐ 1567/QĐ-BKHCN), Trụ cột 'Khách hàng' đánh giá khía cạnh nào trong hoạt động của doanh nghiệp?","Trụ cột Khách hàng đánh giá mức độ trưởng thành về quản trị trải nghiệm khách hàng làm căn cứ xây dựng, xác định chiến lược, tầm nhìn về trải nghiệm cũng như các hành động nhằm nâng cao sự hài lòng của khách hàng.",5,"Dựa trên tài liệu được cung cấp, trong Bộ chỉ số chuyển đổi số dành riêng cho doanh nghiệp lớn, Trụ cột ""Khách hàng"" đánh giá:
+
+Mức độ trưởng thành về quản trị trải nghiệm khách hàng làm căn cứ xây dựng, xác định chiến lược, tầm nhìn về trải nghiệm cũng như các hành động nhằm thúc đẩy gia tăng trải nghiệm, gắn kết với khách hàng trên toàn bộ hành trình số hoặc hợp nhất hành trình O2O (Online to Offline) trong toàn bộ vòng đời của khách hàng.",5,"Dựa trên tài liệu được cung cấp, Trụ cột 'Khách hàng' đánh giá mức độ trưởng thành về quản trị trải nghiệm khách hàng, làm căn cứ xây dựng, xác định chiến lược, tầm nhìn về trải nghiệm cũng như các hành động nhằm thúc đẩy gia tăng trải nghiệm, gắn kết với khách hàng trên toàn bộ hành trình số hoặc hợp nhất hành trình O2O (Online to Offline) trong toàn bộ vòng đời của khách hàng."
+93,"target_audience_sme_lse","Theo Điều 5 Luật Hỗ trợ doanh nghiệp nhỏ và vừa (Luật số 04/2017/QH14), doanh nghiệp siêu nhỏ trong lĩnh vực thương mại và dịch vụ được xác định căn cứ vào những tiêu chí cụ thể nào về số lao động và tài chính?","Doanh nghiệp siêu nhỏ trong lĩnh vực thương mại, dịch vụ sử dụng lao động có tham gia bảo hiểm xã hội bình quân năm không quá 10 người và đáp ứng một trong hai tiêu chí: tổng doanh thu của năm không quá 10 tỷ đồng hoặc tổng nguồn vốn của năm không quá 3 tỷ đồng.",5,"Dựa trên các tài liệu ngữ cảnh được cung cấp, doanh nghiệp siêu nhỏ trong lĩnh vực thương mại và dịch vụ được xác định dựa trên các tiêu chí cụ thể sau:
+
+* **Về số lao động:** Sử dụng lao động có tham gia bảo hiểm xã hội bình quân năm không quá 10 người.
+* **Về tài chính:** Tổng doanh thu của năm không quá 10 tỷ đồng hoặc tổng nguồn vốn của năm không quá 3 tỷ đồng.",5,"Dựa trên các tài liệu được cung cấp, Điều 5 của Luật Hỗ trợ doanh nghiệp nhỏ và vừa (Luật số 04/2017/QH14) quy định về **""Nguyên tắc hỗ trợ doanh nghiệp nhỏ và vừa""**, chứ không quy định về các tiêu chí xác định doanh nghiệp siêu nhỏ trong lĩnh vực thương mại và dịch vụ. 
+
+Các tiêu chí cụ thể về số lao động và tài chính để xác định doanh nghiệp siêu nhỏ trong lĩnh vực thương mại và dịch vụ được quy định tại Khoản 1 Điều 5 của **Nghị định số 80/2021/NĐ-CP** (Nghị định quy định chi tiết và hướng dẫn thi hành một số điều của Luật Hỗ trợ doanh nghiệp nhỏ và vừa), cụ thể như sau:
+- Sử dụng lao động có tham gia bảo hiểm xã hội bình quân năm không quá 10 người; và
+- Tổng doanh thu của năm không quá 10 tỷ đồng hoặc tổng nguồn vốn của năm không quá 3 tỷ đồng."
+94,"target_audience_sme_lse","Theo Quyết định số 433/QĐ-TTg, mục tiêu cụ thể đặt ra đến năm 2030 đối với việc chuyển đổi số cho các doanh nghiệp nhỏ và vừa (SME) là gì?","Theo Quyết định 433/QĐ-TTg, mục tiêu đến năm 2030 là 100% doanh nghiệp nhỏ và vừa được tiếp cận, nâng cao nhận thức về chuyển đổi số; tối thiểu 200.000 doanh nghiệp nhỏ và vừa được nhận các hỗ trợ từ Đề án như sử dụng công cụ tự đánh giá mức độ sẵn sàng chuyển đổi số, hỗ trợ tư vấn và giải pháp chuyển đổi số.",5,"Dựa trên tài liệu được cung cấp, các mục tiêu cụ thể đến năm 2030 đối với việc chuyển đổi số cho các doanh nghiệp nhỏ và vừa (SME) theo Quyết định số 433/QĐ-TTg bao gồm:
+
+- **Phấn đấu hỗ trợ ít nhất 500.000 doanh nghiệp nhỏ và vừa** thông qua các hoạt động của Đề án (như đánh giá mức độ sẵn sàng, thử nghiệm và ứng dụng sản phẩm, giải pháp về chuyển đổi số, tư vấn, đào tạo, nâng cao năng lực số). Trong đó, **ít nhất 300.000 doanh nghiệp nhỏ và vừa** được hỗ trợ ứng dụng sản phẩm, giải pháp công nghệ số, nền tảng số, trí tuệ nhân tạo.
+- **Hình thành nhóm 200 doanh nghiệp nhỏ và vừa tiêu biểu** về chuyển đổi số trong các ngành, lĩnh vực quan trọng như: khoa học - công nghệ, công nghiệp chế biến, chế tạo, nông nghiệp, y tế, thương mại, logistics, tài chính, giáo dục và du lịch.
+- **Phát triển mạng lưới tư vấn viên chuyển đổi số** với ít nhất 500 tổ chức, cá nhân tham gia, đáp ứng tiêu chí về năng lực chuyên môn, kinh nghiệm thực tiễn để đồng hành cùng doanh nghiệp nhỏ và vừa.",5,"Dựa trên tài liệu được cung cấp, các mục tiêu cụ thể đặt ra đến năm 2030 đối với việc chuyển đổi số cho các doanh nghiệp nhỏ và vừa (SME) theo Quyết định số 433/QĐ-TTg bao gồm:
+
+- **Về số lượng doanh nghiệp được hỗ trợ:** Phấn đấu ít nhất 500.000 doanh nghiệp nhỏ và vừa được hỗ trợ thông qua các hoạt động của Đề án (như đánh giá mức độ sẵn sàng, thử nghiệm và ứng dụng sản phẩm, giải pháp về chuyển đổi số, tư vấn về chuyển đổi số, đào tạo, nâng cao năng lực số); trong đó, ít nhất 300.000 doanh nghiệp nhỏ và vừa được hỗ trợ ứng dụng sản phẩm, giải pháp công nghệ số, nền tảng số, trí tuệ nhân tạo.
+- **Về nhóm doanh nghiệp tiêu biểu:** Hình thành nhóm 200 doanh nghiệp nhỏ và vừa tiêu biểu về chuyển đổi số trong các ngành, lĩnh vực quan trọng như: khoa học - công nghệ, công nghiệp chế biến, chế tạo, nông nghiệp, y tế, thương mại, logistics, tài chính, giáo dục và du lịch.
+- **Về mạng lưới tư vấn viên:** Phát triển mạng lưới tư vấn viên chuyển đổi số với ít nhất 500 tổ chức, cá nhân tham gia, đáp ứng tiêu chí về năng lực chuyên môn, kinh nghiệm thực tiễn để đồng hành cùng doanh nghiệp nhỏ và vừa."
+95,"target_audience_sme_lse","Theo Nghị quyết số 57-NQ/TW của Bộ Chính trị, Đảng và Nhà nước định hướng cơ chế, chính sách hỗ trợ hình thành và phát triển các doanh nghiệp công nghệ số chiến lược quy mô lớn trong nước nhằm mục đích gì?","Có cơ chế, chính sách hỗ trợ hình thành và phát triển một số doanh nghiệp công nghệ số chiến lược trong nước quy mô lớn để phát triển hạ tầng số, dẫn dắt chuyển đổi số quốc gia và đủ năng lực cạnh tranh quốc tế.",5,"Dựa trên tài liệu được cung cấp, Đảng và Nhà nước định hướng cơ chế, chính sách hỗ trợ hình thành và phát triển các doanh nghiệp công nghệ số chiến lược quy mô lớn trong nước nhằm mục đích:
+
+* Phát triển hạ tầng số.
+* Dẫn dắt chuyển đổi số quốc gia (hoặc dẫn dắt chuyển đổi số).
+* Đủ năng lực cạnh tranh quốc tế.",5,"Theo Nghị quyết số 57-NQ/TW của Bộ Chính trị, cơ chế, chính sách hỗ trợ hình thành và phát triển các doanh nghiệp công nghệ số chiến lược quy mô lớn trong nước được định hướng nhằm các mục đích sau:
+- Phát triển hạ tầng số.
+- Dẫn dắt chuyển đổi số quốc gia.
+- Đủ năng lực cạnh tranh quốc tế."
+96,"industry_domain_specific","Theo Nghị quyết số 57-NQ/TW của Bộ Chính trị, việc đẩy mạnh ứng dụng công nghệ số và sản xuất thông minh được định hướng tập trung vào những ngành, lĩnh vực trọng điểm nào?","Đẩy mạnh sản xuất thông minh trong các ngành, lĩnh vực trọng điểm gồm: Nông nghiệp, thương mại, tài chính, giáo dục, y tế, giao thông, logistics.",5,"Dựa vào tài liệu được cung cấp, việc đẩy mạnh ứng dụng công nghệ số và sản xuất thông minh được định hướng tập trung vào các lĩnh vực trọng điểm sau:
+
+- **Các lĩnh vực trọng điểm theo Mục 177 và mục q phần VII:** Nông nghiệp, công nghiệp, thương mại, tài chính, giáo dục, y tế, giao thông, xây dựng, logistics, du lịch,...
+- **Các lĩnh vực được ưu tiên chuyển đổi số trước** (do có tác động xã hội, liên quan hàng ngày tới người dân, thay đổi nhận thức nhanh nhất, mang lại hiệu quả, giúp tiết kiệm chi phí): Y tế, Giáo dục, Tài chính - Ngân hàng, Nông nghiệp, Giao thông vận tải và logistics, Năng lượng, Tài nguyên và Môi trường, Sản xuất công nghiệp.",5,"Theo Nghị quyết số 57-NQ/TW của Bộ Chính trị, việc đẩy mạnh ứng dụng công nghệ số và sản xuất thông minh được định hướng tập trung vào các ngành, lĩnh vực trọng điểm sau:
+
+- Nông nghiệp
+- Thương mại
+- Tài chính
+- Giáo dục
+- Y tế
+- Giao thông
+- Logistics"
+97,"industry_domain_specific","Theo bảng quan hệ phụ thuộc các giải pháp của ngành 'Logistics' trong Phụ lục 3 của Quyết định 1567/QĐ-BKHCN, giải pháp 'Control Tower - Quản lý toàn bộ chuỗi cung ứng trên 1 nền tảng' phụ thuộc vào giải pháp nào và vì lý do gì?","Giải pháp 'Control Tower - Quản lý toàn bộ chuỗi cung ứng trên 1 nền tảng' phụ thuộc vào giải pháp 'Hệ thống vận hành logistics toàn diện (có tích hợp WMS-TMS-OMS)' vì lý do: Control Tower tổng hợp toàn bộ dữ liệu chuỗi cung ứng từ hệ thống logistics tích hợp.",5,"Dựa trên tài liệu được cung cấp, giải pháp ""Control Tower - Quản lý toàn bộ chuỗi cung ứng trên 1 nền tảng"" (thuộc nhóm giải pháp Quản trị điều hành của ngành Logistics) có thông tin chi tiết như sau:
+
+* **Phụ thuộc vào:** Hệ thống vận hành logistics toàn diện (có tích hợp WMS-TMS-OMS).
+* **Lý do phụ thuộc:** Control Tower tổng hợp toàn bộ dữ liệu chuỗi cung ứng từ hệ thống logistics tích hợp.",5,"Dựa trên tài liệu được cung cấp, đối với giải pháp **'Control Tower - Quản lý toàn bộ chuỗi cung ứng trên 1 nền tảng'** thuộc ngành 'Logistics':
+
+* **Phụ thuộc vào:** Hệ thống vận hành logistics toàn diện (có tích hợp WMS-TMS-OMS).
+* **Lý do phụ thuộc:** Control Tower tổng hợp toàn bộ dữ liệu chuỗi cung ứng từ hệ thống logistics tích hợp."
+98,"industry_domain_specific","Theo bảng quan hệ phụ thuộc các giải pháp của ngành 'Dược phẩm' trong Phụ lục 3 của Quyết định 1567/QĐ-BKHCN, giải pháp 'Tích hợp nền tảng bán hàng đa kênh (nhà thuốc, website, app)' phụ thuộc vào giải pháp nào và lý do phụ thuộc cụ thể là gì?","Giải pháp 'Tích hợp nền tảng bán hàng đa kênh (nhà thuốc, website, app)' phụ thuộc vào giải pháp 'Phần mềm bán hàng, quản lý đơn hàng' vì lý do: Bán hàng đa kênh cần đồng bộ hóa dữ liệu đơn hàng.",5,"Dựa trên tài liệu ngữ cảnh được cung cấp, giải pháp 'Tích hợp nền tảng bán hàng đa kênh (nhà thuốc, website, app)' của ngành Dược phẩm:
+
+- **Phụ thuộc vào:** Phần mềm bán hàng, quản lý đơn hàng
+- **Lý do phụ thuộc cụ thể:** Bán hàng đa kênh cần đồng bộ hóa dữ liệu đơn hàng.",5,"Dựa trên các tài liệu ngữ cảnh được cung cấp, đối với ngành 'Dược phẩm' trong Phụ lục 3 của Quyết định 1567/QĐ-BKHCN:
+
+- **Giải pháp phụ thuộc:** Tích hợp nền tảng bán hàng đa kênh (nhà thuốc, website, app)
+- **Phụ thuộc vào giải pháp:** Phần mềm bán hàng, quản lý đơn hàng
+- **Lý do phụ thuộc cụ thể:** Bán hàng đa kênh cần đồng bộ hóa dữ liệu đơn hàng."
+99,"industry_domain_specific","Theo bảng quan hệ phụ thuộc các giải pháp của ngành 'Nông nghiệp' trong Phụ lục 3 của Quyết định 1567/QĐ-BKHCN, giải pháp 'Dự báo sâu bệnh, thời tiết bằng AI' phụ thuộc vào giải pháp nào và vì lý do gì?","Giải pháp 'Dự báo sâu bệnh, thời tiết bằng AI' phụ thuộc vào giải pháp 'Giám sát nhiệt độ, độ ẩm bằng loT' vì lý do: AI cần dữ liệu môi trường để dự báo sâu bệnh và thời tiết.",5,"Dựa trên tài liệu được cung cấp, giải pháp 'Dự báo sâu bệnh, thời tiết bằng AI' (thuộc nhóm Quản lý vận hành) phụ thuộc vào giải pháp:
+
+* **Phụ thuộc vào:** Giám sát nhiệt độ, độ ẩm bằng loT.
+* **Lý do phụ thuộc:** AI cần dữ liệu môi trường để dự báo sâu bệnh và thời tiết.",5,"Theo bảng quan hệ phụ thuộc các giải pháp của ngành 'Nông nghiệp' trong Phụ lục 3 của Quyết định 1567/QĐ-BKHCN, giải pháp **'Dự báo sâu bệnh, thời tiết bằng AI'** phụ thuộc vào giải pháp **'Giám sát nhiệt độ, độ ẩm bằng loT'** với lý do: *AI cần dữ liệu môi trường để dự báo sâu bệnh và thời tiết.*"
+100,"industry_domain_specific","Theo bảng quan hệ phụ thuộc các giải pháp của ngành 'Nông nghiệp' trong Phụ lục 3 của Quyết định 1567/QĐ-BKHCN, giải pháp 'Phần mềm truy xuất theo tiêu chuẩn quốc tế (GlobalGAP, HACCP...)' phụ thuộc vào giải pháp nào và vì lý do gì?","Giải pháp 'Phần mềm truy xuất theo tiêu chuẩn quốc tế (GlobalGAP, HACCP...)' phụ thuộc vào giải pháp 'Hệ thống quản lý truy xuất nguồn gốc' vì lý do: Truy xuất theo tiêu chuẩn cần dữ liệu nguồn gốc nông sản.",5,"Dựa trên tài liệu được cung cấp, giải pháp **'Phần mềm truy xuất theo tiêu chuẩn quốc tế (GlobalGAP, HACCP...)'** phụ thuộc vào:
+
+* **Phụ thuộc vào:** Hệ thống quản lý truy xuất nguồn gốc
+* **Lý do phụ thuộc:** Truy xuất theo tiêu chuẩn cần dữ liệu nguồn gốc nông sản.",5,"Dựa trên Quyết định 1567/QĐ-BKHCN, đối với ngành **Nông nghiệp**, giải pháp **""Phần mềm truy xuất theo tiêu chuẩn quốc tế (GlobalGAP, HACCP...)""** phụ thuộc vào và có lý do phụ thuộc như sau:
+
+* **Phụ thuộc vào:** Hệ thống quản lý truy xuất nguồn gốc
+* **Lý do phụ thuộc:** Truy xuất theo tiêu chuẩn cần dữ liệu nguồn gốc nông sản."
+101,"natural_user_query","Dữ liệu cá nhân cơ bản của công dân bao gồm những thông tin nào?","Dữ liệu cá nhân cơ bản bao gồm: Họ, chữ đệm và tên khai sinh; ngày, tháng, năm sinh; giới tính; nơi sinh, nơi thường trú, nơi tạm trú, nơi ở hiện tại; quốc tịch; hình ảnh cá nhân; số điện thoại, số CCCD/định danh cá nhân, số hộ chiếu, số bảo hiểm y tế; tình trạng hôn nhân và thông tin về mối quan hệ gia đình.",5,"Dựa trên tài liệu được cung cấp, dữ liệu cá nhân cơ bản bao gồm những thông tin sau:
+
+a) Họ, chữ đệm và tên khai sinh, tên gọi khác (nếu có);
+b) Ngày, tháng, năm sinh; ngày, tháng, năm chết hoặc mất tích;
+c) Giới tính;
+d) Nơi sinh, nơi đăng ký khai sinh, nơi thường trú, nơi tạm trú, nơi ở hiện tại, quê quán, địa chỉ liên hệ;
+đ) Quốc tịch;
+e) Hình ảnh của cá nhân;
+g) Số điện thoại, số chứng minh nhân dân, số định danh cá nhân, số hộ chiếu, số giấy phép lái xe, số biển số xe, số mã số thuế cá nhân, số bảo hiểm xã hội, số thẻ bảo hiểm y tế;
+h) Tình trạng hôn nhân;
+i) Thông tin về mối quan hệ gia đình (cha mẹ, con cái);
+k) Thông tin về tài khoản số của cá nhân; dữ liệu cá nhân phản ánh hoạt động, lịch sử hoạt động trên không gian mạng;
+l) Các thông tin khác gắn liền với một con người cụ thể hoặc giúp xác định một con người cụ thể không thuộc quy định tại khoản 4 Điều này (dữ liệu cá nhân nhạy cảm).",5,"Căn cứ theo Khoản 3 Điều 2 Nghị định 13/2023/NĐ-CP về Bảo vệ dữ liệu cá nhân, dữ liệu cá nhân cơ bản bao gồm những thông tin sau:
+
+a) Họ, chữ đệm và tên khai sinh, tên gọi khác (nếu có);
+b) Ngày, tháng, năm sinh; ngày, tháng, năm chết hoặc mất tích;
+c) Giới tính;
+d) Nơi sinh, nơi đăng ký khai sinh, nơi thường trú, nơi tạm trú, nơi ở hiện tại, quê quán, địa chỉ liên hệ;
+đ) Quốc tịch;
+e) Hình ảnh của cá nhân;
+g) Số điện thoại, số chứng minh nhân dân, số định danh cá nhân, số hộ chiếu, số giấy phép lái xe, số biển số xe, số mã số thuế cá nhân, số bảo hiểm xã hội, số thẻ bảo hiểm y tế;
+h) Tình trạng hôn nhân;
+i) Thông tin về mối quan hệ gia đình (cha mẹ, con cái);
+k) Thông tin về tài khoản số của cá nhân; dữ liệu cá nhân phản ánh hoạt động, lịch sử hoạt động trên không gian mạng;
+l) Các thông tin khác gắn liền với một con người cụ thể hoặc giúp xác định một con người cụ thể không thuộc quy định về dữ liệu cá nhân nhạy cảm tại khoản 4 Điều 2 của Nghị định này."
+102,"natural_user_query","Dữ liệu cá nhân nhạy cảm là gì và bao gồm những loại thông tin nào?","Dữ liệu cá nhân nhạy cảm là dữ liệu gắn liền với quyền riêng tư của cá nhân mà khi bị xâm phạm sẽ gây ảnh hưởng trực tiếp tới quyền lợi hợp pháp, bao gồm: Quan điểm chính trị, tôn giáo; tình trạng sức khỏe trong bệnh án; nguồn gốc di truyền, sinh trắc học; xu hướng tình dục; dữ liệu tội phạm; dữ liệu vị trí và thông tin tài khoản, tiền gửi ngân hàng.",5,"Dựa trên tài liệu được cung cấp, dữ liệu cá nhân nhạy cảm được định nghĩa là dữ liệu cá nhân gắn liền với quyền riêng tư của cá nhân mà khi bị xâm phạm sẽ gây ảnh hưởng trực tiếp tới quyền và lợi ích hợp pháp của cá nhân. 
+
+Dữ liệu cá nhân nhạy cảm bao gồm các loại thông tin sau:
+a) Quan điểm chính trị, quan điểm tôn giáo;
+b) Tình trạng sức khỏe và đời tư được ghi trong hồ sơ bệnh án, không bao gồm thông tin về nhóm máu;
+c) Thông tin liên quan đến nguồn gốc chủng tộc, nguồn gốc dân tộc;
+d) Thông tin về đặc điểm di truyền được thừa hưởng hoặc có được của cá nhân;
+đ) Thông tin về thuộc tính vật lý, đặc điểm sinh học riêng của cá nhân;
+e) Thông tin về đời sống tình dục, xu hướng tình dục của cá nhân;
+g) Dữ liệu về tội phạm, hành vi phạm tội được thu thập, lưu trữ bởi các cơ quan thực thi pháp luật;
+h) Thông tin khách hàng của tổ chức tín dụng, chi nhánh ngân hàng nước ngoài, tổ chức cung ứng dịch vụ trung gian thanh toán, các tổ chức được phép khác, gồm: thông tin định danh khách hàng theo quy định của pháp luật, thông tin về tài khoản, thông tin về tiền gửi, thông tin về tài sản gửi, thông tin về giao dịch, thông tin về tổ chức, cá nhân là bên bảo đảm tại tổ chức tín dụng, chi nhánh ngân hàng, tổ chức cung ứng dịch vụ trung gian thanh toán;
+i) Dữ liệu về vị trí của cá nhân được xác định qua dịch vụ định vị;
+k) Dữ liệu cá nhân khác được pháp luật quy định là đặc thù và cần có biện pháp bảo mật cần thiết.",5,"Căn cứ theo Khoản 4 Điều 2 Nghị định 13/2023/NĐ-CP về Bảo vệ dữ liệu cá nhân:
+
+**Dữ liệu cá nhân nhạy cảm** là dữ liệu cá nhân gắn liền với quyền riêng tư của cá nhân mà khi bị xâm phạm sẽ gây ảnh hưởng trực tiếp tới quyền và lợi ích hợp pháp của cá nhân.
+
+Dữ liệu cá nhân nhạy cảm bao gồm các loại thông tin sau:
+a) Quan điểm ​​chính trị, quan điểm tôn giáo;
+b) Tình trạng sức khỏe và đời tư được ghi trong hồ sơ bệnh án, không bao gồm thông tin về nhóm máu;
+c) Thông tin liên quan đến nguồn gốc chủng tộc, nguồn gốc dân tộc;
+d) Thông tin về đặc điểm di truyền được thừa hưởng hoặc có được của cá nhân;
+đ) Thông tin về thuộc tính vật lý, đặc điểm sinh học riêng của cá nhân;
+e) Thông tin về đời sống tình dục, xu hướng tình dục của cá nhân;
+g) Dữ liệu về tội phạm, hành vi phạm tội được thu thập, lưu trữ bởi các cơ quan thực thi pháp luật;
+h) Thông tin khách hàng của tổ chức tín dụng, chi nhánh ngân hàng nước ngoài, tổ chức cung ứng dịch vụ trung gian thanh toán, các tổ chức được phép khác, gồm: thông tin định danh khách hàng theo quy định của pháp luật, thông tin về tài khoản, thông tin về tiền gửi, thông tin về tài sản gửi, thông tin về giao dịch, thông tin về tổ chức, cá nhân là bên bảo đảm tại tổ chức tín dụng, chi nhánh ngân hàng, tổ chức cung ứng dịch vụ trung gian thanh toán;
+i) Dữ liệu về vị trí của cá nhân được xác định qua dịch vụ định vị;
+k) Dữ liệu cá nhân khác được pháp luật quy định là đặc thù và cần có biện pháp bảo mật cần thiết."
+103,"natural_user_query","Khi xảy ra sự cố lộ lọt dữ liệu cá nhân thì doanh nghiệp phải thông báo cho Bộ Công an trong thời hạn bao lâu?","Doanh nghiệp (Bên Kiểm soát dữ liệu cá nhân) phải thông báo cho Bộ Công an (Cục An ninh mạng và phòng, chống tội phạm sử dụng công nghệ cao) chậm nhất là 72 giờ sau khi xảy ra hành vi vi phạm hoặc phát hiện sự cố lộ lọt dữ liệu cá nhân.",5,"Dựa trên tài liệu được cung cấp, khi phát hiện xảy ra vi phạm quy định bảo vệ dữ liệu cá nhân (sự cố lộ lọt dữ liệu), Bên Kiểm soát dữ liệu cá nhân, Bên Kiểm soát và xử lý dữ liệu cá nhân phải thông báo cho Bộ Công an (Cục An ninh mạng và phòng, chống tội phạm sử dụng công nghệ cao) **chậm nhất 72 giờ sau khi xảy ra hành vi vi phạm** (theo Mẫu số 03 tại Phụ lục của Nghị định). 
+
+Trường hợp thông báo sau 72 giờ thì phải kèm theo lý do thông báo chậm, muộn.",5,"Theo Điều 23 của Nghị định 13/2023/NĐ-CP về Bảo vệ dữ liệu cá nhân, khi phát hiện xảy ra vi phạm quy định bảo vệ dữ liệu cá nhân (sự cố lộ lọt dữ liệu), Bên Kiểm soát dữ liệu cá nhân, Bên Kiểm soát và xử lý dữ liệu cá nhân phải thông báo cho Bộ Công an (Cục An ninh mạng và phòng, chống tội phạm sử dụng công nghệ cao) **chậm nhất 72 giờ sau khi xảy ra hành vi vi phạm**. 
+
+Trường hợp thông báo sau 72 giờ thì phải kèm theo lý do thông báo chậm, muộn."
+104,"natural_user_query","Nhà nước hỗ trợ mặt bằng sản xuất cho doanh nghiệp nhỏ và vừa như thế nào?","Ủy ban nhân dân cấp tỉnh trình Hội đồng nhân dân cùng cấp quyết định bố trí quỹ đất để hình thành, phát triển cụm công nghiệp, khu chế biến tập trung cho doanh nghiệp nhỏ và vừa; đồng thời thực hiện hỗ trợ giá thuê mặt bằng tại các khu công nghiệp, cụm công nghiệp.",5,"Dựa trên các tài liệu ngữ cảnh được cung cấp, việc Nhà nước hỗ trợ mặt bằng sản xuất cho doanh nghiệp nhỏ và vừa được thực hiện như sau:
+
+1. **Bố trí quỹ đất:** Căn cứ vào điều kiện quỹ đất thực tế tại địa phương, Ủy ban nhân dân cấp tỉnh trình Hội đồng nhân dân cùng cấp quyết định bố trí quỹ đất để hình thành, phát triển cụm công nghiệp; khu chế biến nông sản, lâm sản, thủy sản, hải sản tập trung cho doanh nghiệp nhỏ và vừa phù hợp với quy hoạch sử dụng đất đã được phê duyệt (Điều 11, khoản 1).
+
+2. **Hỗ trợ giá thuê mặt bằng:**
+   - Căn cứ vào điều kiện ngân sách địa phương, Ủy ban nhân dân cấp tỉnh trình Hội đồng nhân dân cùng cấp quyết định hỗ trợ giá thuê mặt bằng cho doanh nghiệp nhỏ và vừa tại các khu công nghiệp, khu công nghệ cao, cụm công nghiệp trên địa bàn. Thời gian hỗ trợ tối đa là 05 năm kể từ ngày ký hợp đồng thuê mặt bằng (Điều 11, khoản 2).
+   - Việc hỗ trợ giá thuê mặt bằng được thực hiện thông qua việc bù giá cho nhà đầu tư hạ tầng khu công nghiệp, khu công nghệ cao, cụm công nghiệp để giảm giá cho thuê mặt bằng đối với doanh nghiệp nhỏ và vừa. Số tiền bù giá được trừ vào số tiền thuê đất hoặc được hỗ trợ từ ngân sách địa phương (Điều 11, khoản 3).
+
+*Lưu ý:* Việc hỗ trợ mặt bằng sản xuất quy định tại Điều 11 **không áp dụng** đối với doanh nghiệp nhỏ và vừa có vốn đầu tư nước ngoài và doanh nghiệp nhỏ và vừa có vốn nhà nước (Điều 11, khoản 4).",5,"Dựa trên các tài liệu được cung cấp (cụ thể là Điều 11 của Luật Hỗ trợ doanh nghiệp nhỏ và vừa số 04/2017/QH14), Nhà nước hỗ trợ mặt bằng sản xuất cho doanh nghiệp nhỏ và vừa (SME) thông qua các hình thức sau:
+
+1. **Bố trí quỹ đất:**
+   * Căn cứ vào điều kiện quỹ đất thực tế tại địa phương, Ủy ban nhân dân cấp tỉnh trình Hội đồng nhân dân cùng cấp quyết định bố trí quỹ đất để hình thành và phát triển:
+     * Cụm công nghiệp.
+     * Khu chế biến nông sản, lâm sản, thủy sản, hải sản tập trung cho doanh nghiệp nhỏ và vừa phù hợp với quy hoạch sử dụng đất đã được phê duyệt.
+
+2. **Hỗ trợ giá thuê mặt bằng:**
+   * Căn cứ vào điều kiện ngân sách địa phương, Ủy ban nhân dân cấp tỉnh trình Hội đồng nhân dân cùng cấp quyết định hỗ trợ giá thuê mặt bằng cho doanh nghiệp nhỏ và vừa tại các khu công nghiệp, khu công nghệ cao, cụm công nghiệp trên địa bàn.
+   * Thời gian hỗ trợ tối đa là **05 năm** kể từ ngày ký hợp đồng thuê mặt bằng.
+   * **Phương thức thực hiện:** Việc hỗ trợ giá thuê mặt bằng được thực hiện thông qua việc bù giá cho nhà đầu tư hạ tầng khu công nghiệp, khu công nghệ cao, cụm công nghiệp để giảm giá cho thuê mặt bằng đối với doanh nghiệp nhỏ và vừa. Số tiền bù giá này được trừ vào số tiền thuê đất hoặc được hỗ trợ từ ngân sách địa phương.
+
+*Lưu ý:* Chính sách hỗ trợ mặt bằng sản xuất này **không áp dụng** đối với doanh nghiệp nhỏ và vừa có vốn đầu tư nước ngoài và doanh nghiệp nhỏ và vừa có vốn nhà nước."
+105,"natural_user_query","Doanh nghiệp nhỏ và vừa được hỗ trợ những gì để tiếp cận nguồn vốn tín dụng?","Doanh nghiệp nhỏ và vừa được các tổ chức tín dụng cấp tín dụng dựa trên xếp hạng tín nhiệm và biện pháp bảo đảm phù hợp; được Quỹ bảo lãnh tín dụng doanh nghiệp nhỏ và vừa cấp bảo lãnh tín dụng khi vay vốn.",5,"Dựa trên tài liệu được cung cấp, doanh nghiệp nhỏ và vừa được hỗ trợ các nội dung sau để tiếp cận tín dụng:
+
+1. Được cơ quan, tổ chức, cá nhân hỗ trợ xây dựng phương án sản xuất, kinh doanh khả thi, tăng cường năng lực quản trị, kỹ năng quản lý, minh bạch hóa tài chính của doanh nghiệp để nâng cao khả năng tiếp cận tín dụng.
+2. Được cấp bảo lãnh tín dụng tại Quỹ bảo lãnh tín dụng doanh nghiệp nhỏ và vừa theo quy định tại Điều 9 của Luật này.",5,"Dựa trên các tài liệu được cung cấp (Luật Hỗ trợ doanh nghiệp nhỏ và vừa số 04/2017/QH14), doanh nghiệp nhỏ và vừa được hỗ trợ tiếp cận tín dụng thông qua các nội dung sau:
+
+1. **Chính sách từ Chính phủ và tổ chức tín dụng (theo Khoản 1 Điều 8):**
+   - Trong từng thời kỳ, Chính phủ quyết định chính sách hỗ trợ tổ chức tín dụng tăng dư nợ cho vay đối với doanh nghiệp nhỏ và vừa.
+   - Khuyến khích tổ chức tín dụng cho vay đối với doanh nghiệp nhỏ và vừa dựa trên xếp hạng tín nhiệm doanh nghiệp và các biện pháp phù hợp khác.
+   - Khuyến khích thành lập tổ chức tư vấn độc lập để xếp hạng tín nhiệm doanh nghiệp nhỏ và vừa.
+
+2. **Hỗ trợ nâng cao năng lực nội tại (theo Khoản 2 Điều 8):**
+   - Doanh nghiệp được cơ quan, tổ chức, cá nhân hỗ trợ xây dựng phương án sản xuất, kinh doanh khả thi.
+   - Hỗ trợ tăng cường năng lực quản trị, kỹ năng quản lý và minh bạch hóa tài chính của doanh nghiệp nhằm nâng cao khả năng tiếp cận tín dụng.
+
+3. **Bảo lãnh tín dụng (theo Khoản 3 Điều 8 và Điều 9):**
+   - Doanh nghiệp nhỏ và vừa được cấp bảo lãnh tín dụng tại Quỹ bảo lãnh tín dụng doanh nghiệp nhỏ và vừa (là quỹ tài chính nhà nước ngoài ngân sách, hoạt động không vì mục tiêu lợi nhuận, do Ủy ban nhân dân cấp tỉnh thành lập). Việc bảo lãnh này dựa trên tài sản bảo đảm, phương án sản xuất kinh doanh khả thi hoặc xếp hạng tín nhiệm của doanh nghiệp.
+
+4. **Chính sách cấp bù lãi suất cho một số đối tượng cụ thể:**
+   - **Đối với doanh nghiệp nhỏ và vừa khởi nghiệp sáng tạo** (Điểm đ Khoản 2 Điều 17): Trong từng thời kỳ, Chính phủ quyết định chính sách cấp bù lãi suất đối với khoản vay của doanh nghiệp (thực hiện thông qua các tổ chức tín dụng).
+   - **Đối với doanh nghiệp nhỏ và vừa tham gia cụm liên kết ngành, chuỗi giá trị** trong lĩnh vực sản xuất, chế biến (Điểm đ Khoản 2 Điều 19): Trong từng thời kỳ, Chính phủ quyết định chính sách cấp bù lãi suất đối với khoản vay (thực hiện thông qua các tổ chức tín dụng)."
+106,"natural_user_query","Thông điệp dữ liệu có giá trị pháp lý tương đương văn bản gốc khi đáp ứng điều kiện nào?","Thông điệp dữ liệu có giá trị như bản gốc khi: (1) Thông tin được bảo đảm toàn vẹn kể từ khi được khởi tạo lần đầu dưới dạng hoàn chỉnh; (2) Thông tin có thể truy cập và sử dụng được dưới dạng hoàn chỉnh khi cần thiết.",5,"Dựa vào tài liệu được cung cấp, thông điệp dữ liệu được sử dụng và có giá trị như bản gốc khi đáp ứng đủ các yêu cầu sau đây (theo Điều 10):
+
+1. Thông tin trong thông điệp dữ liệu được bảo đảm toàn vẹn kể từ khi được khởi tạo lần đầu tiên dưới dạng một thông điệp dữ liệu hoàn chỉnh. (Thông tin được xem là toàn vẹn khi chưa bị thay đổi, trừ những thay đổi về hình thức phát sinh trong quá trình gửi, lưu trữ hoặc hiển thị thông điệp dữ liệu).
+2. Thông tin trong thông điệp dữ liệu có thể truy cập và sử dụng được dưới dạng hoàn chỉnh.",5,"Căn cứ theo Điều 10 Luật Giao dịch điện tử số 20/2023/QH15, thông điệp dữ liệu được sử dụng và có giá trị như bản gốc khi đáp ứng đủ các yêu cầu sau đây:
+
+1. Thông tin trong thông điệp dữ liệu được bảo đảm toàn vẹn kể từ khi được khởi tạo lần đầu tiên dưới dạng một thông điệp dữ liệu hoàn chỉnh. (Thông tin được xem là toàn vẹn khi chưa bị thay đổi, trừ những thay đổi về hình thức phát sinh trong quá trình gửi, lưu trữ hoặc hiển thị thông điệp dữ liệu).
+2. Thông tin trong thông điệp dữ liệu có thể truy cập và sử dụng được dưới dạng hoàn chỉnh."
+107,"natural_user_query","Chữ ký điện tử chuyên dùng bảo đảm an toàn có giá trị pháp lý như thế nào?","Chữ ký điện tử chuyên dùng bảo đảm an toàn hoặc chữ ký số có giá trị pháp lý tương đương chữ ký tay của cá nhân; đối với cơ quan, tổ chức thì có giá trị pháp lý tương đương con dấu của cơ quan, tổ chức đó.",5,"Dựa trên tài liệu được cung cấp, chữ ký điện tử chuyên dùng bảo đảm an toàn có giá trị pháp lý như sau:
+
+* Có giá trị pháp lý tương đương chữ ký của cá nhân đó trong văn bản giấy (Khoản 2 Điều 23).
+* Trường hợp pháp luật quy định văn bản phải được cơ quan, tổ chức xác nhận thì yêu cầu đó được xem là đáp ứng đối với một thông điệp dữ liệu nếu thông điệp dữ liệu đó được ký bằng chữ ký điện tử chuyên dùng bảo đảm an toàn của cơ quan, tổ chức đó (Khoản 3 phần đầu tài liệu).",5,"Dựa trên tài liệu được cung cấp (Luật Giao dịch điện tử số 20/2023/QH15, Điều 23), giá trị pháp lý của chữ ký điện tử chuyên dùng bảo đảm an toàn được quy định như sau:
+
+1. Chữ ký điện tử không bị phủ nhận giá trị pháp lý chỉ vì được thể hiện dưới dạng chữ ký điện tử.
+2. Chữ ký điện tử chuyên dùng bảo đảm an toàn có giá trị pháp lý tương đương chữ ký của cá nhân đó trong văn bản giấy.
+3. Trường hợp pháp luật quy định văn bản phải được cơ quan, tổ chức xác nhận thì yêu cầu đó được xem là đáp ứng đối với một thông điệp dữ liệu nếu thông điệp dữ liệu đó được ký bằng chữ ký điện tử chuyên dùng bảo đảm an toàn của cơ quan, tổ chức đó."
+108,"natural_user_query","Hợp đồng lao động điện tử cần có những thông tin cơ bản nào trên nền tảng số?","Hợp đồng lao động điện tử phải có mã ID định danh duy nhất do Nền tảng hợp đồng lao động điện tử cấp, thông tin người sử dụng lao động, thông tin người lao động (họ tên, mã định danh cá nhân), vị trí công việc, tiền lương và chữ ký điện tử hợp lệ của các bên.",5,"Dựa trên tài liệu được cung cấp, thông tin chủ yếu của hợp đồng lao động điện tử bao gồm:
+
+1. Mã định danh hợp đồng lao động điện tử
+2. Mã số hợp đồng lao động điện tử
+3. Thời hạn hợp đồng lao động điện tử
+4. Thời điểm bắt đầu thực hiện hợp đồng lao động điện tử
+5. Thời điểm chấm dứt thực hiện hợp đồng lao động điện tử
+6. Bảo hiểm xã hội/bảo hiểm y tế/bảo hiểm thất nghiệp
+7. Công việc (vị trí việc làm)
+8. Mức lương
+9. Phụ cấp lương
+10. Các khoản bổ sung
+11. Chế độ nâng bậc/ nâng lương
+12. Kỳ hạn trả lương
+13. Hình thức trả lương
+14. Chế độ và phúc lợi khác",5,"Dựa trên các tài liệu ngữ cảnh được cung cấp (cụ thể là danh mục dữ liệu trên Nền tảng hợp đồng lao động điện tử thuộc Thông tư số 08/2026/TT-BNV), thông tin về hợp đồng lao động điện tử được chia thành các nhóm dữ liệu chi tiết sau đây:
+
+**I. Thông tin người sử dụng lao động (doanh nghiệp, cơ quan, tổ chức, hợp tác xã...):**
+1. Tên người sử dụng lao động
+2. Địa chỉ
+3. Điện thoại
+4. Email
+5. Website
+6. Họ và tên người đại diện giao kết hợp đồng lao động điện tử
+7. Số định danh của người đại diện giao kết hợp đồng lao động điện tử
+8. Chức danh của người đại diện giao kết hợp đồng lao động điện tử
+
+**II. Thông tin người lao động:**
+1. Số định danh người lao động
+2. Họ và tên
+3. Địa chỉ nơi cư trú (nơi ở hiện tại)
+4. Số điện thoại
+5. Ngày tháng năm sinh
+6. Giới tính
+7. Email
+
+**III. Thông tin chủ yếu của hợp đồng lao động điện tử:**
+1. Mã định danh hợp đồng lao động điện tử
+2. Mã số hợp đồng lao động điện tử
+3. Thời hạn hợp đồng lao động điện tử
+4. Thời điểm bắt đầu thực hiện hợp đồng lao động điện tử
+5. Thời điểm chấm dứt thực hiện hợp đồng lao động điện tử
+6. Bảo hiểm xã hội/bảo hiểm y tế/bảo hiểm thất nghiệp
+7. Công việc (vị trí việc làm)
+8. Mức lương
+9. Phụ cấp lương
+10. Các khoản bổ sung
+11. Chế độ nâng bậc/ nâng lương
+12. Kỳ hạn trả lương
+13. Hình thức trả lương
+14. Chế độ và phúc lợi khác"
+109,"natural_user_query","Hệ thống thông tin cấp độ 3 là loại hệ thống thông tin như thế nào?","Hệ thống thông tin cấp độ 3 là hệ thống thông tin phục vụ hoạt động của các cơ quan, tổ chức hoặc cung cấp dịch vụ công trực tuyến quy mô cấp tỉnh, cấp bộ mà khi bị sự cố sẽ làm tổn hại nghiêm trọng đến trật tự công cộng, hoạt động quản trị hoặc sản xuất.",5,"Dựa trên các tài liệu ngữ cảnh được cung cấp, tài liệu không chứa đủ thông tin chi tiết để định nghĩa ""Hệ thống thông tin cấp độ 3 là loại hệ thống thông tin như thế nào"" (mặc dù tài liệu có đề cập đến các yêu cầu cơ bản bảo đảm an toàn cho hệ thống thông tin cấp độ 3 và trường hợp triển khai hệ thống này tại Trung tâm dữ liệu hoặc Điện toán đám mây). 
+
+Tài liệu được cung cấp không đủ thông tin để trả lời câu hỏi này.",5,"Tài liệu được cung cấp không đủ thông tin để trả lời câu hỏi này"
+110,"natural_user_query","Hệ thống thông tin cấp độ 5 đòi hỏi phương án bảo đảm an toàn thông tin định kỳ như thế nào?","Hệ thống thông tin cấp độ 5 là hệ thống thông tin đặc biệt quan trọng quốc gia, yêu cầu kiểm soát truy cập, mã hóa, giám sát 24/7 và bắt buộc phải thực hiện kiểm tra, đánh giá an toàn thông tin định kỳ ít nhất 01 lần trong 06 tháng.",5,"Tài liệu được cung cấp không đủ thông tin để trả lời câu hỏi này.",5,"Tài liệu được cung cấp không đủ thông tin để trả lời câu hỏi này"
+111,"natural_user_query","Thang đo mức độ chuyển đổi số doanh nghiệp chia thành bao nhiêu mức và mức 1 là mức gì?","Thang đo mức độ chuyển đổi số doanh nghiệp chia thành 6 mức (từ Mức 1 đến Mức 6). Trong đó, Mức 1 - Khởi động là mức doanh nghiệp chưa thực hiện chuyển đổi số hoặc mới thực hiện ở mức độ sự vụ, chưa có quy trình định hướng rõ ràng, tỷ lệ chuyển đổi dưới 25%.",5,"Dựa vào tài liệu được cung cấp, thang đo xếp hạng mức độ chuyển đổi số doanh nghiệp được chia thành 4 mức (được liệt kê từ Mức 1 đến Mức 4). 
+
+Trong đó, **Mức 1 - Khởi động** được định nghĩa là: Doanh nghiệp chưa thực hiện chuyển đổi số, hoặc có thực hiện ở mức độ sự vụ, chưa có quy trình, định hướng, hoặc đã có định hướng nhưng tỷ lệ chuyển đổi trên phạm vi doanh nghiệp nhỏ hơn 25%.",5,"Dựa trên tài liệu được cung cấp, thang đo mức độ chuyển đổi số doanh nghiệp (đối với doanh nghiệp lớn) được chia thành **5 mức**, và mức 1 là **Mức 1 - Khởi động**. 
+
+Cụ thể theo tài liệu, **Mức 1 - Khởi động** được mô tả là: *""Doanh nghiệp chưa thực hiện chuyển đổi số, hoặc có thực hiện ở mức độ sự vụ, chưa có quy trình, định hướng, hoặc đã có định hướng nhưng tỷ lệ chuyển đổi trên phạm vi doanh nghiệp nhỏ hơn 25%""*."
+112,"natural_user_query","Doanh nghiệp chuyển đổi số ở Mức 4 (Nâng cao) có những đặc điểm nổi bật nào?","Ở Mức 4 - Nâng cao, chuyển đổi số được thực hiện đồng bộ, liên tục và chuyên sâu trên tất cả các trụ cột; các quy trình hoạt động, quản trị và sản xuất kinh doanh đều được số hóa và liên kết liền mạch, ứng dụng phân tích dữ liệu số để ra quyết định.",5,"Dựa trên tài liệu được cung cấp, doanh nghiệp chuyển đổi số ở Mức 4 (Nâng cao) có các đặc điểm nổi bật sau:
+
+- Chuyển đổi số của doanh nghiệp được nâng cao một bước.
+- Nền tảng số, công nghệ số, dữ liệu số giúp tối ưu nhiều hoạt động sản xuất kinh doanh của doanh nghiệp và trải nghiệm khách hàng.
+- Tỷ lệ chuyển đổi trên phạm vi doanh nghiệp trong khoảng từ 75% đến dưới 100%.
+- Doanh nghiệp cơ bản trở thành doanh nghiệp số, với một số mô thức kinh doanh chính dựa trên nền tảng số và dữ liệu số.
+- Các quy trình vận hành được doanh nghiệp tối ưu hóa hoàn toàn bất cứ khi nào có thể.
+- Về đổi mới liên tục sản phẩm và dịch vụ: Doanh nghiệp liên tục đổi mới để cải thiện các dịch vụ hiện có và giới thiệu những dịch vụ mới.
+- Về ngăn chặn gian lận: Các công nghệ số được doanh nghiệp sử dụng rộng rãi để ngăn chặn gian lận trong thời gian thực.
+- Về vận hành hệ thống: Các hệ thống cũ được nâng cấp và tích hợp đầy đủ và liền mạch vào các hoạt động tổng thể.
+- Về trụ cột dữ liệu (dựa theo ngữ cảnh liên quan đến giá trị dữ liệu): Doanh nghiệp tạo ra giá trị đáng kể có thể đo lường từ dữ liệu và được tối ưu hóa trong toàn doanh nghiệp.",5,"Dựa trên Quyết định ban hành Bộ tiêu chí đánh giá - Mức độ chuyển đổi số doanh nghiệp (Số hiệu: 1567/QĐ-BKHCN), doanh nghiệp chuyển đổi số ở **Mức 4 - Nâng cao** có các đặc điểm nổi bật sau đây:
+
+- Chuyển đổi số của doanh nghiệp được nâng cao một bước.
+- Nền tảng số, công nghệ số, dữ liệu số giúp tối ưu nhiều hoạt động sản xuất kinh doanh của doanh nghiệp và trải nghiệm khách hàng.
+- Tỷ lệ chuyển đổi trên phạm vi doanh nghiệp trong khoảng từ 75% đến dưới 100%.
+- Doanh nghiệp cơ bản trở thành doanh nghiệp số, với một số mô thức kinh doanh chính dựa trên nền tảng số và dữ liệu số."
+113,"natural_user_query","Mục tiêu kinh tế số quốc gia đến năm 2025 đặt ra tỷ trọng đóng góp bao nhiêu phần trăm GDP?","Mục tiêu đến năm 2025, kinh tế số chiếm 20% GDP của cả nước; tỷ trọng kinh tế số trong từng ngành, lĩnh vực đạt tối thiểu 10%.",5,"Dựa trên các tài liệu ngữ cảnh được cung cấp, các mục tiêu liên quan đến quy mô/tỷ trọng kinh tế số chiếm GDP bao gồm:
+- Quy mô kinh tế số đạt tối thiểu 30% GDP (hoặc kinh tế số chiếm 30% GDP tùy theo từng mục tiêu trong tài liệu).
+- Đồng thời, tài liệu cũng có đề cập đến chỉ tiêu ""Kinh tế số chiếm 20% GDP"" trong một phần nội dung khác. 
+
+Vì tài liệu chứa các mốc khác nhau (20% và 30% GDP) tùy theo từng giai đoạn hoặc định hướng cụ thể được trích dẫn mà không gắn mốc thời gian cụ thể ""đến năm 2025"" cho từng con số trong đoạn trích, tôi xin cung cấp thông tin trung thực theo đúng tài liệu: Các số liệu về tỷ trọng kinh tế số được nhắc đến trong tài liệu là **20% GDP** và tối thiểu **30% GDP** (hoặc chiếm **30% GDP**).",5,"Dựa trên các tài liệu ngữ cảnh được cung cấp, mục tiêu kinh tế số quốc gia đến năm 2025 đặt ra tỷ trọng đóng góp **20% GDP**."
+114,"natural_user_query","Người dân tại địa phương được nâng cao nhận thức và phổ cập kỹ năng số thông qua lực lượng nào?","Người dân được nâng cao nhận thức và phổ cập kỹ năng số trực tiếp thông qua Tổ công nghệ số cộng đồng tại các thôn, bản, tổ dân phố, phối hợp cùng các nền tảng học trực tuyến mở (MOOC) và doanh nghiệp công nghệ.",5,"Dựa vào các tài liệu được cung cấp, người dân tại địa phương được phổ cập kỹ năng số và nâng cao nhận thức thông qua các lực lượng, tổ chức và mô hình sau:
+
+- **Tổ công nghệ số cộng đồng**
+- **Mạng lưới đại sứ số**
+- **Mô hình chợ số - nông thôn số**
+
+Ngoài ra, công tác truyền thông, phổ biến kỹ năng số cơ bản cho người dân tại địa phương còn được triển khai thử nghiệm bằng việc mỗi địa phương chủ động lựa chọn một xã/phường để thực hiện.",5,"Dựa trên tài liệu được cung cấp, người dân tại địa phương được nâng cao nhận thức và phổ cập kỹ năng số thông qua các cơ quan, lực lượng và nền tảng sau:
+
+1. **Các địa phương:** Phối hợp với Bộ Thông tin và Truyền thông để:
+   - Xây dựng các chương trình phát thanh tuyên truyền về chuyển đổi số phù hợp với chủ trương, định hướng của từng địa phương và đặc điểm các vùng miền thông qua hệ thống truyền thanh cơ sở, kết hợp thực hiện truyền thông qua các mạng xã hội phổ biến (Mục 11 - Bảng dữ liệu Khối 2).
+   - Phổ cập kỹ năng số cho người dân qua Nền tảng học trực tuyến mở đại trà và đào tạo theo hướng cá nhân hóa; phát triển kỹ năng số thông qua tuyên truyền, hướng dẫn sử dụng các dịch vụ số (trọng tâm là dịch vụ công trực tuyến và dịch vụ số trong các lĩnh vực y tế, giáo dục, thương mại) (Mục 3 - Bảng dữ liệu Khối 2).
+
+2. **Bộ Thông tin và Truyền thông:** Phối hợp với các bộ, ngành, địa phương, tổ chức, doanh nghiệp để triển khai các nền tảng học trực tuyến mở đại trà (MOOCs) cho phép người dân truy cập miễn phí để tự học kỹ năng số (Mục III.1 - Phần nội dung chi tiết).
+
+3. **Hệ thống truyền thông, báo chí và các cơ quan khác:**
+   - Đài Tiếng nói Việt Nam, Đài Truyền hình Việt Nam, Thông tấn xã Việt Nam và các cơ quan truyền thông, báo chí đẩy mạnh truyền thông, tuyên truyền về kết quả triển khai Đề án, mở chuyên trang, chuyên mục, sản xuất tin bài, phóng sự, chương trình phát thanh, truyền hình về Chương trình chuyển đổi số quốc gia.
+   - Bộ, ngành, địa phương cùng các tổ chức, doanh nghiệp thực hiện truyền thông kết hợp giữa truyền thông truyền thống, đa phương tiện và đa nền tảng."
+115,"natural_user_query","Mục tiêu phổ cập chuyển đổi số cho doanh nghiệp nhỏ và vừa đến năm 2030 phấn đấu đạt bao nhiêu phần trăm?","Đến năm 2030, phấn đấu 100% doanh nghiệp nhỏ và vừa được tiếp cận, nâng cao nhận thức về chuyển đổi số; tối thiểu 200.000 doanh nghiệp nhỏ và vừa được hỗ trợ sử dụng các công cụ, giải pháp chuyển đổi số.",5,"Dựa trên tài liệu được cung cấp, không có thông tin cụ thể về tỷ lệ phần trăm (%) cho mục tiêu phổ cập chuyển đổi số đối với doanh nghiệp nhỏ và vừa đến năm 2030. Tài liệu chỉ nêu các mục tiêu cụ thể bằng số lượng như:
+- Phấn đấu ít nhất 500.000 doanh nghiệp nhỏ và vừa được hỗ trợ thông qua các hoạt động của Đề án.
+- Ít nhất 300.000 doanh nghiệp nhỏ và vừa được hỗ trợ ứng dụng sản phẩm, giải pháp công nghệ số, nền tảng số, trí tuệ nhân tạo.
+- Hình thành nhóm 200 doanh nghiệp nhỏ và vừa tiêu biểu về chuyển đổi số...
+- Phát triển mạng lưới tư vấn viên với ít nhất 500 tổ chức, cá nhân tham gia.
+
+Do đó, tài liệu được cung cấp không đủ thông tin để trả lời câu hỏi này theo tỷ lệ phần trăm.",5,"Tài liệu được cung cấp không đủ thông tin để trả lời câu hỏi này"
+116,"natural_user_query","Dữ liệu được Đảng và Nhà nước xác định có vai trò như thế nào trong nền kinh tế số?","Dữ liệu được xác định là nguồn tài nguyên tư liệu sản xuất quan trọng mới; Nhà nước chủ trương xác lập quyền sở hữu, kinh doanh dữ liệu, phát triển kinh tế dữ liệu, thị trường dữ liệu và các sàn giao dịch dữ liệu.",5,"Dựa trên các tài liệu ngữ cảnh được cung cấp, dữ liệu (cụ thể là dữ liệu dân cư, căn cước) được xác định có các vai trò sau trong nền kinh tế số và chuyển đổi số quốc gia:
+
+- Là **dữ liệu tài nguyên gốc**.
+- Là **nguồn tài nguyên tư liệu sản xuất quan trọng**.
+- Dữ liệu chủ trong cơ sở dữ liệu quốc gia chứa dữ liệu chủ làm cơ sở tham chiếu, đồng bộ dữ liệu giữa các cơ sở dữ liệu của Bộ, ngành, địa phương và có giá trị sử dụng chính thức, tương đương văn bản giấy được cơ quan có thẩm quyền cung cấp (trừ trường hợp pháp luật có quy định khác).
+- Việc khai thác, ứng dụng dữ liệu dân cư, định danh và xác thực điện tử có ý nghĩa quan trọng đối với phát triển kinh tế - xã hội và chuyển đổi số quốc gia.",5,"Dựa trên các tài liệu ngữ cảnh được cung cấp, dữ liệu số (cùng với hệ thống số, nền tảng số và công nghệ số) được xác định là cơ sở để thúc đẩy tăng trưởng nhanh, bền vững, bao trùm và hiệu quả trong phát triển kinh tế số (theo Khoản 1 Điều 36 Luật Chuyển đổi số số 148/2025/QH15). 
+
+Bên cạnh đó, theo Quyết định số 826/QĐ-TTg, dữ liệu dân cư và căn cước còn được xác định cụ thể là ""dữ liệu tài nguyên gốc"" có ý nghĩa quan trọng đối với phát triển kinh tế - xã hội và chuyển đổi số quốc gia."
+117,"natural_user_query","Ứng dụng VNeID và tài khoản định danh điện tử mức 2 được sử dụng thay thế giấy tờ gì?","Tài khoản định danh điện tử mức 2 trên ứng dụng VNeID có giá trị tương đương việc xuất trình thẻ Căn cước công dân gắn chip trong thực hiện các thủ tục hành chính, dịch vụ công và các giao dịch dân sự.",5,"Dựa trên các tài liệu ngữ cảnh được cung cấp, không có thông tin cụ thể nào nói về việc ""ứng dụng VNeID và tài khoản định danh điện tử mức 2 được sử dụng thay thế giấy tờ gì"". 
+
+Tài liệu chỉ đề cập đến việc hoàn thiện việc tạo lập ""ví giấy tờ của công dân, tổ chức trên VNeID"" và ""kho dữ liệu của công dân, tổ chức trên môi trường số"", cũng như VNeID đóng vai trò là nền tảng lưu trữ dữ liệu số của công dân, định danh xác thực điện tử và cung cấp các công cụ như tài khoản định danh điện tử, căn cước, chữ ký số, tài khoản thanh toán... 
+
+Do đó, tài liệu được cung cấp không đủ thông tin để trả lời câu hỏi này.",5,"Dựa trên tài liệu được cung cấp, ứng dụng VNeID hỗ trợ việc tạo lập ví giấy tờ của công dân, tổ chức và được sử dụng để xác nhận tích hợp các loại giấy tờ. Đồng thời, tài liệu cũng đề cập đến việc sử dụng các trường thông tin trong cơ sở dữ liệu để kết nối, chia sẻ nhằm thay thế giấy tờ trong thành phần hồ sơ thủ tục hành chính. 
+
+Tuy nhiên, tài liệu ngữ cảnh **không liệt kê cụ thể tên từng loại giấy tờ cụ thể nào** được thay thế bởi VNeID và tài khoản định danh điện tử mức 2. Do đó, tài liệu được cung cấp không đủ thông tin chi tiết để trả lời đầy đủ câu hỏi này."
+118,"natural_user_query","Nhà nước có những hỗ trợ gì để doanh nghiệp công nghệ số Việt Nam mở rộng kinh doanh ra nước ngoài?","Nhà nước hỗ trợ kết nối mạng lưới đối tác quốc tế, xúc tiến thương mại số, hỗ trợ tư vấn pháp lý và bảo hộ sở hữu trí tuệ tại nước ngoài, tạo điều kiện thuận lợi về thủ tục đầu tư ra nước ngoài cho doanh nghiệp công nghệ số.",5,"Dựa trên các tài liệu ngữ cảnh được cung cấp, nhà nước có các hình thức hỗ trợ sau đây để giúp doanh nghiệp công nghệ số Việt Nam mở rộng kinh doanh ra nước ngoài:
+
+* **Hỗ trợ nghiên cứu, thử nghiệm, bản địa hóa và tiêu chuẩn hóa:** 
+  - Hỗ trợ hoạt động nghiên cứu, thử nghiệm, bản địa hóa và tiêu chuẩn hóa sản phẩm, dịch vụ công nghệ số nhằm đáp ứng yêu cầu kỹ thuật, pháp lý, ngôn ngữ và văn hóa của từng thị trường quốc tế.
+  - Hỗ trợ chứng nhận, thử nghiệm độc lập và hỗ trợ doanh nghiệp uy tín trong nước mở rộng hoạt động ra thị trường quốc tế.
+  - Hỗ trợ nâng cao năng lực cho doanh nghiệp đáp ứng các tiêu chuẩn quốc tế và các quy định kỹ thuật liên quan.
+  - Xây dựng hệ thống thử nghiệm, đánh giá, chứng nhận theo tiêu chuẩn quốc tế đối với các sản phẩm, nền tảng, giải pháp công nghệ số Make in Viet Nam, thúc đẩy công nhận và thừa nhận các sản phẩm công nghệ số quốc tế.
+
+* **Hỗ trợ kết nối và thử nghiệm tại thị trường nước ngoài:** 
+  - Hỗ trợ kết nối với các cơ quan chức năng, doanh nghiệp tại các thị trường trọng điểm để tạo thuận lợi cho việc thử nghiệm kỹ thuật và pháp lý đối với sản phẩm, dịch vụ công nghệ số Việt Nam trên nhóm người dùng thử nghiệm có giới hạn trước khi thương mại hóa chính thức.
+  - Nghiên cứu, đề xuất ban hành cơ chế thử nghiệm có kiểm soát (Sandbox) kỹ thuật, pháp lý cho các sản phẩm, dịch vụ công nghệ số mới (như FinTech, AI, IoT...) nhằm rút ngắn thời gian thử nghiệm và bản địa hóa sản phẩm.
+
+* **Hỗ trợ pháp lý và bảo hộ sở hữu trí tuệ:** 
+  - Nghiên cứu, ban hành cơ chế hỗ trợ đăng ký bảo hộ quyền sở hữu trí tuệ tại thị trường nước ngoài.
+  - Hỗ trợ chi phí đăng ký bảo hộ quyền sở hữu trí tuệ tại nước ngoài theo quy định hiện hành để bảo đảm doanh nghiệp giữ vững quyền sở hữu và lợi ích thương mại.
+
+* **Hỗ trợ tài chính, tín dụng và thuế:** 
+  - Nghiên cứu, đề xuất cấp có thẩm quyền ban hành cơ chế/chính sách hỗ trợ tài chính đối với doanh nghiệp khi mở rộng hoạt động sản xuất, kinh doanh ra thị trường nước ngoài (với định hướng đề xuất như: chính sách ưu đãi hỗ trợ 50% chi phí hợp lý, mức tối đa 2 tỷ đồng/doanh nghiệp/thị trường quốc tế mới), ưu tiên hỗ trợ khai thác, phát triển các thị trường mới, tiềm năng.
+  - Nghiên cứu, triển khai các chương trình hỗ trợ tài chính và đầu tư trọng điểm; ưu tiên bố trí nguồn vốn ngân sách nhà nước và huy động nguồn lực xã hội hóa cho doanh nghiệp có sản phẩm, dịch vụ cạnh tranh cao, giá trị xuất khẩu lớn và tiềm năng lan tỏa quốc tế.
+  - Nghiên cứu, bổ sung cơ chế bảo lãnh tín dụng và bảo hiểm đầu tư nhằm giảm thiểu rủi ro tài chính, thương mại, nâng cao khả năng tiếp cận tín dụng và thu hút vốn đầu tư quốc tế.
+  - Nghiên cứu, đề xuất ban hành chính sách ưu đãi thuế thu nhập doanh nghiệp; cho phép tính vào chi phí được trừ khi xác định thu nhập chịu thuế đối với các khoản chi phục vụ nghiên cứu thị trường, xúc tiến thương mại, phát triển khách hàng và mở rộng thị trường quốc tế theo quy định.
+
+* **Hỗ trợ xây dựng và phát triển thương hiệu:** 
+  - Xây dựng Bộ nhận diện thương hiệu và Cẩm nang truyền thông đa ngôn ngữ về ngành công nghiệp công nghệ số Việt Nam nhằm định vị, quảng bá hình ảnh công nghiệp và doanh nghiệp Việt Nam trên thị trường quốc tế, tạo nền tảng truyền thông thống nhất và chuyên nghiệp.",5,"Dựa trên tài liệu được cung cấp, Nhà nước có các chính sách và hoạt động hỗ trợ doanh nghiệp công nghệ số Việt Nam mở rộng hoạt động sản xuất, kinh doanh và thị trường ra nước ngoài như sau:
+
+*   **Hỗ trợ về tài chính và thuế:**
+    *   Nghiên cứu, đề xuất ban hành cơ chế hỗ trợ tài chính đối với doanh nghiệp công nghệ số Việt Nam khi mở rộng hoạt động sản xuất, kinh doanh ra thị trường nước ngoài; ưu tiên hỗ trợ doanh nghiệp khai thác, phát triển các thị trường mới, tiềm năng (theo hướng cụ thể như hỗ trợ 50% chi phí hợp lý khi mở rộng thị trường ra nước ngoài, tối đa 2 tỷ đồng/doanh nghiệp/thị trường quốc tế mới).
+    *   Nghiên cứu, đề xuất chính sách ưu đãi thuế thu nhập doanh nghiệp và cho phép tính vào chi phí được trừ khi xác định thu nhập chịu thuế đối với các khoản chi phục vụ nghiên cứu thị trường, xúc tiến thương mại, phát triển khách hàng và mở rộng thị trường quốc tế (theo hướng chi phí tiếp cận và mở rộng thị trường quốc tế bằng 200% chi phí thực tế, tối đa 3 tỷ đồng/năm/doanh nghiệp).
+    *   Triển khai các chương trình hỗ trợ tài chính và đầu tư trọng điểm; ưu tiên bố trí nguồn vốn ngân sách nhà nước và huy động nguồn lực xã hội hóa cho doanh nghiệp có sản phẩm, dịch vụ cạnh tranh cao, giá trị xuất khẩu lớn và tiềm năng lan tỏa quốc tế.
+    *   Nghiên cứu, sửa đổi, bổ sung cơ chế tài chính cho Quỹ Đầu tư mạo hiểm quốc gia và địa phương để hỗ trợ hoạt động M&A và mở rộng thị trường quốc tế (hỗ trợ vốn đối ứng, đồng tài trợ, bảo lãnh tín dụng, chi phí xúc tiến thương mại, chi phí tham gia giải thưởng quốc tế).
+    *   Nghiên cứu, bổ sung cơ chế bảo lãnh tín dụng và bảo hiểm đầu tư để giảm thiểu rủi ro tài chính, thương mại, nâng cao khả năng tiếp cận tín dụng và thu hút vốn đầu tư quốc tế.
+    *   Nghiên cứu, xây dựng cơ chế về chuyển tiền đặt cọc nhanh chóng ""Luồng xanh"" (Green Lane) khi thực hiện M&A quốc tế.
+
+*   **Hỗ trợ về nghiên cứu, phát triển, thử nghiệm và bản địa hóa sản phẩm:**
+    *   Hỗ trợ hoạt động nghiên cứu, thử nghiệm, bản địa hóa và tiêu chuẩn hóa sản phẩm, dịch vụ công nghệ số đáp ứng yêu cầu kỹ thuật, pháp lý, ngôn ngữ và văn hóa của từng thị trường quốc tế.
+    *   Hỗ trợ kết nối với các cơ quan chức năng, doanh nghiệp tại các thị trường trọng điểm để thử nghiệm kỹ thuật và pháp lý trên nhóm người dùng thử nghiệm có giới hạn trước khi thương mại hóa chính thức.
+    *   Nghiên cứu, đề xuất ban hành cơ chế thử nghiệm có kiểm soát (Sandbox) kỹ thuật, pháp lý cho các sản phẩm, dịch vụ công nghệ số mới (như FinTech, AI, IoT...).
+    *   Hỗ trợ chi phí cho các hoạt động kỹ thuật cao như kiểm định, chứng nhận tiêu chuẩn chất lượng sản phẩm quốc tế; tư vấn, hỗ trợ pháp lý liên quan đến định giá tài sản trí tuệ, công nghệ và phân tích công nghệ.
+    *   Nghiên cứu, xây dựng cơ chế hỗ trợ đăng ký, bảo hộ quyền sở hữu trí tuệ tại thị trường nước ngoài (hỗ trợ chi phí đăng ký theo hệ thống PCT/Madrid/Hague...).
+
+*   **Hỗ trợ kết nối, huy động vốn và hoàn thiện thủ tục quốc tế:**
+    *   Hỗ trợ doanh nghiệp tiếp cận các kênh huy động vốn trong và ngoài nước (Quỹ đầu tư mạo hiểm, Quỹ Phát triển khoa học và công nghệ, tổ chức tài chính và quỹ đầu tư quốc tế).
+    *   Hỗ trợ chuẩn bị và hoàn thiện điều kiện niêm yết, IPO và huy động vốn tại thị trường quốc tế thông qua cung cấp thông tin, hướng dẫn về thủ tục, tiêu chuẩn pháp lý và tài chính quốc tế (IFRS).
+
+*   **Hỗ trợ xúc tiến thương mại, xây dựng thương hiệu và kết nối đối tác:**
+    *   Xây dựng Bộ nhận diện thương hiệu và Cẩm nang truyền thông đa ngôn ngữ về ngành công nghiệp công nghệ số Việt Nam; triển khai truyền thông quốc tế, chiến dịch số bản địa hóa phù hợp với từng thị trường mục tiêu.
+    *   Hình thành Gian hàng số quốc gia Việt Nam trên các nền tảng thương mại điện tử quốc tế uy tín.
+    *   Tổ chức Diễn đàn Doanh nghiệp Công nghệ số Việt Nam tại các thị trường chiến lược; tổ chức các hoạt động kết nối kinh doanh, đầu tư, chuyển giao công nghệ giữa doanh nghiệp Việt Nam với đối tác, nhà đầu tư nước ngoài.
+    *   Phát huy vai trò cầu nối của các đại diện khoa học và công nghệ của Việt Nam tại nước ngoài để hỗ trợ doanh nghiệp tiếp cận thị trường, mở rộng hợp tác và nâng cao hiện diện toàn cầu."
+119,"natural_user_query","Chỉ tiêu độ phủ sóng mạng 5G đến năm 2030 yêu cầu đạt bao nhiêu phần trăm dân số?","Đến năm 2030, mạng băng rộng di động 5G được đặt chỉ tiêu phủ sóng tối thiểu 99% dân số cả nước, tạo nền tảng phát triển Internet vạn vật (IoT) và sản xuất thông minh.",5,"Dựa trên tài liệu được cung cấp, chỉ tiêu tỷ lệ dân số được phủ sóng mạng di động 5G yêu cầu đạt **99%**.",5,"Dựa trên các tài liệu được cung cấp, chỉ tiêu độ phủ sóng mạng 5G cho người dân yêu cầu đạt **99%** dân số (theo Quyết định số 826/QĐ-TTg về Chương trình Đề án phát triển ứng dụng dữ liệu về dân cư, định danh và xác thực điện tử phục vụ chuyển đổi số quốc gia giai đoạn 2026 - 2030, tầm nhìn đến năm 2035 và Nghị quyết số 71/NQ-CP)."
+120,"natural_user_query","Mục đích của việc xây dựng các nền tảng số dùng chung quốc gia trong quản lý nhà nước là gì?","Nền tảng số dùng chung quốc gia nhằm đưa toàn bộ hoạt động của các cơ quan trong hệ thống chính trị lên môi trường số, bảo đảm liên thông, đồng bộ dữ liệu, tránh đầu tư trùng lặp, tăng cường giám sát điều hành thông minh và nâng cao hiệu lực quản lý.",5,"Dựa trên tài liệu ngữ cảnh được cung cấp, mục đích của việc xây dựng các nền tảng số dùng chung trong các cơ quan thuộc hệ thống chính trị (cơ quan quản lý nhà nước) bao gồm:
+
+- Phục vụ hoạt động nghiệp vụ chuyên môn dùng chung, tránh trùng lặp, bảo đảm hiệu quả, theo hướng mở, linh hoạt (theo Khoản 2, Điều 26).
+- Tăng cường quản lý công thông qua việc xây dựng nền tảng số dùng chung quốc gia kết hợp với phát triển hệ thống giám sát, điều hành thông minh (theo nội dung tại đoạn văn bản thứ tư).
+
+Tài liệu được cung cấp không đề cập chi tiết nào khác ngoài các mục đích này.",5,"Dựa trên tài liệu được cung cấp, cụ thể tại Điều 26 của Luật Chuyển đổi số (Số hiệu: 148/2025/QH15), các cơ quan trong hệ thống chính trị có trách nhiệm xây dựng, quản lý, vận hành các nền tảng số dùng chung thuộc thẩm quyền quản lý phục vụ hoạt động nghiệp vụ chuyên môn dùng chung nhằm:
+- Tránh trùng lặp
+- Bảo đảm hiệu quả
+- Thực hiện theo hướng mở, linh hoạt; đồng thời mở và công bố công khai các tiêu chuẩn, quy chuẩn kỹ thuật để cho phép doanh nghiệp cùng tham gia phát triển, cung cấp dịch vụ trên nền tảng số."
