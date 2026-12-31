@@ -1974,13 +1974,13 @@ export default function App() {
           {/* Hoặc Khôi phục phiên làm việc có sẵn */}
           <div className="mt-6 pt-6 border-t border-slate-100 dark:border-slate-800">
             <label className="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest mb-2">
-              Khôi phục phiên làm việc (Kiểm thử)
+              Khôi phục phiên khảo sát
             </label>
             <div className="flex gap-2">
               <input
                 type="text"
                 id="debug-session-id"
-                placeholder="Nhập Session ID / Survey ID cũ (UUID)..."
+                placeholder="Nhập Session ID..."
                 className="flex-1 px-4 py-2.5 text-xs text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600 transition"
               />
               <button

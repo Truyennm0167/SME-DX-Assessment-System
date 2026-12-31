@@ -28,6 +28,7 @@ export function detectRuleConflicts(
       selectedSolutions.includes(s.code) && (
         CLOUD_BASED_SOLUTION_KEYWORDS.includes(s.code) ||
         s.name.toLowerCase().includes("online") ||
+        s.name.toLowerCase().includes("trực tuyến") ||
         s.name.toLowerCase().includes("cloud") ||
         s.name.toLowerCase().includes("lms") ||
         s.name.toLowerCase().includes("pms")
@@ -70,7 +71,9 @@ export function detectRuleConflicts(
         AI_ANALYTICS_SOLUTION_KEYWORDS.includes(s.code) ||
         s.name.toLowerCase().includes("dự báo") ||
         s.name.toLowerCase().includes("phân tích") ||
-        s.name.toLowerCase().includes("ai") ||
+        /\b(ai|ml)\b/i.test(s.name) ||
+        s.name.toLowerCase().includes("trí tuệ nhân tạo") ||
+        s.name.toLowerCase().includes("học máy") ||
         s.name.toLowerCase().includes("rms") ||
         s.name.toLowerCase().includes("hành vi")
       )

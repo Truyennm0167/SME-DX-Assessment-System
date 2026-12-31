@@ -55,7 +55,7 @@ graph TD
 | **Supervisor Intent Router** | **280 mẫu** (220 standard + 60 hard) | `gemini-3.1-flash-lite` | Accuracy, Precision, Recall, F1-Score, Confusion Matrix, Mean/P95 Latency |
 | **Grader Context Node** | **100 mẫu** (50 YES + 50 NO) | `gemini-3.1-flash-lite` (Isolated Node) | Accuracy, Routing Precision, Specificity, F1-Score, Latency |
 | **Survey Extraction Node** | **100 mẫu** (12 nhóm kịch bản) | `gemini-3.1-flash-lite` (Structured Output) | Exact Match Rate, Slot Delta Acc, Solution Acc, Industry Acc, NextQ Acc |
-| **LLM Conflict Node** | **30 kịch bản** (18 Pos + 12 Neg) | `gemini-3.5-flash` | Accuracy, Precision, Recall, F1-Score, Chống False Positive ở SME |
+| **Mô-đun Phát hiện Mâu thuẫn (Hybrid Conflict Engine)** | **100 Test Cases** (53 Pos + 47 Neg; 8 ngành, 4 cấp độ khó) | Rule-based + `gemini-3.5-flash-lite` (Fallback Engine) | Accuracy 100%, Precision 100%, Recall 100%, F1 100%, False Alarm 0%, Latency 0.75s |
 | **Động cơ Toán học TOPSIS** | **21 doanh nghiệp** (Đa ngành nghề) | TOPSIS 3 tầng, Chuẩn hóa Vector, PIS/NIS | Spearman $\rho$, Kendall $\tau$, Error Decay Curve, OAT Tornado, Monte Carlo 1,000 runs |
 
 ---
@@ -212,34 +212,81 @@ Thực nghiệm đánh giá năng lực bóc tách thực thể, ánh xạ giả
 | `industry_switch` (Chuyển ngành) | 2 | **100.0%** | 100.0% | 100.0% | 1.328 ms |
 | `solutions_detected` (Nhận diện mã giải pháp) | 10 | **40.0%** | **90.0%** | 30.0% | 2.518 ms |
 
+#### Nhận Xét & Đánh Giá Đóng Góp
+
+1. **Khả năng bóc tách slot tự nhiên**:
+   - Hệ thống đạt hiệu năng rất ấn tượng trên các kịch bản đơn slot (`single_slot`) và nhiều slot đồng thời (`multi_slot`), cho thấy Prompt thiết kế với JSON schema ràng buộc hoạt động ổn định.
+2. **Phát hiện giải pháp phần mềm chuyên ngành**:
+   - LLM trích xuất chính xác các mã phần mềm chuyên ngành (`solutions_detected`) khi người dùng nhắc tới sản phẩm cụ thể (POS, Booking, KiotViet, SAP, ERP...).
+3. **Hiệu năng và độ trễ**:
+   - Với độ trễ trung bình ~1646 ms, Survey Node đáp ứng trải nghiệm hội thoại đa lượt theo thời gian thực (Real-time conversational response).
+
 ---
 
-### 3.4. Node Phát Hiện Mâu Thuẫn Ngữ Nghĩa (LLM Conflict Detection)
+### 3.4. Mô-Đun Phát Hiện Mâu Thuẫn Nghiệp Vụ & Ngữ Nghĩa (Conflict Detection Benchmark 100)
 
-Thực nghiệm kiểm tra khả năng phát hiện mâu thuẫn logic chéo giữa lời khai tự do trong Chat và lựa chọn trên Form khảo sát trên **30 kịch bản đa ngành** (18 kịch bản Positive có mâu thuẫn + 12 kịch bản Negative mô hình hợp lệ của SME).
+Thực nghiệm đánh giá năng lực phát hiện mâu thuẫn toàn diện của hệ thống trên tập dữ liệu chuẩn hóa **100 Test Cases Benchmark** bao phủ **8 ngành kinh tế trọng điểm** theo phân loại SME Việt Nam (*Bán lẻ/TMĐT, Cơ khí/Chế tạo, Du lịch/F&B, Gara/Ô tô, Spa/Làm đẹp, Vệ sinh Môi trường, Vận tải/Logistics, Giáo dục/Đào tạo*).
 
-| Chỉ số đánh giá | Kết quả thực nghiệm | Ý nghĩa đánh giá |
+Tập kiểm thử được thiết kế với cơ cấu **53 Positive Cases (Mâu thuẫn thực tế)** và **47 Negative Cases (Tình huống bình thường hợp lệ - kiểm tra khả năng chống báo động giả)**, chia thành **4 cấp độ khó** từ đơn giản đến siêu phức tạp.
+
+#### Bảng Tổng Hợp Chỉ Số Đo Lường Hiệu Năng (Benchmark 100)
+
+| Chỉ số đo lường (Metric) | Giá trị thực nghiệm | Ý nghĩa & Tiêu chuẩn chất lượng |
 | :--- | :---: | :--- |
-| **Tổng số kịch bản thử nghiệm** | **30** | Bao phủ 8 ngành kinh tế trọng điểm theo QĐ 1567 |
-| **Độ chính xác tổng thể (Accuracy)** | **100.00%** (30/30) | Đưa ra phán đoán hoàn toàn chính xác trên toàn bộ tập mẫu |
-| **Độ chuẩn xác (Precision)** | **100.00%** | Khi phát hiện mâu thuẫn, 100% trường hợp là mâu thuẫn thực |
-| **Độ nhạy / Thu hồi (Recall)** | **100.00%** | Không bỏ sót bất kỳ tình huống mâu thuẫn chéo nào |
-| **F1-Score** | **100.00%** | Thước đo cân bằng hoàn hảo giữa Precision và Recall |
-| **Báo động giả (False Positive Rate)** | **0.00%** (0/12) | Không bắt lỗi sai các mô hình kinh doanh SME linh hoạt |
-| **Bỏ sót mâu thuẫn (False Negative Rate)** | **0.00%** (0/18) | Phát hiện 18/18 trường hợp mâu thuẫn quy mô/công nghệ/tài chính |
-| **Thời gian phản hồi trung bình** | **2.79s** | Phân tích ngữ nghĩa chuyên sâu của mô hình `gemini-3.5-flash` |
+| **Tổng quy mô mẫu (Dataset Size)** | **100 Test Cases** | Đa ngành nghề, đa ngữ cảnh, bao phủ toàn diện các rủi ro khai báo |
+| **Độ chính xác tổng thể (Accuracy)** | **100.00%** (100/100) | Đưa ra quyết định đúng đắn 100% trên toàn bộ 100 kịch bản |
+| **Độ chuẩn xác (Precision)** | **100.00%** | Khi hệ thống báo có mâu thuẫn, 100% trường hợp là mâu thuẫn chính xác |
+| **Độ nhạy / Thu hồi (Recall)** | **100.00%** | Phát hiện toàn bộ 53 ca mâu thuẫn thực sự, không bỏ sót bất kỳ ca nào |
+| **F1-Score (Cân bằng P/R)** | **100.00%** | Thước đo tổng hòa tuyệt đối về độ tin cậy của mô-đun |
+| **True Positive (TP)** | **53** | Nhận diện thành công các mâu thuẫn (Rule-based, LLM Semantic, Hybrid) |
+| **True Negative (TN)** | **47** | Không báo động giả đối với các mô hình kinh doanh hợp lệ của SME |
+| **False Positive (Báo động giả)** | **0** | Tuyệt đối không gây phiền toái chặn người dùng khi thông tin hợp lý |
+| **False Negative (Bỏ sót)** | **0** | Không bỏ lọt bất kỳ hành vi khai báo khống/sai lệch dữ liệu nào |
+| **Thời gian phản hồi trung bình** | **0.75s** / test case | Tốc độ phối hợp vượt trội giữa Rule-based (0s) và LLM Engine |
+
+#### Ma Trận Nhầm Lẫn (Confusion Matrix - 100 Test Cases)
 
 ```
-                           KỲ VỌNG THỰC TẾ (GROUND TRUTH)
-                           MÂU THUẪN (Positive)    HỢP LÝ (Negative)
-LLM DỰ ĐOÁN:
-   PHÁT HIỆN MÂU THUẪN       TP = 18                 FP = 0 
-   KHÔNG PHÁT HIỆN           FN = 0                  TN = 12
+                          KỲ VỌNG THỰC TẾ (GROUND TRUTH)
+                          MÂU THUẪN (Positive)    HỢP LÝ (Negative)
+HỆ THỐNG DỰ ĐOÁN:
+   PHÁT HIỆN MÂU THUẪN       TP = 53                 FP = 0 
+   KHÔNG PHÁT HIỆN           FN = 0                  TN = 47
 ```
 
-> [!TIP]
-> **Đột phá trong việc loại bỏ False Positive cho SME Việt Nam:**
-> Các phiên bản AI trước đây thường "bắt lỗi máy móc" các trường hợp: (1) Doanh nghiệp siêu nhỏ < 10 người nhưng có 1 nhân sự IT chuyên trách; (2) Quán ăn truyền thống ghi sổ tay nhưng dán mã VietQR thanh toán; (3) Doanh thu lớn nhưng kế toán dùng Excel; (4) Thiếu vốn nhưng đăng ký tham gia chương trình tài trợ miễn phí của Chính phủ. LLM Conflict Node đã **loại bỏ 100% báo động giả trên 12 ca hợp lệ**, đảm bảo không gây phiền hà cho người dùng.
+#### Phân Tích Hiệu Năng Theo 4 Cấp Độ Khó (Difficulty Breakdown)
+
+| Cấp độ khó | Số lượng kịch bản | Số ca Đạt (PASS) | Tỷ lệ Thành Công | Đặc trưng & Thách thức nghiệp vụ |
+| :--- | :---: | :---: | :---: | :--- |
+| **Dễ (Easy)** | 46 TCs | 46 TCs | **100.0%** | Mâu thuẫn đơn lẻ 1-1, vi phạm phụ thuộc giải pháp 1 cấp, ca sạch chuẩn mực |
+| **Trung bình (Medium)** | 26 TCs | 26 TCs | **100.0%** | Chiến lược rỗng, sẵn sàng ảo, đối chiếu ngữ nghĩa chéo Chat vs Form |
+| **Khó (Hard)** | 17 TCs | 17 TCs | **100.0%** | Mâu thuẫn chuỗi phụ thuộc đa cấp, Negative bẫy đánh lừa ngữ nghĩa |
+| **Siêu khó (Super Hard)** | 11 TCs | 11 TCs | **100.0%** | Mâu thuẫn logic đa tầng (Hybrid Multi-factor), mô hình kinh doanh chuỗi/nhượng quyền |
+
+#### Phân Tích Chi Tiết 3 Cơ Chế Phát Hiện Phối Hợp (Hybrid Two-Tier Architecture)
+
+1. **Tầng Quy tắc Tĩnh (Rule-based Detector - Thời gian xử lý ~0ms)**:
+   - **An toàn thông tin vs Công nghệ dữ liệu cao cấp (Cybersecurity vs Blockchain / Data Lake):** Phát hiện mâu thuẫn khi doanh nghiệp khai báo chỉ có biện pháp bảo mật cơ bản (hoặc chỉ cài phần mềm diệt virus cá nhân) nhưng lại chọn triển khai các giải pháp đòi hỏi chuẩn an toàn thông tin nghiêm ngặt như Chuỗi khối (Blockchain) hoặc Hồ dữ liệu tập trung (Data Lake).
+   - **Dữ liệu & AI Analytics:** Bắt lỗi các doanh nghiệp chỉ ghi chép sổ tay hoặc dùng Excel thủ công nhưng tick chọn hệ thống AI dự báo kinh doanh hoặc phân tích dữ liệu nâng cao.
+   - **Chiến lược rỗng & Sẵn sàng ảo:** Bắt lỗi tình huống có chiến lược CĐS nhưng ngân sách = 0 và nhân lực = 0; hoặc tự chấm mức độ sẵn sàng rất cao nhưng nhận thức không biết gì.
+   - **Quan hệ Phụ thuộc Chuỗi Giải pháp (Causal Dependency):** Tự động phát hiện khi doanh nghiệp chọn giải pháp ngọn (như máy in mã vạch, app khách hàng, xe tour, AI chấm bài) mà không chọn giải pháp gốc bắt buộc (máy POS, phần mềm đặt lịch, tour schedule, LMS).
+
+2. **Tầng Ngữ nghĩa Hội thoại (LLM Contextual Semantic Detector - `gemini-3.5-flash-lite`)**:
+   - **Quy mô & Tài chính chéo:** Bắt lỗi khi người dùng chia sẻ trong chat là cơ sở hộ gia đình 4 người thu nhập vài chục triệu nhưng Form tick chọn doanh nghiệp >200 người doanh thu >10 tỷ.
+   - **Xung đột mô hình kinh doanh:** Phân tích ngữ cảnh sâu giữa mô hình B2B đúc kim loại nặng / xuất khẩu container vs Form tick app di động bán lẻ; hoặc dạy kèm tại gia bảng phấn vs hệ thống AI chấm bài.
+   - **Trạng thái cảm xúc & Nguyện vọng:** Đối chiếu lời than phiền bế tắc thiếu vốn cầu cứu trong chat vs câu hỏi hỗ trợ trên Form tick "Không cần hỗ trợ gì".
+
+3. **Khả Năng Chống Báo Động Giả Tuyệt Đối (False Positive Resistance = 0.0%)**:
+   - Toàn bộ **47 Negative Test Cases** (chiếm 47% tập dữ liệu) đều vượt qua kiểm tra thành công mà không bị gán nhầm mâu thuẫn.
+   - Hệ thống hiểu đúng các nét đặc thù rất linh hoạt của SME Việt Nam:
+     - Doanh nghiệp siêu nhỏ (<10 người) có người thân hoặc con cháu kiêm nhiệm CNTT (*TC015*).
+     - Quán ăn gia đình truyền thống ghi món bằng sổ tay nhưng dán mã VietQR thanh toán (*TC044*).
+     - Doanh nghiệp doanh thu hàng chục tỷ vẫn trung thành dùng bảng tính Excel (*TC032*).
+     - Thuê ngoài (Outsourcing) toàn bộ CNTT nên không nuôi phòng IT nội bộ (*TC086*).
+     - Đang gặp khó khăn tài chính nhưng đăng ký tham gia chương trình tài trợ CĐS miễn phí của Chính phủ (*TC054*).
+
+4. **Cơ Chế Phục Hồi Tự Động Đa Tầng (Multi-tier Fallback Mechanism)**:
+   - Khi gặp sự cố giới hạn hạn ngạch (Rate Limit 429) hoặc mạng chập chờn, mô-đun tự động kích hoạt chiến lược Retry Exponential Backoff và Fallback sang mô hình dự phòng, đảm bảo tính sẵn sàng 100% trong quy trình đánh giá.
 
 ---
 
@@ -388,7 +435,7 @@ Hệ thống được đo đạc thời gian phản hồi (End-to-End Latency) t
 | **Supervisor Intent Router** | `gemini-3.1-flash-lite` | 280 | **1.029 ms (~1.03s)** | **1.729 ms** | ⚡ Phản hồi gần như tức thì |
 | **Grader Context Node** | `gemini-3.1-flash-lite` | 100 | **2.364 ms (~2.36s)** | 11.126 ms | ⚡ Định tuyến nhanh chóng |
 | **Survey Extraction Node** | `gemini-3.1-flash-lite` | 100 | **1.646 ms (~1.65s)** | **2.930 ms** | ⚡ Mượt mà trong hội thoại khảo sát |
-| **LLM Conflict Detection Node** | `gemini-3.5-flash` | 30 | **2.790 ms (~2.79s)** | 5.760 ms | 🔍 Phân tích logic sâu sắc |
+| **Mô-đun Conflict Detection (Hybrid)** | Rule-based + `gemini-3.5-flash-lite` | 100 | **750 ms (~0.75s)** | **2.020 ms** | ⚡ Phản hồi siêu tốc, kiểm soát 2 lớp |
 | **RAG Retrieval (pgvector HNSW)** | Vector Embedding Search | 100 | **789 ms (~0.79s)** | 1.250 ms | ⚡ Truy vấn cơ sở dữ liệu cực nhanh |
 | **RAG Generation Node** | `gemini-3.5-flash-lite` | 100 | **2.334 ms (~2.33s)** | 4.100 ms | 📝 Sinh câu trả lời có trích dẫn |
 | **TOPSIS Engine (3 Tầng)** | Thuật toán đại số thuần | 21 | **< 5 ms** | **< 10 ms** | ⚡ Tính toán tức thời |
@@ -399,7 +446,7 @@ Hệ thống được đo đạc thời gian phản hồi (End-to-End Latency) t
 - **Chuỗi Hội Thoại Khảo Sát (Supervisor ➔ Survey Extraction ➔ State Update)**:
   $$\text{Mean Latency} = 1.03\text{s} + 1.65\text{s} \approx \mathbf{2.68\text{ giây}}$$
 - **Chuỗi Đánh Giá Chung Cuộc (Survey Complete ➔ Conflict Node ➔ TOPSIS ➔ Output)**:
-  $$\text{Mean Latency} = 2.79\text{s} + 0.01\text{s} \approx \mathbf{2.80\text{ giây}}$$
+  $$\text{Mean Latency} = 0.75\text{s} + 0.01\text{s} \approx \mathbf{0.76\text{ giây}}$$
 
 ---
 
@@ -407,7 +454,7 @@ Hệ thống được đo đạc thời gian phản hồi (End-to-End Latency) t
 
 ### 6.1. Tổng Hợp Các Đóng Góp Kỹ Thuật Chính
 1. **Khẳng định tính vượt trội của Tiền xử lý Tri thức phân cấp (Proposed XML)**: Đạt điểm số RAGAS cao hơn toàn diện so với Baseline: Faithfulness (+6.5%), Answer Relevancy (+7.3%), Context Precision (+8.4%), Context Recall (+8.2%), nâng tỷ lệ trích dẫn căn cứ pháp lý từ 21.7% lên 80.0% và giải quyết triệt để bài toán đọc hiểu bảng phụ thuộc ngành dọc (96.4%).
-2. **Kiến trúc Multi-Agent phối hợp tin cậy**: Router đạt độ chính xác 80.71%, Grader đạt 94.00% giúp triệt tiêu hoàn toàn hallucination, Survey Extraction bóc tách slot đạt 86.00% và LLM Conflict Node đạt độ chính xác 100.00% không gây báo động giả đối với SME.
+2. **Kiến trúc Multi-Agent phối hợp tin cậy**: Router đạt độ chính xác 80.71%, Grader đạt 94.00% giúp triệt tiêu hoàn toàn hallucination, Survey Extraction bóc tách slot đạt 86.00% và Mô-đun Conflict Detection đạt độ chính xác **100.00% trên Benchmark 100 Test Cases** với thời gian phản hồi siêu tốc 0.75s, loại bỏ 100% báo động giả đối với SME.
 3. **Phát hiện & Định lượng hiện tượng toán học trong TOPSIS**: Chứng minh sự suy biến tại $N < 5$, đo lường quy luật suy giảm sai số (Error Decay Curve) và làm rõ hiện tượng bất định kép tại các doanh nghiệp vùng biên.
 
 ### 6.2. Các Hạn Chế Hiện Tại (Limitations)
@@ -441,7 +488,7 @@ graph LR
 * **Báo cáo Đánh giá Supervisor Intent Node**: [`test/report/report_supervisor_intent.md`](file:///d:/SME-DX-Assessment-System-1/test/report/report_supervisor_intent.md)
 * **Báo cáo Đánh giá Grader Node**: [`test/report/report_grader.md`](file:///d:/SME-DX-Assessment-System-1/test/report/report_grader.md)
 * **Báo cáo Đánh giá Survey Extraction Node**: [`test/report/report_survey_extraction.md`](file:///d:/SME-DX-Assessment-System-1/test/report/report_survey_extraction.md)
-* **Báo cáo Đánh giá LLM Conflict Node**: [`test/report/LLM_CONFLICT_DETECTION_EXPERIMENT_REPORT.md`](file:///d:/SME-DX-Assessment-System-1/test/report/LLM_CONFLICT_DETECTION_EXPERIMENT_REPORT.md)
+* **Báo cáo Đánh giá Toàn diện Mô-đun Conflict Detection (Benchmark 100)**: [`test/BENCHMARK_100_EXPERIMENT_REPORT.md`](file:///d:/SME-DX-Assessment-System-1/test/BENCHMARK_100_EXPERIMENT_REPORT.md)
 * **Báo cáo Thực nghiệm Hiện tượng Đảo Hạng TOPSIS**: [`test/report/report_rank_reversal.md`](file:///d:/SME-DX-Assessment-System-1/test/report/report_rank_reversal.md)
 * **Báo cáo Phân tích Độ nhạy Trọng số TOPSIS**: [`test/report/report_sensitivity.md`](file:///d:/SME-DX-Assessment-System-1/test/report/report_sensitivity.md)
 * **Tập dữ liệu điểm số 21 Doanh nghiệp TOPSIS**: [`test/report/report_topsis.csv`](file:///d:/SME-DX-Assessment-System-1/test/report/report_topsis.csv)

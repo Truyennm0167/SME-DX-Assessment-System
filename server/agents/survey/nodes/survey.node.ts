@@ -51,7 +51,7 @@ ${JSON.stringify((session?.chatHistory || []).slice(-4).map((h: any) => ({ role:
 Danh sách câu hỏi khảo sát:
 - 1.1: Quy mô nhân sự (các mốc chuẩn hóa: 'Dưới 10 người', '10–49 người', '50–199 người', 'Từ 200 người trở lên')
 - 1.2: Doanh thu năm gần nhất (các mốc chuẩn hóa: 'Dưới 2 tỷ VNĐ', '2-dưới 5 tỷ VNĐ', '5-10 tỷ', 'Trên 10 tỷ')
-- 2.1: Nhà cung cấp hạ tầng Cloud điện toán đám mây ('Không sử dụng cloud', 'FPT', 'Viettel', 'VNPT', 'Google', 'Amazon', 'Microsoft')
+- 2.1: Nhà cung cấp hạ tầng Cloud điện toán đám mây ('Không sử dụng cloud', 'FPT', 'Viettel', 'VNPT', 'Google', 'Amazon', 'Microsoft', 'Khác')
 - 2.2: Tự động hóa quy trình kinh doanh (mốc: 'Không có', 'Thấp', 'Trung bình', 'Cao', 'Hoàn toàn tự động hóa')
 - 2.3: Phân tích dữ liệu để hỗ trợ ra quyết định (mốc: 'Không', 'Có, thủ công (Excel, bảng thống kê)', 'Có, hệ thống báo cáo, dashboard', 'Có, sử dụng phân tích nâng cao (AI, ML)')
 - 2.4: Biện pháp an toàn thông tin/cybersecurity ('Không có', 'Chỉ dùng phần mềm diệt virus cơ bản', 'Có backup dữ liệu định kỳ', 'Có chính sách bảo mật và phân quyền', 'Có giải pháp bảo mật toàn diện (MFA, encryption, giám sát hệ thống)')
@@ -148,9 +148,9 @@ Trả về kết quả JSON chứa chính xác:
     const extracted_slots = Array.isArray(delta)
       ? delta
       : Object.entries(delta).map(([key, val]) => ({
-          question_id: key,
-          value: val
-        }));
+        question_id: key,
+        value: val
+      }));
 
     // Chuyển đổi delta sang map Record<string, string> cho survey_responses
     const surveyResponsesDelta = Array.isArray(delta)

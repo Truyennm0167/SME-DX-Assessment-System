@@ -85,8 +85,8 @@ Bộ Khoa học và Công nghệ đã ban hành **Quyết định số 1567/QĐ-
 │ │ & Multi-Agent Chat   │ │ Detection Engine   │ │ Ranking & Scoring   │ │
 │ └──────────────────────┘ └────────────────────┘ └─────────────────────┘ │
 │ ┌──────────────────────┐ ┌────────────────────┐ ┌─────────────────────┐ │
-│ │ Automated Deep       │ │ Advisor Agent with │ │ E-Certificate &     │ │
-│ │ Report Generation    │ │ Core Memory + RAG  │ │ OTP Verification    │ │
+│ │ Automated Deep       │ │ Advisor Agent with │ │ E-Certificate       │ │
+│ │ Report Generation    │ │ Core Memory + RAG  │ │                     │ │
 │ └──────────────────────┘ └────────────────────┘ └─────────────────────┘ │
 └─────────────────────────────────────────────────────────────────────────┘
 ```
@@ -100,7 +100,7 @@ Bộ Khoa học và Công nghệ đã ban hành **Quyết định số 1567/QĐ-
   - Tính điểm TOPSIS đa tầng, phân hạng 5 cấp độ CĐS (Khởi động, Xuất phát, Tăng tốc, Tối ưu, Tinh anh).
   - Trực quan hóa điểm số trên biểu đồ Radar Chart và ma trận so sánh.
   - Tự động sinh báo cáo phân tích toàn diện và cung cấp kênh tư vấn 1-1 với Advisor Agent.
-  - Cấp Giấy chứng nhận CĐS điện tử kèm mã QR và cơ chế xác thực OTP.
+  - Cấp Giấy chứng nhận CĐS điện tử.
 
 ### 1.3. Các đối tượng thụ hưởng & Tác nhân (Actors)
 1. **Đại diện Doanh nghiệp SME (SME Representative):** Người dùng trực tiếp tham gia đánh giá, trò chuyện với AI, xem báo cáo phân tích, nhận khuyến nghị lộ trình và đăng ký cấp chứng nhận.
@@ -146,10 +146,10 @@ Bộ Khoa học và Công nghệ đã ban hành **Quyết định số 1567/QĐ-
 │       │                               │ NIS, xếp hạng 5 cấp độ DX               │
 │ FR-06 │ Tự động Sinh Báo cáo Chuyên sâu│ Background Task sinh báo cáo phân tích │
 │       │ (Report Generator)            │ 6 phần toàn diện khi hoàn thành khảo sát│
-│ FR-07 │ Trợ lý Tư vấn CĐS (Advisor)   │ Kênh tư vấn chuyên sâu sử dụng "bộ nhớ │
+│ FR-07 │ Trợ lý Tư vấn CĐS (Advisor)   │ Kênh tư vấn chuyên sâu sử dụng "bộ nhớ  │
 │       │                               │ lõi" báo cáo và Google Search           │
-│ FR-08 │ Cấp Giấy chứng nhận & OTP     │ Điền thông tin, xác thực OTP, cấp chứng │
-│       │                               │ nhận CĐS điện tử có mã định danh        │
+│ FR-08 │ Cấp Giấy chứng nhận           │ Điền thông tin, cấp chứng nhận CĐS điện │
+│       │                               │ tử có mã định danh                      │
 │ FR-09 │ Giám sát & Quản lý Phiên      │ Xem danh sách các phiên khảo sát đã     │
 │       │                               │ hoàn thành, điểm số và thông tin DN     │
 └───────┴───────────────────────────────┴─────────────────────────────────────────┘
@@ -180,7 +180,7 @@ Bộ Khoa học và Công nghệ đã ban hành **Quyết định số 1567/QĐ-
   - Tầng 1: TOPSIS nhóm G2 (6 tiêu chí, trọng số `[0.15, 0.15, 0.25, 0.25, 0.10, 0.10]`).
   - Tầng 2: TOPSIS nhóm G3 (4 tiêu chí chuẩn hóa theo điểm tối đa).
   - Tầng 3: Điểm G7 (Giải pháp ngành Phụ lục III, xét trọng số độc lập 1.0 và phụ thuộc 0.5).
-  - Tầng 4: TOPSIS chung cuộc kết hợp `[G2, G3, G7]` với trọng số `[1/3, 1/3, 1/3]`.
+  - Tầng 4: TOPSIS chung cuộc kết hợp `[G2, G3, G7]` với trọng số `[0.3, 0.2, 0.5]`.
   - Phân cấp thành 5 mức độ: Cấp 1 (Khởi động), Cấp 2 (Xuất phát), Cấp 3 (Tăng tốc), Cấp 4 (Tối ưu), Cấp 5 (Tinh anh).
 - **FR-06: Sinh báo cáo phân tích chuyên sâu:**
   - Kích hoạt ngầm không chặn luồng trả lời của người dùng.
@@ -188,10 +188,8 @@ Bộ Khoa học và Công nghệ đã ban hành **Quyết định số 1567/QĐ-
 - **FR-07: Advisor Agent:**
   - Sử dụng Báo cáo phân tích chuyên sâu làm "Bộ nhớ lõi" (Core Memory).
   - Định tuyến tự động: Tra cứu pháp quy (RAG) hoặc Tư vấn giải pháp/lộ trình (Advisor Chat + Google Search).
-- **FR-08: Giấy chứng nhận CĐS & Xác thực OTP:**
-  - Form thu thập họ tên, email, số điện thoại người yêu cầu.
-  - Gửi mã OTP xác thực (hỗ trợ hash và kiểm tra thời gian hết hạn).
-  - Cấp mã chứng nhận định danh duy nhất kèm thời gian cấp.
+- **FR-08: Giấy chứng nhận CĐS:**
+  - Cấp giấy chứng nhận chuyển đổi số kèm thông tin doanh nghiệp, điểm số và thời gian cấp.
 
 ### 2.2. Yêu cầu phi chức năng (Non-Functional Requirements - NFR)
 - **NFR-01: Hiệu năng & Tốc độ phản hồi (Performance):**
@@ -221,23 +219,23 @@ Hệ thống được thiết kế theo mô hình 3 tầng hiện đại, phân 
 ```
 ┌─────────────────────────────────────────────────────────────────────────────┐
 │                       1. PRESENTATION TIER (CLIENT)                         │
-│  React 19 | Vite | TypeScript | Tailwind CSS v4 | Motion | Lucide Icons    │
+│  React 19 | Vite | TypeScript | Tailwind CSS v4 | Motion | Lucide Icons     │
 │  ┌───────────────────────────────┐ ┌──────────────────────────────────────┐ │
-│  │ Interactive Survey Dynamic Form│ │ Intelligent Chat Interface (AI Bot) │ │
+│  │Interactive Survey Dynamic Form│ │ Intelligent Chat Interface (AI Bot)  │ │
 │  └───────────────────────────────┘ └──────────────────────────────────────┘ │
 │  ┌───────────────────────────────┐ ┌──────────────────────────────────────┐ │
-│  │ Multi-axis Dynamic Radar Chart│ │ E-Certificate & Verification Modal  │ │
+│  │ Multi-axis Dynamic Radar Chart│ │ E-Certificate                        │ │
 │  └───────────────────────────────┘ └──────────────────────────────────────┘ │
 └──────────────────────────────────────┬──────────────────────────────────────┘
                                        │ HTTP / REST APIs (JSON)
 ┌──────────────────────────────────────▼──────────────────────────────────────┐
 │                  2. APPLICATION & AGENTIC ORCHESTRATION TIER                │
-│  Express.js | TypeScript Node.js | LangGraph StateGraph | Google GenAI SDK │
+│  Express.js | TypeScript Node.js | LangGraph StateGraph | Google GenAI SDK  │
 │                                                                             │
 │  ┌────────────────────────┐ ┌─────────────────────┐ ┌─────────────────────┐ │
 │  │ REST API Controllers   │ │ Survey Agent Graph  │ │ Advisor Agent Graph │ │
 │  │ - Session, Tax, Ind... │ │ - Supervisor, Grader│ │ - Supervisor Node   │ │
-│  │ - Chat, Report, TOPSIS │ │ - RAG, Search, Survey│ │ - Core Memory, RAG  │ │
+│  │ - Chat, Report, TOPSIS │ │- RAG, Search, Survey│ │ - Core Memory, RAG  │ │
 │  └────────────────────────┘ └─────────────────────┘ └─────────────────────┘ │
 │  ┌────────────────────────┐ ┌─────────────────────┐ ┌─────────────────────┐ │
 │  │ Conflict Engine        │ │ TOPSIS Scoring      │ │ Background Report   │ │
@@ -546,18 +544,18 @@ Thuật toán TOPSIS (Technique for Order Preference by Similarity to Ideal Solu
                       │  Chuẩn hóa & TOPSIS riêng biệt          │
                       └────────────────────┬────────────────────┘
                                            │ Điểm G2_Score [0, 1]
-                                           ▼
-┌──────────────────────────────────────┐ ┌──────────────────────────────────────┐
-│ MA TRẬN G3 (Chiến lược - 4 tiêu chí) │ │ ĐIỂM G7 (Giải pháp ngành Phụ lục 3)  │
-│ Chuẩn hóa & TOPSIS riêng biệt        │ │ Xét trọng số độc lập (1.0) & phụ thuộc│
-└──────────────────┬───────────────────┘ └──────────────────┬───────────────────┘
-                   │ Điểm G3_Score [0, 1]                   │ Điểm G7_Score [0, 1]
-                   └───────────────────────┬────────────────┘
+                                           │
+┌──────────────────────────────────────┐   │  ┌──────────────────────────────────────┐
+│ MA TRẬN G3 (Chiến lược - 4 tiêu chí) │   │  │ ĐIỂM G7 (Giải pháp ngành Phụ lục 3)  │
+│ Chuẩn hóa & TOPSIS riêng biệt        │   │  │ Xét trọng số độc lập (1.0) & phụ thuộc│
+└──────────────────┬───────────────────┘   │  └──────────────────┬───────────────────┘
+                   │ Điểm G3_Score [0, 1]  │                     │ Điểm G7_Score [0, 1]
+                   └───────────────────────┴─────────────────────┘
                                            │
                                            ▼
                       ┌─────────────────────────────────────────┐
                       │  TOPSIS CHUNG CUỘC (Ma trận 3 chiều)    │
-                      │  Trọng số: [1/3, 1/3, 1/3]              │
+                      │  Trọng số: [0.3, 0.2, 0.5]              │
                       │  Khoảng cách Euclidean tới PIS & NIS    │
                       └────────────────────┬────────────────────┘
                                            │ Điểm Closeness Ci [0, 1]
@@ -576,7 +574,8 @@ Thuật toán TOPSIS (Technique for Order Preference by Similarity to Ideal Solu
 2. **Bước 2: Nhân trọng số tiêu chí (Weighted Normalization):**
    $$v_{ij} = r_{ij} \times w_j \quad \text{với} \quad \sum w_j = 1.0$$
    - Đối với nhóm G2: Trọng số các tiêu chí từ 2.1 đến 2.6 lần lượt là $w = [0.15, 0.15, 0.25, 0.25, 0.10, 0.10]$.
-   - Đối với TOPSIS Chung cuộc: Trọng số $w = [1/3, 1/3, 1/3]$ cho $G2, G3, G7$.
+   - Đối với nhóm G3: Trọng số các tiêu chí từ 3.1 đến 3.4 lần lượt là $w = [4/14, 4/14, 3/14, 3/14]$.
+   - Đối với TOPSIS Chung cuộc: Trọng số $w = [0.3, 0.2, 0.5]$ cho $G2, G3, G7$.
 
 3. **Bước 3: Xác định Giải pháp Lý tưởng Tốt nhất (PIS - $A^+$) và Tệ nhất (NIS - $A^-$):**
    $$A^+ = \{ \max_i(v_{ij}) \mid j \in J^+ \}, \quad A^- = \{ \min_i(v_{ij}) \mid j \in J^+ \}$$
@@ -885,7 +884,7 @@ Giao diện ứng dụng được thiết kế theo tỷ lệ phân chia màn h�
      - **Thẻ Xếp hạng:** Hiển thị Điểm TOPSIS tổng thể, Cấp độ CĐS đạt được (Badge màu sắc phong cách), mô tả vị thế doanh nghiệp.
      - **Biểu đồ Radar Chart:** Trực quan hóa điểm số chi tiết trên 7 trục tiêu chí so với chuẩn ngành.
      - **Báo cáo Phân tích Toàn diện:** Hiển thị 6 phần phân tích chuyên sâu với giao diện thẻ thông tin phân cấp (Bullet point cards).
-     - **Module Cấp Chứng nhận:** Form đăng ký nhận Giấy chứng nhận CĐS điện tử kèm quy trình xác thực OTP bảo mật.
+     - **Module Cấp Chứng nhận:** Cấp Giấy chứng nhận CĐS điện tử.
 
 ### 6.3. Biểu đồ Radar Chart & Trực quan hóa Chỉ số
 Biểu đồ Radar được vẽ bằng SVG động thuần (Pure SVG) với các tính năng vượt trội:
